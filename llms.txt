@@ -1,0 +1,16 @@
+# kalkulatorakcyzy.pl
+
+> Darmowy kalkulator akcyzy samochodowej 2026 dla aut sprowadzanych do Polski z UE i spoza UE (np. USA). Automatycznie pobiera kurs średni NBP (tabela A) z dnia wjazdu, a w weekend lub święto ostatni kurs ogłoszony przed tym dniem (art. 104 ust. 12–13 ustawy o podatku akcyzowym). Liczy akcyzę, cło i VAT, terminy deklaracji AKC-U/S i koszty rejestracji. Stan prawny: 24.10.2026.
+
+## Najważniejsze zasady (2026)
+
+- Stawki akcyzy: 3,1% (spalinowy do 2000 cm³), 18,6% (powyżej 2000 cm³), 1,55% (hybryda HEV/MHEV do 2000 cm³), 9,3% (hybryda 2001–3500 cm³), 0% (elektryczne, wodorowe, PHEV do 2000 cm³ – zwolnienia do 31.12.2029).
+- AKC-U/S: złożenie w 14 dni, zapłata w 30 dni od powstania obowiązku podatkowego, nie później niż w dniu rejestracji.
+- Import spoza UE: cło 10% (0% dla aut pochodzenia USA od 1.07.2026, rozp. UE 2026/1455), akcyza od wartości celnej z cłem, VAT 23%.
+
+## Strony
+
+- [Kalkulator akcyzy](https://kalkulatorakcyzy.pl/): kalkulator, stawki, kurs NBP, import z USA, terminy, FAQ
+- [Kontakt i reklama](https://kalkulatorakcyzy.pl/kontakt.html)
+
+Wynik ma charakter informacyjny i nie stanowi doradztwa podatkowego.

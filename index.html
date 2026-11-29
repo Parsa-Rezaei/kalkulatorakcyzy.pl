@@ -2,16 +2,14 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<!-- Bezpieczeństwo: przeglądarka uruchomi wyłącznie skrypty i style z tej domeny, a dane wyśle tylko do API NBP i Formspree.
-     Zmiana dostawcy formularza wymaga dopisania jego domeny w connect-src (tutaj i w pliku _headers). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.nbp.pl https://formspree.io; form-action 'self' https://formspree.io; base-uri 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<!-- Bezpieczeństwo: przeglądarka uruchomi wyłącznie skrypty i style z tej domeny, a dane wyśle tylko do API NBP. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.nbp.pl; form-action 'self'; base-uri 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kalkulator Akcyzy 2026 z kursem NBP z dnia wjazdu | AKC-U/S, import z UE i USA</title>
 <meta name="description" content="Darmowy kalkulator akcyzy za samochód 2026: automatyczny kurs średni NBP z dnia wjazdu (art. 104 ust. 12–13), stawki 0–18,6%, cło i VAT dla aut z USA, terminy AKC-U/S i kosztorys PDF.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0f766e">
-<!-- Po podpięciu domeny zamień https://kalkulatorakcyzy.pl na swój adres (canonical, og:url, og:image) -->
 <link rel="canonical" href="https://kalkulatorakcyzy.pl/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
@@ -26,6 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://api.nbp.pl" crossorigin>
 <link rel="stylesheet" href="assets/app.css">
+<script src="assets/partners.js" defer></script>
 <script src="assets/app.js" defer></script>
 <script type="application/ld+json">
 {
@@ -78,330 +77,246 @@
 </script>
 </head>
 <body>
+<a class="skip" href="#kalkulator">Przejdź do kalkulatora</a>
 <noscript><div class="noscript-msg">Kalkulator wymaga włączonej obsługi JavaScript.</div></noscript>
 
-<header class="bg-white border-b border-slate-200">
-  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-    <a href="#" class="flex items-center gap-2 no-underline text-slate-900" aria-label="Akcyzator – strona główna">
-      <img src="favicon.svg" alt="" width="32" height="32">
-      <span class="font-extrabold text-lg tracking-tight">Akcyzator<span class="text-teal-700">.</span></span>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a href="/" class="brand" aria-label="kalkulatorakcyzy.pl – strona główna">
+      <img src="favicon.svg" alt="" width="28" height="28">
+      <span>kalkulator<b>akcyzy</b>.pl</span>
     </a>
-    <nav class="hidden md:flex items-center gap-5 text-sm font-semibold text-slate-600">
-      <a class="hover:text-teal-700" href="#kalkulator">Kalkulator</a>
-      <a class="hover:text-teal-700" href="#stawki">Stawki 2026</a>
-      <a class="hover:text-teal-700" href="#kurs-nbp">Kurs NBP</a>
-      <a class="hover:text-teal-700" href="#import-usa">Auto z USA</a>
-      <a class="hover:text-teal-700" href="#faq">FAQ</a>
+    <nav class="nav" aria-label="Menu">
+      <a class="nav-x" href="#stawki">Stawki</a>
+      <a class="nav-x" href="#faq">FAQ</a>
+      <a href="kontakt.html">Kontakt</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <section class="bg-gradient-to-b from-teal-50 to-slate-50 border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 pt-8 pb-7">
-      <p class="text-xs font-bold uppercase tracking-wider text-teal-700">Stan prawny: <span id="legalDate">24.10.2026</span> · kursy na żywo z API NBP</p>
-      <h1 class="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">Kalkulator Akcyzy Samochodowej 2026 (AKC-U/S PUESC) z Automatycznym Kursem NBP z Dnia Wjazdu</h1>
-      <p class="mt-3 text-slate-600 max-w-3xl text-base sm:text-lg">Kosztorys importu auta z UE i USA: akcyza, cło, VAT i opłaty rejestracyjne. Kalkulator sam pobiera kurs średni NBP z dnia przekroczenia granicy – a w weekend lub święto ostatni kurs ogłoszony przed tym dniem, tak jak wymaga art. 104 ust. 12–13 ustawy o podatku akcyzowym.</p>
-      <ul class="mt-4 flex flex-wrap gap-2 text-xs font-semibold text-slate-700">
-        <li class="bg-white border border-slate-200 rounded-full px-3 py-1">Tabela A NBP z numerem</li>
-        <li class="bg-white border border-slate-200 rounded-full px-3 py-1">Stawki 0% · 1,55% · 3,1% · 9,3% · 18,6%</li>
-        <li class="bg-white border border-slate-200 rounded-full px-3 py-1">Cło 0% dla aut z USA od 1.07.2026</li>
-        <li class="bg-white border border-slate-200 rounded-full px-3 py-1">Terminy AKC-U/S</li>
-        <li class="bg-white border border-slate-200 rounded-full px-3 py-1">Kosztorys PDF</li>
-      </ul>
-    </div>
+  <section class="hero wrap">
+    <p class="eyebrow">Stan prawny: <span id="legalDate">24.10.2026</span> · kurs NBP automatycznie</p>
+    <h1>Kalkulator Akcyzy Samochodowej 2026 (AKC-U/S PUESC) z Automatycznym Kursem NBP z Dnia Wjazdu</h1>
+    <p class="lead">Wpisz cenę i pojemność silnika – zobacz akcyzę.</p>
+    <p class="lead-sub">Kurs NBP z dnia wjazdu, terminy AKC-U/S i koszty rejestracji liczymy za Ciebie.</p>
   </section>
 
-  <section id="kalkulator" class="max-w-6xl mx-auto px-4 py-6 grid lg:grid-cols-12 gap-6 items-start">
+  <section id="kalkulator" class="wrap calc" aria-label="Kalkulator akcyzy">
     <!-- ===================== FORMULARZ ===================== -->
-    <form id="calc-form" class="lg:col-span-7 space-y-5" autocomplete="off" novalidate>
-
-      <fieldset class="card p-5">
-        <legend class="sr-only">Skąd sprowadzasz auto</legend>
-        <h2 class="text-lg font-extrabold mb-3">1. Skąd sprowadzasz auto?</h2>
-        <div class="grid sm:grid-cols-2 gap-3">
-          <label class="opt"><input type="radio" name="route" value="eu" checked>
-            <span><span class="font-bold block">Import z UE</span><span class="text-sm text-slate-600">np. Niemcy, Francja, Belgia, Holandia. Cło 0 zł, akcyza w AKC-U/S.</span></span></label>
-          <label class="opt"><input type="radio" name="route" value="noneu">
-            <span><span class="font-bold block">Import spoza UE</span><span class="text-sm text-slate-600">np. USA, Kanada, Wielka Brytania, Szwajcaria. Cło → akcyza → VAT.</span></span></label>
-        </div>
-        <div class="grid sm:grid-cols-2 gap-4 mt-4">
-          <div>
-            <label class="lbl" for="country">Kraj zakupu</label>
-            <select id="country" class="inp"></select>
-          </div>
-          <div>
-            <label class="lbl" for="currency">Waluta umowy / faktury</label>
-            <select id="currency" class="inp">
-              <option value="EUR">EUR – euro</option>
-              <option value="USD">USD – dolar amerykański</option>
-              <option value="CHF">CHF – frank szwajcarski</option>
-              <option value="GBP">GBP – funt szterling</option>
-              <option value="SEK">SEK – korona szwedzka</option>
-              <option value="NOK">NOK – korona norweska</option>
-              <option value="DKK">DKK – korona duńska</option>
-              <option value="CZK">CZK – korona czeska</option>
-              <option value="CAD">CAD – dolar kanadyjski</option>
-              <option value="PLN">PLN – złoty (bez przeliczenia)</option>
-            </select>
-          </div>
-        </div>
-        <div data-show="noneu" hidden class="mt-4">
-          <span class="lbl">Gdzie odbędzie się odprawa celna?</span>
-          <div class="grid sm:grid-cols-2 gap-3">
-            <label class="opt"><input type="radio" name="clearance" value="pl" checked>
-              <span><span class="font-bold block">W Polsce (np. Gdańsk, Gdynia)</span><span class="text-sm text-slate-600">Cło, akcyza i VAT 23% w zgłoszeniu celnym.</span></span></label>
-            <label class="opt"><input type="radio" name="clearance" value="de">
-              <span><span class="font-bold block">W Niemczech (Bremerhaven)</span><span class="text-sm text-slate-600">Cło i VAT 19% w DE, akcyza w Polsce przez AKC-U/S.</span></span></label>
-          </div>
-        </div>
+    <form id="calc-form" class="panel form" autocomplete="off" novalidate>
+      <fieldset class="seg" aria-label="Skąd sprowadzasz auto?">
+        <legend class="sr-only">Skąd sprowadzasz auto?</legend>
+        <label><input type="radio" name="route" value="eu" checked><span>Auto z UE</span></label>
+        <label><input type="radio" name="route" value="noneu"><span>Spoza UE / USA</span></label>
       </fieldset>
 
-      <fieldset class="card p-5">
-        <legend class="sr-only">Cena i data</legend>
-        <h2 class="text-lg font-extrabold mb-3">2. Cena i data wjazdu</h2>
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div>
-            <label class="lbl" for="price">Cena zakupu z umowy / faktury</label>
-            <div class="suffix"><input id="price" class="inp" inputmode="decimal" placeholder="np. 12 500" value="12500" maxlength="20"><span data-cur>EUR</span></div>
-            <p class="hint" data-show="eu">Kwota, którą faktycznie płacisz za auto. Transport opłacany osobno nie wchodzi do podstawy akcyzy.</p>
-            <p class="hint" data-show="noneu" hidden>Cena z aukcji lub faktury sprzedawcy.</p>
-          </div>
-          <div>
-            <label class="lbl" for="date" id="dateLabel">Data przekroczenia granicy Polski (wjazdu do kraju)</label>
-            <input id="date" type="date" class="inp" min="2002-01-02">
-            <p class="hint" id="dateHint">Co do zasady to dzień powstania obowiązku podatkowego. Kurs NBP pobierzemy z tego dnia, a jeśli NBP nie opublikował tabeli (weekend, święto) – z ostatniego dnia publikacji przed nim.</p>
-          </div>
+      <div class="row2">
+        <div class="field">
+          <label class="lbl" for="price">Cena zakupu</label>
+          <input id="price" class="inp inp-lg" inputmode="decimal" placeholder="np. 12 500" value="12500" maxlength="20" aria-describedby="priceHint">
         </div>
-        <div data-show="noneu" hidden class="grid sm:grid-cols-2 gap-4 mt-4">
-          <div>
-            <label class="lbl" for="transportBorder">Koszty do granicy UE</label>
-            <div class="suffix"><input id="transportBorder" class="inp" inputmode="decimal" placeholder="np. 2 400" value="2400" maxlength="20"><span data-cur>USD</span></div>
-            <p class="hint">Opłaty aukcyjne, transport lądowy, fracht morski i ubezpieczenie do portu w UE. Wchodzą do wartości celnej.</p>
-          </div>
-          <div>
-            <label class="lbl" for="postBorder">Koszty od portu UE do miejsca przeznaczenia</label>
-            <div class="suffix"><input id="postBorder" class="inp" inputmode="decimal" placeholder="0" value="0" maxlength="20"><span>PLN</span></div>
-            <p class="hint">Rozładunek i transport z portu. Nie wchodzą do wartości celnej ani podstawy akcyzy, ale zwiększają podstawę VAT importowego.</p>
-          </div>
+        <div class="field field-cur">
+          <label class="lbl" for="currency">Waluta</label>
+          <select id="currency" class="inp inp-lg">
+            <option value="EUR">EUR</option>
+            <option value="USD">USD</option>
+            <option value="CHF">CHF</option>
+            <option value="GBP">GBP</option>
+            <option value="SEK">SEK</option>
+            <option value="NOK">NOK</option>
+            <option value="DKK">DKK</option>
+            <option value="CZK">CZK</option>
+            <option value="CAD">CAD</option>
+            <option value="PLN">PLN</option>
+          </select>
         </div>
-      </fieldset>
+      </div>
+      <p class="hint" id="priceHint">Kwota z umowy lub faktury zakupu.</p>
 
-      <fieldset class="card p-5">
-        <legend class="sr-only">Napęd i silnik</legend>
-        <h2 class="text-lg font-extrabold mb-3">3. Napęd i silnik</h2>
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div class="sm:col-span-2">
-            <label class="lbl" for="drive">Rodzaj napędu</label>
-            <select id="drive" class="inp">
-              <option value="ice">Spalinowy (benzyna / diesel / LPG)</option>
-              <option value="hev">Hybryda klasyczna lub miękka – HEV / MHEV (bez wtyczki)</option>
-              <option value="phev">Hybryda plug-in – PHEV (ładowana z gniazdka)</option>
-              <option value="bev">Elektryczny – BEV</option>
-              <option value="fcev">Wodorowy – FCEV</option>
-            </select>
-          </div>
-          <div id="fuelWrap">
-            <label class="lbl" for="fuel">Paliwo silnika spalinowego</label>
-            <select id="fuel" class="inp">
-              <option value="petrol">Benzyna</option>
-              <option value="lpg">Benzyna + instalacja LPG/CNG</option>
-              <option value="diesel">Diesel</option>
-            </select>
-          </div>
-          <div id="ccWrap">
-            <label class="lbl" for="cc">Pojemność silnika (pole P.1 dowodu)</label>
-            <div class="suffix"><input id="cc" class="inp" inputmode="numeric" placeholder="np. 1998" value="1998" maxlength="6"><span>cm³</span></div>
-            <p class="hint">Próg 2000 cm³ decyduje o stawce – sprawdź pole P.1 w zagranicznym dowodzie rejestracyjnym.</p>
-          </div>
-          <div class="sm:col-span-2" data-show="eu">
-            <label class="chk"><input type="checkbox" id="newVehicle">
-              <span class="text-sm"><b>Nowy środek transportu</b> – przebieg nie większy niż 6000 km lub nie więcej niż 6 miesięcy od dopuszczenia do użytku. Wtedy w Polsce należy się VAT 23%.</span></label>
-          </div>
+      <div class="row2 cc-row">
+        <div class="field" id="ccWrap">
+          <label class="lbl" for="cc">Pojemność cm³</label>
+          <input id="cc" class="inp inp-lg" inputmode="numeric" placeholder="np. 1998" value="1998" maxlength="6" aria-describedby="ccHint">
         </div>
-        <div data-show="noneu" hidden class="mt-4">
-          <span class="lbl">Stawka cła</span>
-          <div class="space-y-2">
-            <label class="opt"><input type="radio" name="duty" value="std" checked>
-              <span><span class="font-bold">10% – stawka standardowa</span><span class="block text-sm text-slate-600">Auto wyprodukowane poza USA (np. w Japonii, Korei, Meksyku) albo brak dowodu pochodzenia.</span></span></label>
-            <label class="opt"><input type="radio" name="duty" value="us">
-              <span><span class="font-bold">0% – auto pochodzenia amerykańskiego</span><span class="block text-sm text-slate-600">Rozporządzenie (UE) 2026/1455, od 1.07.2026 r. Liczy się kraj produkcji; pochodzenie trzeba udokumentować przy odprawie.</span></span></label>
-            <label class="opt"><input type="radio" name="duty" value="pref">
-              <span><span class="font-bold">0% – preferencyjne pochodzenie</span><span class="block text-sm text-slate-600">Np. auto pochodzenia brytyjskiego lub szwajcarskiego z dowodem pochodzenia (umowy handlowe UE).</span></span></label>
-          </div>
+        <div class="field">
+          <label class="lbl" for="drive">Napęd</label>
+          <select id="drive" class="inp inp-lg inp-sel">
+            <option value="ice">Spalinowy (benzyna, diesel, LPG)</option>
+            <option value="hev">Hybryda HEV/MHEV</option>
+            <option value="phev">Hybryda plug-in (PHEV)</option>
+            <option value="bev">Elektryczny (BEV)</option>
+            <option value="fcev">Wodorowy (FCEV)</option>
+          </select>
+        </div>
+      </div>
+      <p class="hint" id="ccHint">Pojemność silnika z pola P.1 dowodu rejestracyjnego. Próg 2000 cm³ zmienia stawkę.</p>
+
+      <div class="field">
+        <label class="lbl" for="date" id="dateLabel">Data wjazdu do Polski</label>
+        <input id="date" type="date" class="inp inp-lg" min="2002-01-02" aria-describedby="dateHint">
+        <p class="hint" id="dateHint">Kurs NBP z tego dnia. W weekend lub święto – ostatni kurs przed tym dniem.</p>
+      </div>
+
+      <div id="rateCard" class="rate" aria-live="polite"></div>
+      <div class="field manual">
+        <label class="opt"><input type="checkbox" id="manualRateToggle"><span>Wpiszę kurs ręcznie</span></label>
+        <div id="manualRateWrap" hidden>
+          <label class="lbl" for="manualRate">Kurs (zł za 1 jednostkę waluty)</label>
+          <input id="manualRate" class="inp" inputmode="decimal" placeholder="np. 4,2512" maxlength="12">
+        </div>
+      </div>
+
+      <div data-show="noneu" hidden class="group">
+        <p class="group-title">Import spoza UE</p>
+        <fieldset class="seg seg-sm" aria-label="Gdzie odprawa celna?">
+          <legend class="lbl">Gdzie odprawa celna?</legend>
+          <label><input type="radio" name="clearance" value="pl" checked><span>W Polsce</span></label>
+          <label><input type="radio" name="clearance" value="de"><span>W Niemczech (Bremerhaven)</span></label>
+        </fieldset>
+        <div class="field">
+          <label class="lbl" for="transportBorder">Koszty do granicy UE (<span data-cur>USD</span>)</label>
+          <input id="transportBorder" class="inp" inputmode="decimal" placeholder="np. 2 400" value="2400" maxlength="20" aria-describedby="tbHint">
+          <p class="hint" id="tbHint">Opłaty aukcyjne, transport, fracht i ubezpieczenie do portu. Wchodzą do wartości celnej.</p>
+        </div>
+        <fieldset class="field">
+          <legend class="lbl">Cło</legend>
+          <label class="opt"><input type="radio" name="duty" value="std" checked><span><b>10%</b> – auto wyprodukowane poza USA lub brak dowodu pochodzenia</span></label>
+          <label class="opt"><input type="radio" name="duty" value="us"><span><b>0%</b> – auto wyprodukowane w USA (od 1.07.2026, rozp. UE 2026/1455)</span></label>
+          <label class="opt"><input type="radio" name="duty" value="pref"><span><b>0%</b> – pochodzenie preferencyjne (np. UK, Szwajcaria)</span></label>
           <p class="hint" id="vinDutyHint" hidden></p>
-        </div>
-      </fieldset>
+        </fieldset>
+      </div>
 
-      <fieldset class="card p-5">
-        <legend class="sr-only">Kurs waluty</legend>
-        <h2 class="text-lg font-extrabold mb-3">4. Kurs waluty</h2>
-        <div id="rateCard" aria-live="polite"></div>
-        <div class="mt-3">
-          <label class="chk"><input type="checkbox" id="manualRateToggle"><span class="text-sm">Wpisz kurs ręcznie (np. brak internetu albo kurs z dokumentu celnego)</span></label>
-          <div id="manualRateWrap" class="mt-2 max-w-xs" hidden>
-            <label class="lbl" for="manualRate">Kurs ręczny (zł za 1 jednostkę waluty)</label>
-            <input id="manualRate" class="inp" inputmode="decimal" placeholder="np. 4,2512" maxlength="12">
-          </div>
-        </div>
-      </fieldset>
+      <button type="button" id="showResult" class="btn btn-primary btn-block">Pokaż akcyzę</button>
 
-      <fieldset class="card p-5">
-        <legend class="sr-only">Koszty rejestracji</legend>
-        <h2 class="text-lg font-extrabold mb-1">5. Koszty rejestracji i formalności w Polsce</h2>
-        <p class="text-sm text-slate-500 mb-4">Kwoty domyślne według stawek obowiązujących w październiku 2026 r. – możesz je zmienić.</p>
-        <div class="space-y-4">
-          <div class="grid sm:grid-cols-[1fr_10rem] gap-3 items-start">
-            <label class="chk"><input type="checkbox" id="regOn" checked>
-              <span class="text-sm"><b>Rejestracja w wydziale komunikacji</b><span class="block text-slate-500">Dowód 54 zł + tablice 80 zł + pozwolenie czasowe 13,50 zł + nalepka 12,50 zł = 160 zł (urząd może doliczyć opłaty ewidencyjne).</span></span></label>
-            <div class="suffix"><input id="regAmount" class="inp" inputmode="decimal" value="160,00" maxlength="20" aria-label="Opłata rejestracyjna"><span>zł</span></div>
-          </div>
-          <label class="chk"><input type="checkbox" id="customPlates"><span class="text-sm"><b>Tablice indywidualne</b> – dopłata 920 zł (1000 zł zamiast 80 zł).</span></label>
-          <div>
-            <label class="chk"><input type="checkbox" id="inspOn" checked>
-              <span class="text-sm"><b>Badanie techniczne przed rejestracją</b> – 149 zł; z instalacją LPG/CNG 245 zł (+96 zł). Stawki od 19.09.2025 r.</span></label>
-            <label class="chk mt-2 ml-7"><input type="checkbox" id="inspAccident"><span class="text-sm">Pojazd po wypadku / kolizji – dodatkowe badanie specjalistyczne +143 zł</span></label>
-          </div>
-          <div class="grid sm:grid-cols-[1fr_10rem] gap-3 items-start">
-            <label class="chk"><input type="checkbox" id="transOn" checked>
-              <span class="text-sm"><b>Tłumaczenie przysięgłe</b><span class="block text-slate-500">Odznacz, jeśli umowa jest dwujęzyczna, a wydział nie wymaga tłumaczenia dowodu z UE – potwierdź to w swoim urzędzie.</span></span></label>
-            <div class="suffix"><input id="transAmount" class="inp" inputmode="decimal" value="200,00" maxlength="20" aria-label="Koszt tłumaczenia"><span>zł</span></div>
-          </div>
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div data-show="eu">
-              <label class="lbl" for="exportPlates">Tablice wywozowe z ubezpieczeniem (np. Ausfuhrkennzeichen)</label>
-              <div class="suffix"><input id="exportPlates" class="inp" inputmode="decimal" placeholder="np. 100" value="0" maxlength="20"><span>EUR</span></div>
-              <p class="hint">Niemieckie tablice krótkoterminowe kosztują zwykle ok. 80–120 EUR za 14 dni, zależnie od ubezpieczyciela.</p>
+      <details class="more">
+        <summary>Więcej opcji: kraj, paliwo, koszty rejestracji, VIN</summary>
+        <div class="more-body">
+          <div class="row2">
+            <div class="field">
+              <label class="lbl" for="country">Kraj zakupu</label>
+              <select id="country" class="inp"></select>
             </div>
-            <div data-show="eu">
-              <label class="lbl" for="transportPL">Transport do Polski (laweta, paliwo)</label>
-              <div class="suffix"><input id="transportPL" class="inp" inputmode="decimal" placeholder="0" value="0" maxlength="20"><span>PLN</span></div>
-            </div>
-            <div data-show="noneu" hidden>
-              <label class="lbl" for="agency">Agencja celna, spedycja, opłaty portowe</label>
-              <div class="suffix"><input id="agency" class="inp" inputmode="decimal" placeholder="0" value="0" maxlength="20"><span>PLN</span></div>
-            </div>
-            <div>
-              <label class="lbl" for="otherCosts">Inne koszty (naprawy, OC na dojazd)</label>
-              <div class="suffix"><input id="otherCosts" class="inp" inputmode="decimal" placeholder="0" value="0" maxlength="20"><span>PLN</span></div>
+            <div class="field" id="fuelWrap">
+              <label class="lbl" for="fuel">Paliwo</label>
+              <select id="fuel" class="inp">
+                <option value="petrol">Benzyna</option>
+                <option value="lpg">Benzyna + LPG/CNG</option>
+                <option value="diesel">Diesel</option>
+              </select>
             </div>
           </div>
-        </div>
-      </fieldset>
+          <label class="opt" data-show="eu"><input type="checkbox" id="newVehicle"><span><b>Nowe auto</b> – do 6000 km lub do 6 miesięcy od pierwszej rejestracji (VAT 23% w Polsce)</span></label>
 
-      <fieldset class="card p-5">
-        <legend class="sr-only">Dane auta do kosztorysu</legend>
-        <h2 class="text-lg font-extrabold mb-3">6. Dane auta do kosztorysu PDF <span class="text-sm font-semibold text-slate-500">(opcjonalnie)</span></h2>
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div>
-            <label class="lbl" for="model">Marka, model, rok</label>
-            <input id="model" class="inp" placeholder="np. BMW 320d 2019" maxlength="80">
+          <p class="group-title">Koszty w Polsce</p>
+          <div class="cost">
+            <label class="opt"><input type="checkbox" id="regOn" checked><span>Rejestracja (dowód, tablice, pozwolenie, nalepka)</span></label>
+            <input id="regAmount" class="inp inp-cost" inputmode="decimal" value="160,00" maxlength="20" aria-label="Opłata rejestracyjna w zł">
           </div>
-          <div>
-            <label class="lbl" for="vin">Numer VIN</label>
-            <input id="vin" class="inp font-mono uppercase" placeholder="17 znaków" maxlength="20" spellcheck="false" autocapitalize="characters">
+          <label class="opt"><input type="checkbox" id="customPlates"><span>Tablice indywidualne (+920 zł)</span></label>
+          <label class="opt"><input type="checkbox" id="inspOn" checked><span>Badanie techniczne (149 zł, z LPG/CNG 245 zł)</span></label>
+          <label class="opt"><input type="checkbox" id="inspAccident"><span>Auto po wypadku – badanie dodatkowe (+143 zł)</span></label>
+          <div class="cost">
+            <label class="opt"><input type="checkbox" id="transOn" checked><span>Tłumaczenie przysięgłe</span></label>
+            <input id="transAmount" class="inp inp-cost" inputmode="decimal" value="200,00" maxlength="20" aria-label="Koszt tłumaczenia w zł">
+          </div>
+          <div class="row2">
+            <div class="field" data-show="eu">
+              <label class="lbl" for="exportPlates">Tablice wywozowe (EUR)</label>
+              <input id="exportPlates" class="inp" inputmode="decimal" placeholder="np. 100" value="0" maxlength="20">
+            </div>
+            <div class="field" data-show="eu">
+              <label class="lbl" for="transportPL">Transport do Polski (zł)</label>
+              <input id="transportPL" class="inp" inputmode="decimal" placeholder="0" value="0" maxlength="20">
+            </div>
+            <div class="field" data-show="noneu" hidden>
+              <label class="lbl" for="postBorder">Transport z portu do Polski (zł)</label>
+              <input id="postBorder" class="inp" inputmode="decimal" placeholder="0" value="0" maxlength="20">
+            </div>
+            <div class="field" data-show="noneu" hidden>
+              <label class="lbl" for="agency">Agencja celna, spedycja (zł)</label>
+              <input id="agency" class="inp" inputmode="decimal" placeholder="0" value="0" maxlength="20">
+            </div>
+            <div class="field">
+              <label class="lbl" for="otherCosts">Inne koszty (zł)</label>
+              <input id="otherCosts" class="inp" inputmode="decimal" placeholder="0" value="0" maxlength="20">
+            </div>
+          </div>
+
+          <p class="group-title">Do kosztorysu PDF</p>
+          <div class="row2">
+            <div class="field">
+              <label class="lbl" for="model">Marka i model</label>
+              <input id="model" class="inp" placeholder="np. BMW 320d 2019" maxlength="80">
+            </div>
+            <div class="field">
+              <label class="lbl" for="vin">VIN</label>
+              <input id="vin" class="inp mono" placeholder="17 znaków" maxlength="20" spellcheck="false" autocapitalize="characters" aria-describedby="vinInfo">
+              <p class="hint" id="vinInfo"></p>
+            </div>
           </div>
         </div>
-      </fieldset>
+      </details>
     </form>
 
-    <!-- ===================== WYNIKI ===================== -->
-    <aside id="wynik" class="lg:col-span-5 space-y-5" aria-label="Wynik kalkulacji">
-      <div class="card overflow-hidden">
-        <div class="bg-slate-900 text-white p-5">
-          <p class="text-xs uppercase tracking-wider text-teal-300 font-bold" id="resKicker">Akcyza do zapłaty</p>
-          <p class="text-4xl font-extrabold mt-1 tabular-nums" id="resExcise">–</p>
-          <p class="text-sm text-slate-300 mt-1" id="resExciseSub">&nbsp;</p>
-          <div class="mt-4 pt-4 border-t border-slate-700 flex items-end justify-between gap-3">
-            <div>
-              <p class="text-xs uppercase tracking-wider text-slate-400 font-bold">Całkowity koszt sprowadzenia</p>
-              <p class="text-2xl font-extrabold tabular-nums" id="resTotal">–</p>
-            </div>
-            <div class="text-right">
-              <p class="text-xs uppercase tracking-wider text-slate-400 font-bold">Podatki i cło</p>
-              <p class="text-lg font-bold tabular-nums" id="resTaxes">–</p>
-            </div>
-          </div>
-        </div>
-        <div class="p-5">
-          <div id="resWarnings" class="space-y-2 mb-3"></div>
+    <!-- ===================== WYNIK ===================== -->
+    <aside id="wynik" class="result" aria-label="Wynik" tabindex="-1">
+      <div class="panel res-main">
+        <p class="res-k" id="resKicker">Akcyza do zapłaty</p>
+        <p class="res-v" id="resExcise" aria-live="polite">–</p>
+        <p class="res-s" id="resExciseSub">&nbsp;</p>
+        <dl class="res-grid">
+          <div><dt>Podatki i cło</dt><dd id="resTaxes">–</dd></div>
+          <div><dt>Całkowity koszt</dt><dd id="resTotal">–</dd></div>
+        </dl>
+        <div id="resDeadlines" class="deadlines"></div>
+        <div id="resWarnings" class="warns"></div>
+      </div>
+
+      <div id="partners" class="partners" hidden></div>
+
+      <div class="panel res-more">
+        <details open>
+          <summary>Szczegóły wyliczenia</summary>
           <table class="tbl" id="resBreakdown"></table>
-          <div class="mt-4 flex flex-wrap gap-2 no-print">
-            <button type="button" id="pdfBtn" class="btn btn-primary flex-1">Pobierz kosztorys PDF (A4)</button>
-          </div>
-          <p class="hint" id="pdfStatus" aria-live="polite"></p>
-        </div>
-      </div>
-
-      <div class="card p-5" id="cheatCard">
-        <h2 class="text-lg font-extrabold" id="cheatTitle">Ściągawka do deklaracji PUESC AKC-U/S</h2>
-        <p class="text-sm text-slate-500 mb-3" id="cheatIntro">Dane do przepisania w formularzu AKC-U/S na puesc.gov.pl. Kliknij „Kopiuj”, aby skopiować wartość.</p>
-        <div id="cheatSheet"></div>
-      </div>
-
-      <div class="card p-5">
-        <h2 class="text-lg font-extrabold">Porównanie progu 2000 cm³</h2>
-        <div id="threshold" class="mt-2"></div>
-        <details class="mt-3">
-          <summary class="cursor-pointer text-sm font-semibold text-teal-700">Akcyza dla tej podstawy we wszystkich kategoriach</summary>
-          <table class="tbl mt-2" id="allRates"></table>
         </details>
+        <details id="cheatCard">
+          <summary id="cheatTitle">Dane do deklaracji AKC-U/S</summary>
+          <p class="hint" id="cheatIntro"></p>
+          <div id="cheatSheet"></div>
+        </details>
+        <details>
+          <summary>Porównanie progu 2000 cm³</summary>
+          <div id="threshold"></div>
+          <table class="tbl" id="allRates"></table>
+        </details>
+        <button type="button" id="pdfBtn" class="btn btn-ghost btn-block">Pobierz kosztorys PDF</button>
+        <p class="hint" id="pdfStatus" aria-live="polite"></p>
       </div>
-
-      <!-- carVertical – moduł partnerski -->
-      <section id="vin-check" class="card p-5 border-blue-200" aria-labelledby="cvTitle">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Partner: carVertical · link partnerski</p>
-        <h2 id="cvTitle" class="text-lg font-extrabold mt-1">Weryfikacja historii pojazdu po VIN przed opłaceniem akcyzy</h2>
-        <p class="text-sm text-slate-600 mt-1">Sprawdź historię uszkodzeń i przebieg po VIN, zanim zapłacisz akcyzę, badanie i rejestrację. Raport pokazuje m.in.:</p>
-        <ul class="mt-2 space-y-1 text-sm text-slate-700">
-          <li class="flex gap-2"><span class="text-blue-700 font-bold">•</span><span><b>Cofnięty licznik</b> – zapisy przebiegu z różnych lat</span></li>
-          <li class="flex gap-2"><span class="text-blue-700 font-bold">•</span><span><b>Ukryte szkody wypadkowe</b> – rejestry szkód i uszkodzeń</span></li>
-          <li class="flex gap-2"><span class="text-blue-700 font-bold">•</span><span><b>Kradzież</b> – sprawdzenie w bazach pojazdów kradzionych</span></li>
-        </ul>
-        <div class="mt-4">
-          <label class="lbl" for="vinCv">Numer VIN (17 znaków)</label>
-          <div class="flex gap-2">
-            <input id="vinCv" class="inp font-mono uppercase" placeholder="np. WBA8E9C50GK123456" maxlength="20" spellcheck="false" autocapitalize="characters">
-          </div>
-          <p class="hint"><span id="vinCounter">0/17</span> <span id="vinInfo"></span></p>
-        </div>
-        <div class="grid grid-cols-3 gap-2 mt-3" id="cvPrices"></div>
-        <a id="cvBtn" class="btn btn-cv w-full mt-4" href="https://www.carvertical.com/pl" target="_blank" rel="sponsored noopener">Sprawdź historię auta po VIN</a>
-        <p class="hint mt-2">Link partnerski: przy zakupie raportu możemy otrzymać prowizję. Ceny według cennika carVertical i mogą się zmienić.</p>
-      </section>
-
-      <!-- Lead: rejestracja i AKC-U/S -->
-      <section id="pomoc" class="card p-5 bg-gradient-to-br from-amber-50 to-white border-amber-200" aria-labelledby="leadTitle">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-amber-700">Usługa · Łódź i cała Polska</p>
-        <h2 id="leadTitle" class="text-lg font-extrabold mt-1">Kompleksowa Rejestracja Aut z Zagranicy i Deklaracje AKC-U/S (Łódź i Cała Polska)</h2>
-        <ul class="mt-2 text-sm text-slate-700 space-y-1">
-          <li>• Złożenie deklaracji AKC-U/S przez PUESC w Twoim imieniu</li>
-          <li>• Tłumaczenia, badanie techniczne i rejestracja w wydziale komunikacji</li>
-          <li>• Pomoc przy odprawie aut z USA i Kanady</li>
-        </ul>
-        <form id="leadForm" class="mt-4 space-y-3" novalidate>
-          <div class="grid sm:grid-cols-2 gap-3">
-            <div><label class="lbl" for="leadName">Imię</label><input id="leadName" name="imie" class="inp" required maxlength="60" autocomplete="given-name"></div>
-            <div><label class="lbl" for="leadPhone">Telefon</label><input id="leadPhone" name="telefon" class="inp" type="tel" required maxlength="20" autocomplete="tel"></div>
-            <div><label class="lbl" for="leadEmail">E-mail</label><input id="leadEmail" name="email" class="inp" type="email" maxlength="80" autocomplete="email"></div>
-            <div><label class="lbl" for="leadCity">Miasto</label><input id="leadCity" name="miasto" class="inp" maxlength="60" value="Łódź" autocomplete="address-level2"></div>
-          </div>
-          <div><label class="lbl" for="leadMsgText">Wiadomość</label><textarea id="leadMsgText" name="wiadomosc" class="inp" rows="2" maxlength="600" placeholder="np. Auto z Niemiec, wjazd w przyszłym tygodniu"></textarea></div>
-          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-          <label class="chk"><input type="checkbox" id="leadAttach" checked><span class="text-sm">Dołącz wynik kalkulacji do zapytania</span></label>
-          <label class="chk"><input type="checkbox" id="leadConsent" required><span class="text-xs text-slate-600">Wyrażam zgodę na przetwarzanie moich danych w celu odpowiedzi na zapytanie i przygotowania oferty, w tym na przekazanie ich współpracującej agencji rejestracyjnej lub celnej. Szczegóły w <a class="underline" href="#prywatnosc">polityce prywatności</a> i <a class="underline" href="#regulamin">regulaminie</a>.</span></label>
-          <div class="flex flex-wrap gap-2">
-            <button type="submit" class="btn btn-primary flex-1">Wyślij zapytanie</button>
-            <a id="leadPhoneBtn" class="btn btn-ghost" href="#" hidden>Zadzwoń</a>
-          </div>
-          <p id="leadMsg" class="text-sm" aria-live="polite"></p>
-        </form>
-      </section>
     </aside>
   </section>
 
-  <!-- ===================== TREŚCI SEO ===================== -->
-  <section class="max-w-4xl mx-auto px-4 py-8 space-y-10 prose-pl">
+  <section class="wrap content">
+    <article id="co-dalej">
+      <h2>Co dalej? Sprowadzenie auta w 4 krokach</h2>
+      <ol class="steps">
+        <li><b>Złóż AKC-U/S</b> na puesc.gov.pl w ciągu 14 dni od wjazdu do Polski. Przy odprawie celnej w Polsce akcyzę wykazuje agencja w zgłoszeniu celnym.</li>
+        <li><b>Zapłać akcyzę</b> w ciągu 30 dni od wjazdu – najpóźniej w dniu rejestracji.</li>
+        <li><b>Zrób badanie techniczne</b> na stacji kontroli pojazdów (149 zł, z LPG/CNG 245 zł).</li>
+        <li><b>Zarejestruj auto</b> w wydziale komunikacji – na to masz 30 dni od sprowadzenia auta do Polski.</li>
+      </ol>
+      <h3>Dokumenty do rejestracji</h3>
+      <ul>
+        <li>umowa kupna lub faktura (z tłumaczeniem, jeśli jest w obcym języku),</li>
+        <li>zagraniczny dowód rejestracyjny i tablice, jeśli auto je miało,</li>
+        <li>zaświadczenie o badaniu technicznym,</li>
+        <li>potwierdzenie zapłaty akcyzy lub zwolnienia z akcyzy,</li>
+        <li>przy imporcie spoza UE – dokument odprawy celnej,</li>
+        <li>dowód osobisty i wniosek o rejestrację.</li>
+      </ul>
+    </article>
+
     <article id="stawki">
       <h2>Stawki akcyzy na samochody osobowe w 2026 roku</h2>
       <p>O stawce decydują rodzaj napędu i pojemność skokowa silnika spalinowego (pole P.1 dowodu rejestracyjnego). Podstawa prawna: art. 105, art. 109a i art. 163a ustawy z 6 grudnia 2008 r. o podatku akcyzowym.</p>
@@ -465,48 +380,51 @@
       <details class="faq"><summary>Czy kalkulator zastępuje doradcę podatkowego?</summary><p>Nie. Wynik ma charakter informacyjny. Podstawę opodatkowania wykazuje podatnik w deklaracji, a naczelnik urzędu skarbowego może ją zweryfikować, np. gdy zadeklarowana kwota znacznie odbiega od średniej wartości rynkowej auta.</p></details>
     </article>
 
-    <article id="prywatnosc" class="text-sm">
+    <article id="prywatnosc" class="small">
       <h2>Polityka prywatności</h2>
       <ol>
         <li>Administratorem danych jest <span data-owner="name"></span>, kontakt: <span data-owner="email"></span>.</li>
         <li>Kalkulator działa w Twojej przeglądarce. Wpisane kwoty, daty i numer VIN nie są wysyłane na nasz serwer. Aby pobrać kurs, przeglądarka łączy się bezpośrednio z publicznym API Narodowego Banku Polskiego (api.nbp.pl) – przekazywane są tylko kod waluty i data. Wszystkie pliki strony (skrypty, style, czcionki PDF) są serwowane z tej domeny – strona nie ładuje zasobów z innych serwerów.</li>
         <li>Strona nie zapisuje plików cookies i nie używa narzędzi analitycznych. Dostawca hostingu może przetwarzać adresy IP odwiedzających w logach technicznych w celu zapewnienia bezpieczeństwa (art. 6 ust. 1 lit. f RODO).</li>
-        <li>Dane z formularza kontaktowego (imię, telefon, e-mail, miasto, wiadomość i – jeśli zaznaczysz – wynik kalkulacji) przetwarzamy, aby odpowiedzieć na zapytanie i przygotować ofertę: na podstawie Twojej zgody (art. 6 ust. 1 lit. a RODO) oraz działań przed zawarciem umowy (art. 6 ust. 1 lit. b RODO). Podanie danych jest dobrowolne, ale bez nich nie odpowiemy na zapytanie. Wraz z zapytaniem zapisujemy datę udzielenia zgody. Odbiorcami mogą być dostawca obsługi formularza lub poczty e-mail oraz współpracująca agencja rejestracyjna lub celna. Formularz obsługuje zewnętrzny dostawca (np. Formspree z siedzibą w USA) – przekazanie danych poza Europejski Obszar Gospodarczy odbywa się na podstawie mechanizmów z rozdziału V RODO (np. standardowych klauzul umownych) stosowanych przez dostawcę. Dane przechowujemy do zakończenia sprawy, nie dłużej niż 12 miesięcy od ostatniego kontaktu.</li>
+        <li>Jeśli skontaktujesz się z nami (telefon, SMS, WhatsApp, e-mail), przetwarzamy Twoje dane, aby odpowiedzieć na wiadomość (art. 6 ust. 1 lit. f RODO) lub przygotować ofertę współpracy (art. 6 ust. 1 lit. b RODO). Dane przechowujemy do zakończenia sprawy, nie dłużej niż 12 miesięcy od ostatniego kontaktu. Przy kontakcie przez WhatsApp dane przetwarza także operator tej usługi.</li>
         <li>Masz prawo do dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia, wniesienia sprzeciwu i cofnięcia zgody w dowolnym momencie (bez wpływu na zgodność z prawem wcześniejszego przetwarzania), a także do skargi do Prezesa UODO.</li>
-        <li>Link „Sprawdź historię auta po VIN” prowadzi do serwisu carVertical, który stosuje własne pliki cookies. Za zakup raportu przez ten link możemy otrzymać prowizję.</li>
+        <li>Linki partnerskie prowadzą do serwisów partnerów, które stosują własne pliki cookies. Za zakup przez taki link możemy otrzymać prowizję.</li>
       </ol>
     </article>
 
-    <article id="regulamin" class="text-sm">
+    <article id="regulamin" class="small">
       <h2>Regulamin serwisu</h2>
       <ol>
-        <li>Serwis Akcyzator prowadzi <span data-owner="name"></span>, kontakt: <span data-owner="email"></span> („Usługodawca”).</li>
-        <li>Usługodawca świadczy nieodpłatnie drogą elektroniczną: kalkulator akcyzy i kosztów importu samochodu, generowanie kosztorysu PDF oraz formularz zapytania. Umowa o korzystanie z kalkulatora jest zawierana z chwilą otwarcia strony i rozwiązuje się z chwilą jej zamknięcia; umowa dotycząca formularza – z chwilą jego wysłania i rozwiązuje się po udzieleniu odpowiedzi.</li>
+        <li>Serwis kalkulatorakcyzy.pl prowadzi <span data-owner="name"></span>, kontakt: <span data-owner="email"></span> („Usługodawca”).</li>
+        <li>Usługodawca świadczy nieodpłatnie drogą elektroniczną: kalkulator akcyzy i kosztów importu samochodu oraz generowanie kosztorysu PDF. Umowa o korzystanie z kalkulatora jest zawierana z chwilą otwarcia strony i rozwiązuje się z chwilą jej zamknięcia.</li>
         <li>Wymagania techniczne: urządzenie z dostępem do internetu i aktualna przeglądarka z włączoną obsługą JavaScript.</li>
-        <li>Zakazane jest dostarczanie treści o charakterze bezprawnym, w tym wysyłanie przez formularz cudzych danych bez zgody, spamu lub złośliwego oprogramowania.</li>
+        <li>Zakazane jest dostarczanie treści o charakterze bezprawnym.</li>
         <li>Wyniki kalkulatora mają charakter informacyjny i nie stanowią doradztwa podatkowego ani prawnego. Kwotę podatku wykazuje podatnik w deklaracji lub zgłoszeniu celnym, a organy podatkowe i celne mogą ją zweryfikować. Usługodawca dba o aktualność stawek na dzień wskazany jako stan prawny.</li>
-        <li>Raporty carVertical oraz usługi agencji rejestracyjnych i celnych świadczą te podmioty na podstawie własnych regulaminów.</li>
+        <li>Usługi partnerów, do których prowadzą linki partnerskie i reklamy, świadczą te podmioty na podstawie własnych regulaminów.</li>
         <li>Reklamacje dotyczące działania serwisu można zgłaszać na adres e-mail Usługodawcy. Odpowiadamy w ciągu 14 dni.</li>
-        <li>Regulamin jest dostępny nieodpłatnie na tej stronie i można go zapisać lub wydrukować. Zmiany regulaminu publikujemy na tej stronie wraz z datą. Wersja z dnia 25.10.2026 r.</li>
+        <li>Regulamin jest dostępny nieodpłatnie na tej stronie i można go zapisać lub wydrukować. Zmiany regulaminu publikujemy na tej stronie wraz z datą. Wersja z dnia 28.11.2026 r.</li>
       </ol>
     </article>
   </section>
 </main>
 
-<footer class="bg-slate-900 text-slate-300">
-  <div class="max-w-6xl mx-auto px-4 py-8 text-sm space-y-2">
-    <p class="font-bold text-white">Akcyzator – Kalkulator Akcyzy Samochodowej 2026</p>
-    <p>Kursy walut: API Narodowego Banku Polskiego (tabela A). Stan prawny: 24.10.2026. Kalkulator ma charakter informacyjny i nie stanowi doradztwa podatkowego.</p>
-    <p><a class="underline" href="#prywatnosc">Polityka prywatności</a> · <a class="underline" href="#regulamin">Regulamin</a> · <a class="underline" href="#pomoc">Pomoc w rejestracji</a> · <a class="underline" href="#vin-check">Historia auta po VIN</a></p>
+<footer class="site-footer">
+  <div class="wrap">
+    <aside class="ad" aria-labelledby="adTitle">
+      <p class="ad-k">Reklama</p>
+      <p class="ad-t" id="adTitle">Twoja reklama tutaj</p>
+      <p class="ad-d">Import aut, komis, transport lawetą? Dotrzyj do osób, które właśnie sprowadzają samochód.</p>
+      <a class="btn btn-ghost" href="kontakt.html">Napisz do nas</a>
+    </aside>
+    <p class="disc">Strona może zawierać linki partnerskie. Jeśli coś kupisz przez taki link, możemy otrzymać prowizję – bez dodatkowych kosztów dla Ciebie.</p>
+    <p class="disc">Kursy walut: API Narodowego Banku Polskiego (tabela A). Stan prawny: 24.10.2026. Kalkulator ma charakter informacyjny i nie stanowi doradztwa podatkowego.</p>
+    <nav class="foot-nav" aria-label="Stopka">
+      <a href="kontakt.html">Kontakt / Reklama</a>
+      <a href="#prywatnosc">Polityka prywatności</a>
+      <a href="#regulamin">Regulamin</a>
+    </nav>
+    <p class="disc">© 2026 kalkulatorakcyzy.pl</p>
   </div>
 </footer>
-
-<div id="mbar" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-slate-900 text-white px-4 py-2.5 flex items-center justify-between gap-3 shadow-2xl">
-  <div class="leading-tight">
-    <p class="text-[11px] text-slate-400 font-bold uppercase">Akcyza · razem</p>
-    <p class="font-extrabold tabular-nums"><span id="mbarExcise">–</span> <span class="text-slate-400 font-semibold">·</span> <span id="mbarTotal">–</span></p>
-  </div>
-  <a href="#wynik" class="btn btn-primary py-2 px-3 text-sm">Zobacz wynik</a>
-</div>
 </body>
 </html>

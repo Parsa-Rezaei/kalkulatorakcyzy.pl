@@ -6,6 +6,15 @@
 
 > Stan prawny / legal status: **24.10.2026**. Wynik ma charakter informacyjny i nie stanowi doradztwa podatkowego.
 
+## Aktualizacja 28–29.11.2026 (redesign)
+
+- Nowy, minimalistyczny wygląd (biel, jeden akcent, fonty systemowe, mobile-first). Obliczenia bez zmian.
+- **Linki partnerskie / reklamy pod wynikiem:** `assets/partners.js` – maks. 2, pusty `url` = box się nie wyświetla.
+- **Dane administratora (polityka prywatności):** `CONFIG.owner` na górze `assets/app.js`.
+- **Kontakt i reklama:** `kontakt.html` (telefon tylko tam). Stopka: box „Twoja reklama tutaj”.
+- Nowe pliki: `404.html`, `llms.txt`, `.well-known/security.txt`. `robots.txt` wskazuje `sitemap.xml`.
+- Formularz zapytań i moduł carVertical zostały usunięte ze strony głównej (formularz nie był skonfigurowany).
+
 ---
 
 ## Opis po polsku (PL)

@@ -1,35 +1,17 @@
 'use strict';
 
 /* =====================================================================
- * KONFIGURACJA – uzupełnij przed publikacją (patrz README.md)
- * Nie wpisuj tutaj haseł ani kluczy API – ten plik jest publiczny.
+ * KONFIGURACJA – ten plik jest publiczny: nie wpisuj tu haseł ani kluczy API.
+ * Linki partnerskie i reklamy pod wynikiem: assets/partners.js
  * ===================================================================== */
 const CONFIG = {
-  brand: 'Akcyzator',
-  affiliate: {
-    // Wklej tutaj swój link partnerski z panelu carVertical (musi zaczynać się od https://).
-    baseUrl: 'https://www.carvertical.com/pl',
-    // Nazwa parametru, w którym przekazywany jest VIN (potwierdź w panelu partnera). '' = bez VIN.
-    vinParam: 'vin',
-    prices: [
-      { qty: '1 raport', price: '89,99 zł', note: '' },
-      { qty: '2 raporty', price: '74,99 zł', note: 'za sztukę' },
-      { qty: '3 raporty', price: '65,99 zł', note: 'za sztukę' },
-    ],
-  },
-  lead: {
-    // Adres formularza Formspree, np. 'https://formspree.io/f/abcdwxyz'.
-    // Inny dostawca wymaga dopisania jego domeny do Content-Security-Policy (index.html i _headers).
-    formEndpoint: '',
-    email: '', // zapasowo: 'kontakt@twojadomena.pl' – otworzy program pocztowy klienta
-    phone: '', // np. '+48 600 000 000' – pokaże przycisk „Zadzwoń”
-  },
+  brand: 'kalkulatorakcyzy.pl',
   owner: {
     name: 'Mohammad Parsa Rezaei, ul. Politechniki 3B, pok. 717, 93-590 Łódź',
     email: 'parsa.rezaei.2014@gmail.com',
   },
 };
-
+const MAX_PARTNERS = 2;
 const LEGAL_STATE = '24.10.2026';
 const NBP_API = 'https://api.nbp.pl/api/exchangerates/rates/a';
 const MAX_DAYS_BACK = 7; // najdłuższa przerwa w publikacji tabel NBP (np. 22–26.12.2029) to 5 dni
@@ -42,11 +24,6 @@ const EXEMPTIONS_UNTIL = '2029-12-31';
 const MAX_AMOUNT = 100000000; // 100 mln w walucie lub zł
 const MAX_CC = 20000;
 const MAX_RATE = 1000;
-// Ochrona formularza przed botami
-const LEAD_MIN_FILL_MS = 3000;
-const LEAD_COOLDOWN_MS = 60000;
-const LEAD_MAX_PER_PAGE = 3;
-const LEAD_LIMITS = { imie: 60, telefon: 20, email: 80, miasto: 60, wiadomosc: 600, kalkulacja: 1200 };
 
 const COUNTRIES = {
   eu: [['DE', 'Niemcy', 'EUR'], ['FR', 'Francja', 'EUR'], ['BE', 'Belgia', 'EUR'], ['NL', 'Holandia', 'EUR'], ['AT', 'Austria', 'EUR'],
@@ -503,93 +480,113 @@ function vinStatus(v) {
   const na = '12345'.includes(v[0]);
   return { state: 'ok', reg, checkWarn: na && !vinCheckDigitOk(v) };
 }
-// Link partnerski: tylko https, VIN tylko po walidacji (same litery i cyfry)
-const AFFILIATE_FALLBACK = 'https://www.carvertical.com/pl';
-function affiliateUrl(vin) {
-  const u = safeHttpsUrl(CONFIG.affiliate.baseUrl) || new URL(AFFILIATE_FALLBACK);
-  if (vin && VIN_RE.test(vin) && /^[a-z0-9_-]{1,20}$/i.test(CONFIG.affiliate.vinParam || '')) u.searchParams.set(CONFIG.affiliate.vinParam, vin);
-  return u.toString();
-}
-
 /* ------------------------ renderowanie ------------------------ */
 let lastResult = null;
 
 function renderRateCard(st) {
   const box = $('rateCard');
   const kind = rateKind(st);
-  if (st.currency === 'PLN') {
-    box.innerHTML = '<p class="text-sm text-slate-600">Kwota w złotych – przeliczenie nie jest potrzebne.</p>';
-    return;
-  }
+  if (st.currency === 'PLN') { box.innerHTML = ''; return; }
   if (rateState.loading && rateState.key === rateKey(st)) {
-    box.innerHTML = `<p class="text-sm text-slate-600"><span class="spin"></span> Pobieram ${kind === 'customs' ? 'kurs celny' : 'kurs średni'} ${esc(st.currency)} z API NBP…</p>`;
+    box.innerHTML = `<p class="rate-line"><span class="spin" aria-hidden="true"></span> Pobieram ${kind === 'customs' ? 'kurs celny' : 'kurs NBP'} ${esc(st.currency)}…</p>`;
     return;
   }
   if (rateState.error && rateState.key === rateKey(st)) {
-    box.innerHTML = `<div class="rounded-lg bg-red-50 border border-red-200 p-3 text-sm text-red-800"><b>Nie udało się pobrać kursu z API NBP.</b> ${esc(rateState.error)}<br>Wpisz kurs ręcznie poniżej – znajdziesz go na stronie nbp.pl (tabela A).
-      <button type="button" class="copy mt-2" data-action="rate-refresh">Spróbuj ponownie</button></div>`;
+    box.innerHTML = `<div class="note note-err"><b>Nie udało się pobrać kursu z NBP.</b> ${esc(rateState.error)} Wpisz kurs ręcznie poniżej.
+      <button type="button" class="copy" data-action="rate-refresh">Spróbuj ponownie</button></div>`;
     return;
   }
   const d = rateState.data;
-  if (!d || rateState.key !== rateKey(st)) { box.innerHTML = '<p class="text-sm text-slate-500">Wybierz datę, aby pobrać kurs.</p>'; return; }
-  const trace = d.trace.map((t) => `<li class="flex gap-2 items-start"><span class="mt-1.5 inline-block w-2 h-2 rounded-full ${t.ok ? 'bg-emerald-500' : 'bg-slate-300'} flex-none"></span><span><b>${esc(fmtDateLong(t.date))}</b> – ${t.ok ? 'Tabela nr ' + esc(t.no) + (t.note ? ' (' + esc(t.note) + ')' : '') : esc(t.note)}</span></li>`).join('');
-  const head = kind === 'customs'
-    ? `<p class="text-xs font-bold uppercase tracking-wider text-teal-700">Kurs celny (odprawa w Polsce)</p>`
-    : `<p class="text-xs font-bold uppercase tracking-wider text-teal-700">Kurs średni NBP – art. 104 ust. 12–13</p>`;
-  const customsInfo = kind === 'customs'
-    ? `<p class="hint">Kurs celny ogłaszany przez NBP w przedostatnią środę miesiąca obowiązuje przez cały następny miesiąc. Dla odprawy ${esc(fmtDate(st.date))} punktem odniesienia jest środa ${esc(fmtDate(d.customsRef))}. Przed odprawą porównaj go z wykazem kursów celnych na podatki.gov.pl.</p>`
-    : '';
+  if (!d || rateState.key !== rateKey(st)) { box.innerHTML = ''; return; }
   const used = st.manual && st.manualRate > 0;
+  const trace = d.trace.map((t) => `<li><span class="dot ${t.ok ? 'dot-ok' : ''}" aria-hidden="true"></span><b>${esc(fmtDateLong(t.date))}</b> – ${t.ok ? 'Tabela nr ' + esc(t.no) + (t.note ? ' (' + esc(t.note) + ')' : '') : esc(t.note)}</li>`).join('');
+  const customsInfo = kind === 'customs'
+    ? `<p class="hint">Kurs celny: kurs NBP z przedostatniej środy poprzedniego miesiąca (${esc(fmtDate(d.customsRef))}), obowiązuje cały miesiąc odprawy. Przed odprawą porównaj z wykazem na podatki.gov.pl.</p>`
+    : '<p class="hint">Zasada z art. 104 ust. 12–13 ustawy o podatku akcyzowym.</p>';
   box.innerHTML = `
-    <div class="rounded-xl border ${used ? 'border-slate-200 opacity-60' : 'border-teal-200 bg-teal-50/50'} p-4">
-      ${head}
-      <p class="text-2xl font-extrabold mt-1 tabular-nums">1 ${esc(d.code)} = ${esc(rate4(d.mid))} zł</p>
-      <p class="text-sm font-semibold text-slate-700 mt-0.5">Tabela nr ${esc(d.no)} z dnia ${esc(fmtDate(d.effectiveDate))}</p>
-      ${d.provisional ? '<p class="text-sm text-amber-700 mt-1 font-semibold">Wstępnie: tabela z dnia wjazdu nie jest jeszcze opublikowana. <button type="button" class="copy" data-action="rate-refresh">Odśwież kurs</button></p>' : ''}
-      ${d.estimated ? '<p class="text-sm text-amber-700 mt-1 font-semibold">Szacunek: data jest w przyszłości.</p>' : ''}
-      <ul class="mt-3 space-y-1 text-sm text-slate-600">${trace}</ul>
+    <details class="rate-box${used ? ' is-off' : ''}">
+      <summary><span>${kind === 'customs' ? 'Kurs celny' : 'Kurs NBP'}: <b class="num">1 ${esc(d.code)} = ${esc(rate4(d.mid))} zł</b></span>
+        <span class="rate-sub">tabela ${esc(d.no)} z ${esc(fmtDate(d.effectiveDate))}${used ? ' · używasz kursu ręcznego' : ''}</span></summary>
+      <ul class="trace">${trace}</ul>
       ${customsInfo}
-      ${used ? '<p class="text-sm font-semibold text-slate-700 mt-2">Używasz kursu wpisanego ręcznie.</p>' : ''}
-    </div>`;
+    </details>
+    ${d.provisional ? '<p class="note">Kurs wstępny – tabela NBP na dziś jeszcze nie wyszła (publikacja ok. 12:15). <button type="button" class="copy" data-action="rate-refresh">Odśwież kurs</button></p>' : ''}
+    ${d.estimated ? '<p class="note">Data w przyszłości – to szacunek na ostatnim opublikowanym kursie.</p>' : ''}`;
 }
 
 function setText(id, t) { const el = $(id); if (el) el.textContent = t; }
+
+function renderDeadlines(res) {
+  const box = $('resDeadlines');
+  if (res.incomplete) { box.innerHTML = ''; return; }
+  if (!res.deadlines) {
+    box.innerHTML = '<p class="dl-note">Odprawa w Polsce: akcyzę, cło i VAT rozlicza agencja w zgłoszeniu celnym – bez AKC-U/S.</p>';
+    return;
+  }
+  const d = res.deadlines;
+  const item = (label, iso) => `<div><dt>${esc(label)}</dt><dd>${esc(fmtDate(iso))}<span>${esc(DAY_NAMES[weekday(iso)])}</span></dd></div>`;
+  box.innerHTML = `<dl class="dl">${item('Złóż AKC-U/S do', d.decl)}${item('Zapłać akcyzę do', d.pay)}</dl>`;
+}
+
+function renderPartners(res) {
+  const box = $('partners');
+  box.textContent = '';
+  const list = (Array.isArray(window.PARTNERS) ? window.PARTNERS : [])
+    .filter((p) => p && typeof p.text === 'string' && p.text.trim() && safeHttpsUrl(p.url))
+    .slice(0, MAX_PARTNERS);
+  if (res.incomplete || !list.length) { box.hidden = true; return; }
+  list.forEach((p) => {
+    const a = document.createElement('a');
+    a.className = 'partner';
+    a.href = safeHttpsUrl(p.url).toString();
+    a.target = '_blank';
+    a.rel = 'sponsored noopener';
+    const t = document.createElement('span');
+    t.className = 'partner-t';
+    t.textContent = p.text.trim().slice(0, 120);
+    const l = document.createElement('span');
+    l.className = 'partner-l';
+    l.textContent = 'link partnerski / reklama';
+    a.append(t, l);
+    box.appendChild(a);
+  });
+  box.hidden = false;
+}
 
 function renderResults(res) {
   lastResult = res;
   const st = res.st;
   const warnBox = $('resWarnings');
+  renderDeadlines(res);
+  renderPartners(res);
   if (res.incomplete) {
     setText('resExcise', '–'); setText('resTotal', '–'); setText('resTaxes', '–');
     setText('resExciseSub', res.incomplete);
-    setText('mbarExcise', '–'); setText('mbarTotal', '–');
     warnBox.innerHTML = '';
     $('resBreakdown').innerHTML = '';
-    $('cheatSheet').innerHTML = `<p class="text-sm text-slate-500">${esc(res.incomplete)}</p>`;
+    $('cheatSheet').innerHTML = `<p class="hint">${esc(res.incomplete)}</p>`;
     $('threshold').innerHTML = ''; $('allRates').innerHTML = '';
     return;
   }
-  setText('resKicker', st.route === 'noneu' && st.clearance === 'pl' ? 'Akcyza (w zgłoszeniu celnym)' : 'Akcyza do zapłaty (AKC-U/S)');
+  setText('resKicker', st.route === 'noneu' && st.clearance === 'pl' ? 'Akcyza (w zgłoszeniu celnym)' : 'Akcyza do zapłaty');
   setText('resExcise', zl0(res.excise));
   setText('resExciseSub', `${res.rule.label} · podstawa ${zl0(res.base)}`);
   setText('resTotal', zl0(Math.round(res.total)));
   setText('resTaxes', zl0(res.taxes));
-  setText('mbarExcise', zl0(res.excise));
-  setText('mbarTotal', zl0(Math.round(res.total)));
 
-  warnBox.innerHTML = res.warnings.map((w) => `<div class="rounded-lg bg-amber-50 border border-amber-200 px-3 py-2 text-sm text-amber-900">${esc(w)}</div>`).join('');
+  warnBox.innerHTML = res.warnings.map((w) => `<p class="note">${esc(w)}</p>`).join('');
 
   let html = '<tbody>';
   html += res.rows.map((r) => `<tr class="${r.sub ? 'sub' : ''}"><td>${esc(r.label)}</td><td class="num">${esc(r.value)}</td></tr>`).join('');
-  html += `<tr><td class="font-bold">Razem podatki i cło</td><td class="num">${esc(zl0(res.taxes))}</td></tr>`;
+  html += `<tr class="strong"><td>Razem podatki i cło</td><td class="num">${esc(zl0(res.taxes))}</td></tr>`;
   if (res.costRows.length) {
-    html += `<tr><th colspan="2" class="pt-3">Rejestracja i formalności</th></tr>`;
+    html += `<tr><th colspan="2">Rejestracja i formalności</th></tr>`;
     html += res.costRows.map((c) => `<tr class="sub"><td>${esc(c[0])}</td><td class="num">${esc(zl(c[1]))}</td></tr>`).join('');
-    html += `<tr><td class="font-bold">Razem koszty dodatkowe</td><td class="num">${esc(zl(res.costsTotal))}</td></tr>`;
+    html += `<tr class="strong"><td>Razem koszty dodatkowe</td><td class="num">${esc(zl(res.costsTotal))}</td></tr>`;
   }
-  html += `<tr class="sum"><td>SUMA – auto + podatki + koszty</td><td class="num">${esc(zl(res.total))}</td></tr>`;
+  html += `<tr class="sum"><td>Suma: auto + podatki + koszty</td><td class="num">${esc(zl(res.total))}</td></tr>`;
   html += '</tbody>';
-  if (res.notes.length) html += `<tbody><tr><td colspan="2" class="pt-3">${res.notes.map((n) => `<p class="hint">${esc(n)}</p>`).join('')}</td></tr></tbody>`;
+  if (res.notes.length) html += `<tbody><tr><td colspan="2">${res.notes.map((n) => `<p class="hint">${esc(n)}</p>`).join('')}</td></tr></tbody>`;
   $('resBreakdown').innerHTML = html;
 
   renderCheatSheet(res);
@@ -622,73 +619,61 @@ function cheatRows(res) {
   }
   return rows;
 }
-
-function deadlineBox(label, iso, raw, cls) {
-  const moved = iso !== raw ? ' (przesunięty z ' + fmtDate(raw) + ')' : '';
-  return `<div class="rounded-lg ${cls} p-3"><p class="text-[11px] uppercase font-bold">${esc(label)}</p><p class="font-extrabold text-lg">${esc(fmtDate(iso))}</p><p class="text-xs text-slate-600">${esc(DAY_NAMES[weekday(iso)] + moved)}</p></div>`;
-}
-
 function renderCheatSheet(res) {
   const st = res.st;
   const box = $('cheatSheet');
   if (!res.aksus) {
     setText('cheatTitle', 'Odprawa celna w Polsce – co z AKC-U/S?');
-    setText('cheatIntro', 'Przy imporcie z odprawą w Polsce akcyzę, cło i VAT wykazuje się w zgłoszeniu celnym (zwykle robi to agencja celna). Deklaracji AKC-U/S nie składasz.');
+    setText('cheatIntro', 'Akcyzę, cło i VAT wykazuje się w zgłoszeniu celnym (zwykle robi to agencja celna). Deklaracji AKC-U/S nie składasz.');
     const items = [
       ['Wartość celna', zl(res.wc)],
       ['Cło ' + pct(res.dutyRate), zl0(res.duty)],
       ['Akcyza ' + pct(res.rule.rate), zl0(res.excise)],
       ['VAT 23%', zl0(res.vat)],
-      ['Razem do zapłaty przy odprawie', zl0(res.taxes)],
+      ['Razem przy odprawie', zl0(res.taxes)],
       ['Pozycja CN', cnHeading(st.drive, st.fuel, st.cc)],
     ];
     box.innerHTML = `<table class="tbl"><tbody>${items.map((i) => `<tr><td>${esc(i[0])}</td><td class="num">${esc(i[1])}</td></tr>`).join('')}</tbody></table>
-      <p class="hint mt-2">Do rejestracji przygotuj dokument potwierdzający dopuszczenie auta do obrotu i zapłatę należności. Pełny 8-cyfrowy kod CN potwierdź w systemie ISZTAR.</p>`;
+      <p class="hint">Do rejestracji potrzebny jest dokument odprawy celnej. Pełny 8-cyfrowy kod CN sprawdzisz w systemie ISZTAR.</p>`;
     return;
   }
-  setText('cheatTitle', 'Ściągawka do deklaracji PUESC AKC-U/S');
-  setText('cheatIntro', 'Dane do przepisania w formularzu AKC-U/S na puesc.gov.pl. Kliknij „Kopiuj”, aby skopiować wartość.');
+  setText('cheatTitle', 'Dane do deklaracji AKC-U/S');
+  setText('cheatIntro', 'Przepisz je do formularza AKC-U/S na puesc.gov.pl. „Kopiuj” kopiuje wartość.');
   const rows = cheatRows(res);
-  const dl = res.deadlines;
-  box.innerHTML = `
-    ${dl ? `<div class="grid grid-cols-2 gap-2 mb-3">
-      ${deadlineBox('Złóż AKC-U/S do', dl.decl, dl.declRaw, 'bg-teal-50 border border-teal-200 text-teal-900')}
-      ${deadlineBox('Zapłać akcyzę do', dl.pay, dl.payRaw, 'bg-slate-50 border border-slate-200 text-slate-800')}
-    </div>` : ''}
-    <table class="tbl"><tbody>${rows.map((r) => `<tr><td class="text-slate-500 w-2/5">${esc(r[0])}</td><td class="font-semibold">${esc(r[1])}</td><td class="text-right">${r[2] != null ? `<button type="button" class="copy" data-copy="${esc(r[2])}">Kopiuj</button>` : ''}</td></tr>`).join('')}</tbody></table>
-    <p class="hint mt-2">Terminy liczone od daty wjazdu: 14 dni (deklaracja) i 30 dni (zapłata), z przesunięciem z soboty lub dnia wolnego na najbliższy dzień roboczy (art. 12 § 5 Ordynacji podatkowej). Pełny 8-cyfrowy kod CN potwierdź w systemie ISZTAR.</p>`;
+  box.innerHTML = `<table class="tbl cheat"><tbody>${rows.map((r) => `<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b>${r[2] != null ? ` <button type="button" class="copy" data-copy="${esc(r[2])}" aria-label="Kopiuj: ${esc(r[0])}">Kopiuj</button>` : ''}</td></tr>`).join('')}</tbody></table>
+    <p class="hint">Terminy: 14 dni na deklarację i 30 dni na zapłatę od dnia wjazdu; sobota lub święto przesuwa termin na najbliższy dzień roboczy (art. 12 § 5 Ordynacji podatkowej). Pełny kod CN sprawdzisz w ISZTAR.</p>`;
 }
 
 function renderThreshold(res) {
   const st = res.st;
   const box = $('threshold');
   if (!res.threshold) {
-    box.innerHTML = '<p class="text-sm text-slate-600">Auta elektryczne i wodorowe są zwolnione z akcyzy niezależnie od mocy – próg 2000 cm³ ich nie dotyczy.</p>';
+    box.innerHTML = '<p class="hint">Auta elektryczne i wodorowe są zwolnione z akcyzy – próg 2000 cm³ ich nie dotyczy.</p>';
   } else {
     const t = res.threshold;
     const total = t.diff + t.extraVat;
     const vatTxt = t.extraVat ? ` (w tym ${esc(zl0(t.extraVat))} VAT od wyższej akcyzy)` : '';
     let msg;
-    if (t.over3500) msg = `Silnik powyżej 3500 cm³ – stawka 18,6%. Wersja do 2000 cm³ kosztowałaby ${esc(zl0(t.aLo))} akcyzy.`;
-    else if (t.current === 'lo') msg = `Twój silnik mieści się w progu. Wersja powyżej 2000 cm³ kosztowałaby Cię dodatkowo <b>${esc(zl0(total))}</b>${vatTxt}.`;
-    else msg = `Gdyby silnik miał do 2000 cm³, akcyza byłaby niższa o <b>${esc(zl0(total))}</b>${vatTxt}.`;
+    if (t.over3500) msg = `Silnik powyżej 3500 cm³ – stawka 18,6%. Do 2000 cm³ akcyza wyniosłaby ${esc(zl0(t.aLo))}.`;
+    else if (t.current === 'lo') msg = `Mieścisz się w progu. Powyżej 2000 cm³ zapłaciłbyś o <b>${esc(zl0(total))}</b> więcej${vatTxt}.`;
+    else msg = `Do 2000 cm³ akcyza byłaby niższa o <b>${esc(zl0(total))}</b>${vatTxt}.`;
     const actual = t.over3500 ? res.rule : t.hi;
     const aActual = t.over3500 ? res.excise : t.aHi;
     const max = Math.max(t.aLo, aActual, 1);
     const hiLabel = t.over3500 ? 'powyżej 3500 cm³' : (st.drive === 'ice' ? 'powyżej 2000 cm³' : '2001–3500 cm³');
     box.innerHTML = `
-      <p class="text-sm text-slate-700">${msg}</p>
-      <div class="mt-3 space-y-2 text-sm">
-        <div><div class="flex justify-between"><span>do 2000 cm³ · ${esc(pct(t.lo.rate))}</span><b class="tabular-nums">${esc(zl0(t.aLo))}</b></div><div class="h-2 bg-slate-100 rounded"><div class="h-2 rounded bg-teal-600 bar" data-w="${(t.aLo / max) * 100}"></div></div></div>
-        <div><div class="flex justify-between"><span>${esc(hiLabel)} · ${esc(pct(actual.rate))}</span><b class="tabular-nums">${esc(zl0(aActual))}</b></div><div class="h-2 bg-slate-100 rounded"><div class="h-2 rounded bg-rose-500 bar" data-w="${(aActual / max) * 100}"></div></div></div>
+      <p>${msg}</p>
+      <div class="bars">
+        <div><p><span>do 2000 cm³ · ${esc(pct(t.lo.rate))}</span><b class="num">${esc(zl0(t.aLo))}</b></p><div class="track"><div class="bar bar-lo" data-w="${(t.aLo / max) * 100}"></div></div></div>
+        <div><p><span>${esc(hiLabel)} · ${esc(pct(actual.rate))}</span><b class="num">${esc(zl0(aActual))}</b></p><div class="track"><div class="bar bar-hi" data-w="${(aActual / max) * 100}"></div></div></div>
       </div>`;
     // szerokość ustawiana przez CSSOM – zgodne z Content-Security-Policy (bez atrybutów style)
     box.querySelectorAll('.bar').forEach((el) => { el.style.width = Math.max(0, Math.min(100, Number(el.dataset.w) || 0)) + '%'; });
   }
   const curId = categoryId(st.drive, st.cc);
-  $('allRates').innerHTML = '<tbody>' + ALL_CATEGORIES.map((c) => {
+  $('allRates').innerHTML = '<caption>Akcyza dla tej podstawy we wszystkich kategoriach</caption><tbody>' + ALL_CATEGORIES.map((c) => {
     const rule = exciseRule(c.drive, c.cc);
-    return `<tr class="${c.id === curId ? 'cur' : ''}"><td>${esc(c.name)}</td><td class="text-slate-500">${esc(pct(rule.rate))}</td><td class="num">${esc(zl0(roundPLN(res.base * rule.rate)))}</td></tr>`;
+    return `<tr class="${c.id === curId ? 'cur' : ''}"><td>${esc(c.name)}</td><td class="muted">${esc(pct(rule.rate))}</td><td class="num">${esc(zl0(roundPLN(res.base * rule.rate)))}</td></tr>`;
   }).join('') + '</tbody>';
 }
 
@@ -872,141 +857,45 @@ function syncRouteUI() {
   document.querySelectorAll('[data-show]').forEach((el) => { el.hidden = el.getAttribute('data-show') !== st.route; });
   const lbl = $('dateLabel'), hint = $('dateHint');
   if (st.route === 'noneu' && st.clearance === 'pl') {
-    lbl.textContent = 'Data odprawy celnej w Polsce (przyjęcia zgłoszenia celnego)';
-    hint.textContent = 'Wartość celną przelicza się po kursie celnym: kurs NBP z przedostatniej środy poprzedniego miesiąca, obowiązujący przez cały miesiąc odprawy.';
+    lbl.textContent = 'Data odprawy celnej w Polsce';
+    hint.textContent = 'Wartość celną przelicza się po kursie celnym: kurs NBP z przedostatniej środy poprzedniego miesiąca.';
   } else if (st.route === 'noneu') {
-    lbl.textContent = 'Data wjazdu auta do Polski (po odprawie w Niemczech)';
-    hint.textContent = 'Dzień powstania obowiązku podatkowego w akcyzie. Kurs NBP z tego dnia, a w weekend lub święto – ostatni kurs ogłoszony przed tym dniem.';
+    lbl.textContent = 'Data wjazdu do Polski (po odprawie w Niemczech)';
+    hint.textContent = 'Kurs NBP z tego dnia. W weekend lub święto – ostatni kurs przed tym dniem.';
   } else {
-    lbl.textContent = 'Data przekroczenia granicy Polski (wjazdu do kraju)';
-    hint.textContent = 'Co do zasady to dzień powstania obowiązku podatkowego. Kurs NBP pobierzemy z tego dnia, a jeśli NBP nie opublikował tabeli (weekend, święto) – z ostatniego dnia publikacji przed nim.';
+    lbl.textContent = 'Data wjazdu do Polski';
+    hint.textContent = 'Kurs NBP z tego dnia. W weekend lub święto – ostatni kurs przed tym dniem.';
   }
   $('fuelWrap').hidden = !st.needsEngine;
   $('ccWrap').hidden = !st.needsEngine;
+  $('ccHint').hidden = !st.needsEngine;
   document.querySelectorAll('span[data-cur]').forEach((el) => { el.textContent = st.currency; });
 }
 function syncVinUI() {
-  const v = normVin($('vinCv').value);
+  const v = normVin($('vin').value);
   const s = vinStatus(v);
-  $('vinCounter').textContent = `${v.length}/17`;
   const info = $('vinInfo');
-  $('vinCv').setAttribute('aria-invalid', s.state === 'len' || s.state === 'chars' ? 'true' : 'false');
-  if (s.state === 'empty') info.textContent = '– wpisz VIN, aby sprawdzić historię auta.';
-  else if (s.state === 'len') info.textContent = `– VIN musi mieć dokładnie 17 znaków (masz ${v.length}).`;
-  else if (s.state === 'chars') info.textContent = '– VIN zawiera niedozwolone znaki (litery I, O, Q nie występują w VIN).';
-  else info.textContent = `– poprawny format${s.reg ? ' · producent: ' + s.reg.country : ''}${s.checkWarn ? ' · uwaga: cyfra kontrolna (9. znak) się nie zgadza – sprawdź VIN' : ''}.`;
-  $('cvBtn').href = affiliateUrl(s.state === 'ok' ? v : '');
-  // podpowiedź cła na podstawie VIN
+  $('vin').setAttribute('aria-invalid', s.state === 'len' || s.state === 'chars' ? 'true' : 'false');
+  if (s.state === 'empty') info.textContent = '';
+  else if (s.state === 'len') info.textContent = `VIN ma 17 znaków (masz ${v.length}).`;
+  else if (s.state === 'chars') info.textContent = 'VIN nie zawiera liter I, O, Q.';
+  else info.textContent = `Poprawny VIN${s.reg ? ' · producent: ' + s.reg.country : ''}${s.checkWarn ? ' · cyfra kontrolna się nie zgadza – sprawdź VIN' : ''}.`;
   const hintEl = $('vinDutyHint');
   if (s.state === 'ok' && s.reg && radio('route') === 'noneu') {
     hintEl.hidden = false;
     hintEl.textContent = s.reg.us
-      ? 'VIN wskazuje producenta z USA – sprawdź, czy przysługuje cło 0% (potrzebny dowód pochodzenia).'
+      ? 'VIN wskazuje producenta z USA – może przysługiwać cło 0% (potrzebny dowód pochodzenia).'
       : `VIN wskazuje producenta: ${s.reg.country}. Cło 0% dla aut z USA tego auta nie obejmuje.`;
   } else hintEl.hidden = true;
-}
-function renderPrices() {
-  $('cvPrices').innerHTML = CONFIG.affiliate.prices.map((p, i) => `
-    <div class="rounded-lg border ${i === 2 ? 'border-blue-300 bg-blue-50' : 'border-slate-200'} p-2 text-center">
-      <p class="text-[11px] font-bold text-slate-500 uppercase">${esc(p.qty)}</p>
-      <p class="font-extrabold text-slate-900">${esc(p.price)}</p>
-      <p class="text-[11px] text-slate-500">${p.note ? esc(p.note) : '&nbsp;'}</p>
-    </div>`).join('');
 }
 function renderOwner() {
   document.querySelectorAll('[data-owner]').forEach((el) => { el.textContent = CONFIG.owner[el.getAttribute('data-owner')] || ''; });
   setText('legalDate', LEGAL_STATE);
-  const phone = String(CONFIG.lead.phone || '').replace(/[^\d+]/g, '');
-  if (/^\+?\d{9,15}$/.test(phone)) {
-    const b = $('leadPhoneBtn');
-    b.hidden = false;
-    b.href = 'tel:' + phone;
-    b.textContent = 'Zadzwoń: ' + CONFIG.lead.phone;
-  }
 }
 function recalc() {
   const st = readState();
   renderRateCard(st);
   renderResults(calculate(st));
-}
-function summaryText(res) {
-  if (!res || res.incomplete) return '';
-  const st = res.st;
-  return [
-    `Kierunek: ${st.route === 'eu' ? 'UE' : 'spoza UE (' + (st.clearance === 'pl' ? 'odprawa PL' : 'odprawa DE') + ')'}, kraj: ${st.countryName}`,
-    `Data: ${fmtDate(st.date)}, cena: ${money(st.price, st.currency)}`,
-    `Napęd: ${DRIVE_LABELS[st.drive]}${st.needsEngine ? ', ' + st.cc + ' cm³' : ''}`,
-    `Akcyza: ${zl0(res.excise)}, podatki razem: ${zl0(res.taxes)}, koszt całkowity: ${zl0(Math.round(res.total))}`,
-    st.vin ? `VIN: ${st.vin}` : '',
-  ].filter(Boolean).join('\n');
-}
-
-/* ------------------------ formularz zapytań ------------------------ */
-const PAGE_LOADED_AT = Date.now();
-const leadState = { sent: 0, lastAt: 0, busy: false };
-// usuwa znaki sterujące (np. ukryte nowe linie w polach jednowierszowych) i przycina długość
-function cleanText(v, max, multiline) {
-  let s = String(v == null ? '' : v);
-  s = multiline ? s.replace(/[\u0000-\u0009\u000B-\u001F\u007F]/g, '') : s.replace(/[\u0000-\u001F\u007F]/g, ' ');
-  return s.trim().slice(0, max);
-}
-async function submitLead(e) {
-  e.preventDefault();
-  const msg = $('leadMsg');
-  const f = e.currentTarget;
-  msg.className = 'text-sm text-red-700';
-  if (leadState.busy) return;
-  // pułapki na boty: ukryte pole i zbyt szybkie wysłanie – udajemy sukces, nic nie wysyłamy
-  if (f.elements._gotcha.value || Date.now() - PAGE_LOADED_AT < LEAD_MIN_FILL_MS) {
-    msg.className = 'text-sm text-emerald-700 font-semibold';
-    msg.textContent = 'Dziękujemy! Oddzwonimy najszybciej, jak to możliwe.';
-    return;
-  }
-  if (leadState.sent >= LEAD_MAX_PER_PAGE) { msg.textContent = 'Wysłano już kilka zapytań. Odczekaj chwilę lub zadzwoń.'; return; }
-  if (Date.now() - leadState.lastAt < LEAD_COOLDOWN_MS) { msg.textContent = 'Zapytanie zostało już wysłane. Kolejne możesz wysłać za minutę.'; return; }
-  const name = cleanText($('leadName').value, LEAD_LIMITS.imie);
-  const phone = cleanText($('leadPhone').value, LEAD_LIMITS.telefon);
-  const email = cleanText($('leadEmail').value, LEAD_LIMITS.email);
-  if (!name || !/^[+\d][\d\s()-]{7,19}$/.test(phone) || phone.replace(/\D/g, '').length < 9) { msg.textContent = 'Podaj imię i poprawny numer telefonu (min. 9 cyfr).'; return; }
-  if (email && !/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']{2,}$/.test(email)) { msg.textContent = 'Sprawdź adres e-mail.'; return; }
-  if (!$('leadConsent').checked) { msg.textContent = 'Zaznacz zgodę na przetwarzanie danych.'; return; }
-  const payload = {
-    imie: name, telefon: phone, email,
-    miasto: cleanText($('leadCity').value, LEAD_LIMITS.miasto),
-    wiadomosc: cleanText($('leadMsgText').value, LEAD_LIMITS.wiadomosc, true),
-    kalkulacja: $('leadAttach').checked ? cleanText(summaryText(lastResult), LEAD_LIMITS.kalkulacja, true) : '',
-    zgoda: 'tak – zgoda na kontakt i przekazanie danych agencji partnerskiej (' + new Date().toISOString() + ')',
-    _subject: 'Zapytanie: rejestracja auta / AKC-U/S',
-  };
-  const endpoint = CONFIG.lead.formEndpoint ? safeHttpsUrl(CONFIG.lead.formEndpoint) : null;
-  if (endpoint) {
-    leadState.busy = true;
-    msg.className = 'text-sm text-slate-600'; msg.textContent = 'Wysyłam…';
-    try {
-      const r = await fetch(endpoint.toString(), {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload), credentials: 'omit', redirect: 'error',
-      });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      leadState.sent += 1; leadState.lastAt = Date.now();
-      msg.className = 'text-sm text-emerald-700 font-semibold';
-      msg.textContent = 'Dziękujemy! Oddzwonimy najszybciej, jak to możliwe.';
-      f.reset(); $('leadCity').value = 'Łódź';
-    } catch (err) {
-      msg.textContent = 'Nie udało się wysłać formularza. Spróbuj ponownie lub zadzwoń.';
-    } finally { leadState.busy = false; }
-    return;
-  }
-  const mail = String(CONFIG.lead.email || '');
-  if (/^[^\s@<>"'?&]+@[^\s@<>"'?&]+\.[a-z]{2,}$/i.test(mail)) {
-    const body = Object.entries(payload).filter(([k, v]) => v && k !== '_subject').map(([k, v]) => `${k}: ${v}`).join('\n');
-    leadState.sent += 1; leadState.lastAt = Date.now();
-    window.location.href = `mailto:${mail}?subject=${encodeURIComponent(payload._subject)}&body=${encodeURIComponent(body)}`;
-    msg.className = 'text-sm text-slate-600';
-    msg.textContent = 'Otworzyliśmy Twój program pocztowy – wyślij przygotowaną wiadomość.';
-    return;
-  }
-  msg.textContent = 'Formularz nie jest jeszcze skonfigurowany. Spróbuj później.';
 }
 async function copyValue(btn) {
   const v = btn.getAttribute('data-copy');
@@ -1027,7 +916,6 @@ function init() {
   fillCountries('eu');
   $('date').value = todayWarsaw();
   $('date').max = addDays(todayWarsaw(), 366);
-  renderPrices();
   renderOwner();
   syncRouteUI();
   syncVinUI();
@@ -1052,22 +940,16 @@ function init() {
   $('calc-form').addEventListener('submit', (e) => e.preventDefault());
   $('calc-form').addEventListener('input', (e) => {
     if (e.target.id === 'date') return;
-    if (e.target.id === 'vin') { $('vinCv').value = e.target.value; syncVinUI(); }
+    if (e.target.id === 'vin') syncVinUI();
     recalc();
   });
   $('calc-form').addEventListener('change', (e) => { if (e.target.type === 'checkbox' || e.target.type === 'radio') recalc(); });
-  $('vinCv').addEventListener('input', () => { $('vin').value = $('vinCv').value; syncVinUI(); recalc(); });
-  $('cvBtn').addEventListener('click', (e) => {
-    const v = normVin($('vinCv').value);
-    const s = vinStatus(v);
-    if (s.state === 'len' || s.state === 'chars') {
-      e.preventDefault();
-      $('vinCv').focus();
-      $('vinInfo').textContent = '– popraw VIN (17 znaków, bez liter I, O, Q), aby sprawdzić historię auta.';
-    }
+  $('showResult').addEventListener('click', () => {
+    const r = $('wynik');
+    r.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    r.focus({ preventScroll: true });
   });
   $('pdfBtn').addEventListener('click', downloadPdf);
-  $('leadForm').addEventListener('submit', submitLead);
   document.addEventListener('click', (e) => {
     const b = e.target.closest('.copy');
     if (!b) return;
