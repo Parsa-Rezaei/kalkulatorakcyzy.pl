@@ -536,6 +536,27 @@ function renderPartners(res) {
     .slice(0, MAX_PARTNERS);
   if (res.incomplete || !list.length) { box.hidden = true; return; }
   list.forEach((p) => {
+    const b = p.banner;
+    if (b && safeHttpsUrl(b.img) && safeHttpsUrl(b.href)) {
+      const a = document.createElement('a');
+      a.className = 'partner-banner';
+      a.href = safeHttpsUrl(b.href).toString();
+      a.target = '_blank';
+      a.rel = 'sponsored noopener';
+      const img = document.createElement('img');
+      img.src = safeHttpsUrl(b.img).toString();
+      img.width = Number(b.width) || 750;
+      img.height = Number(b.height) || 200;
+      img.alt = String(b.alt || p.text || 'Reklama').slice(0, 120);
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      const tag = document.createElement('span');
+      tag.className = 'partner-tag';
+      tag.textContent = 'Reklama';
+      a.append(img, tag);
+      box.appendChild(a);
+      return;
+    }
     const a = document.createElement('a');
     a.className = 'partner';
     a.href = safeHttpsUrl(p.url).toString();

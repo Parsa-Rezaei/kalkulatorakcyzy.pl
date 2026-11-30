@@ -159,6 +159,9 @@
   .partner-t { font-weight: 600; }
   .partner-t::after { content: " →"; color: var(--accent); }
   .partner-l { font-size: .75rem; color: var(--muted); }
+  .partner-banner { position: relative; display: block; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); line-height: 0; }
+  .partner-banner img { display: block; max-width: 100%; width: 100%; height: auto; }
+  .partner-tag { position: absolute; top: 6px; right: 6px; line-height: 1.4; padding: 1px 7px; border-radius: 6px; background: rgba(11, 18, 32, .72); color: #fff; font-size: .7rem; font-weight: 600; }
 
   .res-more { padding: 6px 20px 20px; display: grid; gap: 4px; min-width: 0; }
   .res-more details { border-bottom: 1px solid var(--line); padding-bottom: 6px; min-width: 0; overflow-x: auto; }
