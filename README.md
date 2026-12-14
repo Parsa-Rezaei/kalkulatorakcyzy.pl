@@ -1,4 +1,4 @@
-# Akcyzator – Kalkulator Akcyzy Samochodowej 2026 z kursem NBP z dnia wjazdu
+# kalkulatorakcyzy.pl – Kalkulator akcyzy na samochód 2026 z kursem NBP z dnia wjazdu
 
 **[PL]** Darmowy kalkulator akcyzy za samochód sprowadzony z UE i spoza UE (USA, Kanada, Wielka Brytania, Szwajcaria). Sam pobiera kurs średni NBP z dnia wjazdu do Polski, a w weekend lub święto ostatni kurs ogłoszony przed tym dniem (art. 104 ust. 12–13 ustawy o podatku akcyzowym). Liczy cło, akcyzę i VAT, terminy AKC-U/S oraz koszty rejestracji i tworzy kosztorys PDF.
 
@@ -14,6 +14,15 @@
 - **Kontakt i reklama:** `kontakt.html` (telefon tylko tam). Stopka: box „Twoja reklama tutaj”.
 - Nowe pliki: `404.html`, `llms.txt`, `.well-known/security.txt`. `robots.txt` wskazuje `sitemap.xml`.
 - Formularz zapytań i moduł carVertical zostały usunięte ze strony głównej (formularz nie był skonfigurowany).
+
+## Aktualizacja 14.12.2026 – testy, SEO, poradniki
+
+- **Build:** `npm install && npm run build` – kompiluje `assets/app.css` i generuje `sitemap.xml` (wszystkie strony bez `noindex`, lastmod z gita).
+- **Testy:** `npm test` – testy jednostkowe reguł (`tests/unit.test.mjs`, oczekiwane kwoty policzone ręcznie wg ustawy) i E2E w Chromium (`tests/e2e.mjs`; wymaga Playwright, np. `NODE_PATH=$(npm root -g) npm test`).
+- **Strony:** `/`, `/kontakt` (O serwisie i kontakt), `/polityka-prywatnosci` (prywatność, cookies, regulamin), 4 poradniki w `/poradnik/`, `404.html`, `llms.txt`.
+- **Stan prawny:** 13.12.2026 – sprawdzony w tekście jedn. ustawy o podatku akcyzowym (Dz.U. 2026 poz. 412) i Ordynacji podatkowej (Dz.U. 2026 poz. 622).
+- **Poprawka:** przy imporcie z odprawą w Polsce do podstawy akcyzy wlicza się koszty transportu do pierwszego miejsca przeznaczenia w kraju (art. 104 ust. 4).
+- **CSP** dopuszcza Cloudflare Web Analytics (`static.cloudflareinsights.com`, `cloudflareinsights.com`) i obrazy `partner.rankomat.pl`.
 
 ---
 

@@ -2,15 +2,35 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.nbp.pl; form-action 'self'; base-uri 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: https://partner.rankomat.pl; font-src 'self'; connect-src 'self' https://api.nbp.pl https://cloudflareinsights.com; form-action 'self'; base-uri 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nie znaleziono strony | kalkulatorakcyzy.pl</title>
-<meta name="description" content="Ta strona nie istnieje. Przejdź do kalkulatora akcyzy samochodowej 2026.">
+<title>Nie znaleziono strony (404) – kalkulator akcyzy na samochód</title>
+<meta name="description" content="Ta strona nie istnieje albo zmieniła adres. Przejdź do kalkulatora akcyzy na samochód 2026 z kursem NBP z dnia wjazdu albo do poradników o AKC-U/S.">
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f6b5c">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:site_name" content="kalkulatorakcyzy.pl">
+<meta property="og:title" content="Nie znaleziono strony (404) – kalkulator akcyzy na samochód">
+<meta property="og:description" content="Ta strona nie istnieje albo zmieniła adres. Przejdź do kalkulatora akcyzy na samochód 2026 z kursem NBP z dnia wjazdu albo do poradników o AKC-U/S.">
+<meta property="og:url" content="https://kalkulatorakcyzy.pl/404">
+<meta property="og:image" content="https://kalkulatorakcyzy.pl/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="kalkulatorakcyzy.pl – kalkulator akcyzy na samochód 2026 z kursem NBP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nie znaleziono strony (404) – kalkulator akcyzy na samochód">
+<meta name="twitter:description" content="Ta strona nie istnieje albo zmieniła adres. Przejdź do kalkulatora akcyzy na samochód 2026 z kursem NBP z dnia wjazdu albo do poradników o AKC-U/S.">
+<meta name="twitter:image" content="https://kalkulatorakcyzy.pl/og-image.png">
 <link rel="stylesheet" href="/assets/app.css">
 </head>
 <body>
+<a class="skip" href="#tresc">Przejdź do treści</a>
 <header class="site-header">
   <div class="wrap header-in">
     <a href="/" class="brand" aria-label="kalkulatorakcyzy.pl – strona główna">
@@ -18,24 +38,40 @@
       <span>kalkulator<b>akcyzy</b>.pl</span>
     </a>
     <nav class="nav" aria-label="Menu">
-      <a href="/#kalkulator">Kalkulator</a>
-      <a href="/#faq">FAQ</a>
+      <a class="nav-x" href="/#kalkulator">Kalkulator</a>
+      <a class="nav-x" href="/#poradniki">Poradniki</a>
+      <a class="nav-x" href="/#faq">FAQ</a>
+      <a href="/kontakt">Kontakt</a>
     </nav>
   </div>
 </header>
-<main class="wrap page">
+<main id="tresc" class="wrap page">
   <h1>Nie ma takiej strony</h1>
   <p>Adres mógł się zmienić albo zawierać literówkę.</p>
   <p><a class="btn btn-primary" href="/">Przejdź do kalkulatora akcyzy</a></p>
+  <ul>
+    <li><a href="/poradnik/akc-us-jak-wypelnic">AKC-U/S – jak wypełnić krok po kroku</a></li>
+    <li><a href="/poradnik/akcyza-hybryda-elektryk-2026">Akcyza na hybrydę i elektryka 2026</a></li>
+    <li><a href="/#faq">Najczęstsze pytania o akcyzę</a></li>
+  </ul>
 </main>
+
 <footer class="site-footer">
   <div class="wrap">
+    <aside class="ad" aria-labelledby="adTitle">
+      <p class="ad-k">Reklama</p>
+      <p class="ad-t" id="adTitle">Twoja reklama tutaj</p>
+      <p class="ad-d">Import aut, komis, transport lawetą? Dotrzyj do osób, które właśnie sprowadzają samochód.</p>
+      <a class="btn btn-ghost" href="/kontakt#reklama">Napisz do nas</a>
+    </aside>
     <p class="disc">Strona może zawierać linki partnerskie. Jeśli coś kupisz przez taki link, możemy otrzymać prowizję – bez dodatkowych kosztów dla Ciebie.</p>
+    <p class="disc">Stan prawny na: 13.12.2026 · Ostatnia aktualizacja: <time datetime="2026-12-14">14.12.2026</time> · Kursy walut: API Narodowego Banku Polskiego (tabela A). Serwis ma charakter informacyjny – to nie jest porada prawna ani podatkowa.</p>
     <nav class="foot-nav" aria-label="Stopka">
-      <a href="/kontakt.html">Kontakt / Reklama</a>
-      <a href="/#prywatnosc">Polityka prywatności</a>
-      <a href="/#regulamin">Regulamin</a>
+      <a href="/kontakt">O serwisie i kontakt</a>
+      <a href="/polityka-prywatnosci">Polityka prywatności i cookies</a>
+      <a href="/polityka-prywatnosci#regulamin">Regulamin</a>
     </nav>
+    <p class="disc">Zobacz też: <a href="https://karaufg.pl/">karaufg.pl – kalkulator kary UFG za brak OC</a></p>
     <p class="disc">© 2026 kalkulatorakcyzy.pl</p>
   </div>
 </footer>

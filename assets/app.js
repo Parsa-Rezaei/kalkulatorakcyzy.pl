@@ -12,7 +12,7 @@ const CONFIG = {
   },
 };
 const MAX_PARTNERS = 2;
-const LEGAL_STATE = '24.10.2026';
+const LEGAL_STATE = '13.12.2026';
 const NBP_API = 'https://api.nbp.pl/api/exchangerates/rates/a';
 const MAX_DAYS_BACK = 7; // najdłuższa przerwa w publikacji tabel NBP (np. 22–26.12.2029) to 5 dni
 const NBP_FIRST_DAY = '2002-01-02'; // od tej daty API NBP udostępnia tabelę A
@@ -361,13 +361,15 @@ function calculate(st) {
       res.warnings.push('Cło 0% dla aut pochodzenia amerykańskiego stosuje się od 1.07.2026 r. (rozporządzenie (UE) 2026/1455). Dla wcześniejszej daty przyjęto 10%.');
     }
     duty = roundPLN(wc * dutyRate);
-    base = roundPLN(wc + duty);
+    // art. 104 ust. 4: przy imporcie (odprawa w Polsce) do podstawy wlicza się koszty transportu do pierwszego miejsca przeznaczenia w kraju;
+    // przy odprawie w Niemczech (art. 104 ust. 6) – tylko koszty do miejsca objęcia procedurą celną, czyli bez transportu z portu
+    base = roundPLN(wc + duty + (st.clearance === 'pl' ? st.postBorder : 0));
     excise = roundPLN(base * rule.rate);
     res.rows.push({ label: `Cena zakupu (${money(st.price, cur)})`, value: zl(st.price * r), sub: true });
     res.rows.push({ label: `Koszty do granicy UE (${money(st.transportBorder, cur)})`, value: zl(st.transportBorder * r), sub: true });
     res.rows.push({ label: `Wartość celna (${money(wcCur, cur)}${cur !== 'PLN' ? ' × ' + rate4(r) : ''})`, value: zl(wc) });
     res.rows.push({ label: `Cło ${pct(dutyRate)}${st.clearance === 'de' ? ' – płatne w Niemczech' : ''}`, value: zl0(duty), strong: true });
-    res.rows.push({ label: 'Podstawa akcyzy: wartość celna + cło (zaokr.)', value: zl0(base), sub: true });
+    res.rows.push({ label: `Podstawa akcyzy: wartość celna + cło${st.clearance === 'pl' && st.postBorder ? ' + transport z portu' : ''} (zaokr.)`, value: zl0(base), sub: true });
     res.rows.push({ label: `Akcyza ${pct(rule.rate)}${st.clearance === 'de' ? ' – w Polsce (AKC-U/S)' : ''}`, value: zl0(excise), strong: true });
     if (st.clearance === 'pl') {
       vatRate = 0.23;
@@ -379,7 +381,7 @@ function calculate(st) {
       vatBase = roundPLN(wc + duty + st.postBorder);
       vatLabel = 'Niemiecki VAT importowy (EUSt) 19%';
       res.rows.push({ label: `Podstawa EUSt: wartość celna + cło${st.postBorder ? ' + koszty od portu' : ''} (bez polskiej akcyzy)`, value: zl0(vatBase), sub: true });
-      res.notes.push('Przy odprawie w Niemczech cło i VAT (EUSt) płacisz w euro po niemieckim kursie celnym – kwoty w złotych są orientacyjne. Urząd skarbowy może przyjąć inną podstawę akcyzy niż wartość celna z cłem; potwierdź ją z agencją celną przed złożeniem AKC-U/S.');
+      res.notes.push('Przy odprawie w Niemczech cło i VAT (EUSt) płacisz w euro po niemieckim kursie celnym – kwoty w złotych są orientacyjne. Podstawą akcyzy w Polsce jest wartość celna z cłem (art. 104 ust. 6 ustawy o podatku akcyzowym) – deklarację składasz na formularzu AKC-US.');
     }
     vat = roundPLN(vatBase * vatRate);
     res.rows.push({ label: vatLabel, value: zl0(vat), strong: true });
@@ -617,7 +619,7 @@ function renderResults(res) {
 function cheatRows(res) {
   const st = res.st, R = res.R;
   const rows = [];
-  rows.push(['Deklaracja', 'AKC-U/S – składana na puesc.gov.pl', null]);
+  rows.push(['Deklaracja', 'AKC-US (1), potocznie AKC-U/S – na puesc.gov.pl', null]);
   rows.push(['Data powstania obowiązku podatkowego', fmtDateLong(st.date), st.date]);
   rows.push(['Kraj nabycia', st.countryName + (st.clearance === 'de' ? ' (odprawa celna w Niemczech)' : ''), null]);
   if (st.model) rows.push(['Marka i model', st.model, st.model]);
@@ -658,8 +660,8 @@ function renderCheatSheet(res) {
       <p class="hint">Do rejestracji potrzebny jest dokument odprawy celnej. Pełny 8-cyfrowy kod CN sprawdzisz w systemie ISZTAR.</p>`;
     return;
   }
-  setText('cheatTitle', 'Dane do deklaracji AKC-U/S');
-  setText('cheatIntro', 'Przepisz je do formularza AKC-U/S na puesc.gov.pl. „Kopiuj” kopiuje wartość.');
+  setText('cheatTitle', 'Dane do deklaracji AKC-US (AKC-U/S)');
+  setText('cheatIntro', 'Przepisz je do formularza AKC-US (1) na puesc.gov.pl. „Kopiuj” kopiuje wartość.');
   const rows = cheatRows(res);
   box.innerHTML = `<table class="tbl cheat"><tbody>${rows.map((r) => `<tr><td>${esc(r[0])}</td><td><b>${esc(r[1])}</b>${r[2] != null ? ` <button type="button" class="copy" data-copy="${esc(r[2])}" aria-label="Kopiuj: ${esc(r[0])}">Kopiuj</button>` : ''}</td></tr>`).join('')}</tbody></table>
     <p class="hint">Terminy: 14 dni na deklarację i 30 dni na zapłatę od dnia wjazdu; sobota lub święto przesuwa termin na najbliższy dzień roboczy (art. 12 § 5 Ordynacji podatkowej). Pełny kod CN sprawdzisz w ISZTAR.</p>`;

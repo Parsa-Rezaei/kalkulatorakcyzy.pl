@@ -1,0 +1,14 @@
+{
+  "name": "kalkulatorakcyzy.pl",
+  "private": true,
+  "type": "module",
+  "description": "Kalkulator akcyzy na samochód 2026 – statyczna strona (Cloudflare Pages).",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/unit.test.mjs && node tests/e2e.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "4.3.3",
+    "tailwindcss": "4.3.3"
+  }
+}

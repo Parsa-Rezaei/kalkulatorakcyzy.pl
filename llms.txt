@@ -1,16 +1,32 @@
 # kalkulatorakcyzy.pl
 
-> Darmowy kalkulator akcyzy samochodowej 2026 dla aut sprowadzanych do Polski z UE i spoza UE (np. USA). Automatycznie pobiera kurs średni NBP (tabela A) z dnia wjazdu, a w weekend lub święto ostatni kurs ogłoszony przed tym dniem (art. 104 ust. 12–13 ustawy o podatku akcyzowym). Liczy akcyzę, cło i VAT, terminy deklaracji AKC-U/S i koszty rejestracji. Stan prawny: 24.10.2026.
+> Darmowy kalkulator akcyzy na samochód osobowy sprowadzany do Polski z UE i spoza UE (np. USA) – z automatycznym kursem średnim NBP z dnia wjazdu, terminami deklaracji AKC-U/S i kosztami rejestracji.
+
+Stan prawny na: 13.12.2026 · Ostatnia aktualizacja: 14.12.2026
 
 ## Najważniejsze zasady (2026)
 
-- Stawki akcyzy: 3,1% (spalinowy do 2000 cm³), 18,6% (powyżej 2000 cm³), 1,55% (hybryda HEV/MHEV do 2000 cm³), 9,3% (hybryda 2001–3500 cm³), 0% (elektryczne, wodorowe, PHEV do 2000 cm³ – zwolnienia do 31.12.2029).
-- AKC-U/S: złożenie w 14 dni, zapłata w 30 dni od powstania obowiązku podatkowego, nie później niż w dniu rejestracji.
-- Import spoza UE: cło 10% (0% dla aut pochodzenia USA od 1.07.2026, rozp. UE 2026/1455), akcyza od wartości celnej z cłem, VAT 23%.
+- Stawki akcyzy (art. 105 ustawy o podatku akcyzowym): 3,1% – silnik do 2000 cm³; 18,6% – powyżej 2000 cm³; 1,55% – hybryda bez ładowania z zewnątrz (HEV/MHEV) do 2000 cm³; 9,3% – hybryda (także plug-in) 2001–3500 cm³.
+- Zwolnienia: samochody elektryczne i wodorowe (art. 109a); hybrydy plug-in do 2000 cm³ do 31.12.2029 r. (art. 163a).
+- Kurs: kurs średni NBP z dnia powstania obowiązku podatkowego, a gdy go nie ogłoszono – ostatni wcześniejszy (art. 104 ust. 12–13).
+- Podstawa: przy zakupie w UE – kwota należna za auto (art. 104 ust. 1 pkt 2); przy imporcie – wartość celna + cło + koszty transportu do pierwszego miejsca przeznaczenia w Polsce (art. 104 ust. 1 pkt 3 i ust. 4).
+- Terminy: deklaracja AKC-U/S (formularz AKC-US na PUESC) w 14 dni, zapłata w 30 dni od dnia powstania obowiązku podatkowego, najpóźniej w dniu rejestracji (art. 106 ust. 2–3); termin w sobotę lub święto przechodzi na następny dzień roboczy (art. 12 § 5 Ordynacji podatkowej).
+- Zaokrąglenia: podstawa i kwota akcyzy do pełnych złotych (art. 63 § 1 Ordynacji podatkowej).
 
-## Strony
+## Kluczowe strony
 
-- [Kalkulator akcyzy](https://kalkulatorakcyzy.pl/): kalkulator, stawki, kurs NBP, import z USA, terminy, FAQ
-- [Kontakt i reklama](https://kalkulatorakcyzy.pl/kontakt.html)
+- [Kalkulator akcyzy na samochód 2026](https://kalkulatorakcyzy.pl/): kalkulator z kursem NBP, wzór, 2 przykłady liczbowe, stawki, FAQ.
+- [AKC-U/S – jak wypełnić i złożyć](https://kalkulatorakcyzy.pl/poradnik/akc-us-jak-wypelnic): formularz AKC-US na PUESC krok po kroku, terminy 14 i 30 dni, PZAS.
+- [Akcyza na hybrydę i auto elektryczne 2026](https://kalkulatorakcyzy.pl/poradnik/akcyza-hybryda-elektryk-2026): stawki 0%, 1,55%, 9,3%, mild hybrid, zaświadczenie o zwolnieniu.
+- [Podstawa akcyzy: cena, wartość celna, wartość rynkowa](https://kalkulatorakcyzy.pl/poradnik/podstawa-akcyzy-wartosc-celna): co wchodzi do podstawy, kurs NBP, zaniżona cena.
+- [Akcyza za auto z Niemiec 2026](https://kalkulatorakcyzy.pl/poradnik/akcyza-auto-z-niemiec): od zakupu do rejestracji, z przykładem.
+- [O serwisie i kontakt](https://kalkulatorakcyzy.pl/kontakt): kto prowadzi serwis, źródła danych, zastrzeżenie.
 
-Wynik ma charakter informacyjny i nie stanowi doradztwa podatkowego.
+## Źródła
+
+- Ustawa z dnia 6 grudnia 2008 r. o podatku akcyzowym, tekst jedn. Dz.U. 2026 poz. 412: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000412
+- Ustawa – Ordynacja podatkowa, tekst jedn. Dz.U. 2026 poz. 622: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000622
+- PUESC – deklaracja akcyzowa od samochodu: https://puesc.gov.pl/uslugi/zloz-deklaracje-akcyzowa-od-samochodu-i-uzyskaj-potwierdzenie-zaplaty
+- NBP – API kursów walut: https://api.nbp.pl/
+
+Wyniki mają charakter informacyjny i nie są poradą prawną ani podatkową.

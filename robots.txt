@@ -1,4 +1,15 @@
+# kalkulatorakcyzy.pl – wszystkie roboty mogą indeksować całą stronę
 User-agent: *
+Allow: /
+
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Applebot
 Allow: /
 
 Sitemap: https://kalkulatorakcyzy.pl/sitemap.xml
