@@ -74,3 +74,12 @@ test('walidacja wejścia', () => {
   assert.equal(T.parseRate('<script>'), 0); assert.equal(T.parseRate('4,2512'), 4.2512);
   assert.match(calc({ price: 0 }).incomplete, /cenę/); assert.match(calc({ price: 1000, cc: 0 }).incomplete, /pojemność/);
 });
+
+test('przekierowanie www/http na https://kalkulatorakcyzy.pl (functions/_middleware.js)', async () => {
+  const { canonicalRedirect } = await import('../functions/_middleware.js');
+  assert.equal(canonicalRedirect('https://www.kalkulatorakcyzy.pl/poradnik/akc-us-jak-wypelnic?x=1'), 'https://kalkulatorakcyzy.pl/poradnik/akc-us-jak-wypelnic?x=1');
+  assert.equal(canonicalRedirect('http://www.kalkulatorakcyzy.pl/'), 'https://kalkulatorakcyzy.pl/');
+  assert.equal(canonicalRedirect('http://kalkulatorakcyzy.pl/kontakt'), 'https://kalkulatorakcyzy.pl/kontakt');
+  assert.equal(canonicalRedirect('https://kalkulatorakcyzy.pl/'), null);
+  assert.equal(canonicalRedirect('https://kalkulatorakcyzy-pl.pages.dev/'), null);
+});

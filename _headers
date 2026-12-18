@@ -23,3 +23,5 @@
   X-Robots-Tag: noindex
 /404.html
   X-Robots-Tag: noindex
+/functions/*
+  X-Robots-Tag: noindex
