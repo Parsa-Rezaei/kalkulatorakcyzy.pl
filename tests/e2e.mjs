@@ -112,6 +112,27 @@ try {
     check('JSON-LD: WebSite, Organization, WebApplication, FAQPage', ['WebSite', 'Organization', 'WebApplication', 'FAQPage'].every((t) => types.includes(t)), types);
     check('JSON-LD bez ocen i recenzji', !/aggregateRating|"review"/i.test(html));
   }
+  // Spójność treści: stawki hybryd, jednoznaczna tabela, daty
+  {
+    const strip = (h) => h.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+    const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+    const intro = strip(html.match(/<p class="answer">([\s\S]*?)<\/p>/)[1]);
+    const faqs = [...html.matchAll(/<details class="faq"><summary>(.*?)<\/summary><p>(.*?)<\/p>/g)].map((m) => [m[1], strip(m[2])]);
+    const hyb = (t) => ({ a: /HEV, MHEV\) do 2000 cm³ płacą 1,55%/.test(t), b: /2001–3500 cm³ – 9,3%/.test(t), c: /powyżej 3500 cm³ – 18,6%/.test(t) });
+    const f1 = faqs.find(([q]) => /Ile wynosi akcyza/.test(q))[1], f2 = faqs.find(([q]) => /akcyza na hybrydę/i.test(q))[1];
+    const all = [['wstęp', intro], ['FAQ „Ile wynosi”', f1], ['FAQ „hybrydę”', f2]];
+    all.forEach(([n, t]) => { const h = hyb(t); check(`stawki hybryd w: ${n} (1,55% / 9,3% / 18,6% >3500)`, h.a && h.b && h.c, t.slice(0, 200)); });
+    check('tabela stawek: osobne wiersze „powyżej 2000 cm³” (spalinowy) i „powyżej 3500 cm³” (hybryda), bez „2000 cm³ / 3500 cm³”', /Spalinowy[^<]*<\/td><td>powyżej 2000 cm³<\/td>/.test(html) && /Hybryda \(HEV, MHEV, PHEV\)<\/td><td>powyżej 3500 cm³<\/td>/.test(html) && !/2000 cm³ \/ 3500 cm³/.test(html));
+    const dates = new Set(); const files = ['index.html', 'kontakt.html', 'polityka-prywatnosci.html', '404.html', ...fs.readdirSync(path.join(ROOT, 'poradnik')).map((f) => 'poradnik/' + f)];
+    let ok = true; const bad = [];
+    for (const f of files) { const t = fs.readFileSync(path.join(ROOT, f), 'utf8');
+      for (const m of t.matchAll(/Stan prawny na:\s*(?:<[^>]+>)?\s*(\d\d\.\d\d\.\d{4})/g)) dates.add(m[1]);
+      for (const m of t.matchAll(/Ostatnia aktualizacja:\s*<time datetime="(\d{4}-\d\d-\d\d)">(\d\d\.\d\d\.\d{4})/g)) { dates.add(m[2]); const [y, mo, d] = m[1].split('-'); if (`${d}.${mo}.${y}` !== m[2]) { ok = false; bad.push(f); } }
+      for (const m of t.matchAll(/"dateModified": "(\d{4}-\d\d-\d\d)"/g)) { const [y, mo, d] = m[1].split('-'); dates.add(`${d}.${mo}.${y}`); } }
+    const llms = fs.readFileSync(path.join(ROOT, 'llms.txt'), 'utf8').match(/Stan prawny na: (\S+) · Ostatnia aktualizacja: (\S+)/); if (llms) { dates.add(llms[1]); dates.add(llms[2]); }
+    const app = fs.readFileSync(path.join(ROOT, 'assets/app.js'), 'utf8').match(/LEGAL_STATE = '([^']+)'/)[1]; dates.add(app);
+    check(`daty „Stan prawny”, „Ostatnia aktualizacja”, dateModified, llms.txt, app.js zgodne (${[...dates].join(', ')})`, ok && dates.size === 1, bad.join(',') || [...dates].join(','));
+  }
   // 2) Linki wewnętrzne
   {
     let bad = [];

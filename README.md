@@ -20,7 +20,7 @@
 - **Build:** `npm install && npm run build` – kompiluje `assets/app.css` i generuje `sitemap.xml` (wszystkie strony bez `noindex`, lastmod z gita).
 - **Testy:** `npm test` – testy jednostkowe reguł (`tests/unit.test.mjs`, oczekiwane kwoty policzone ręcznie wg ustawy) i E2E w Chromium (`tests/e2e.mjs`; wymaga Playwright, np. `NODE_PATH=$(npm root -g) npm test`).
 - **Strony:** `/`, `/kontakt` (O serwisie i kontakt), `/polityka-prywatnosci` (prywatność, cookies, regulamin), 4 poradniki w `/poradnik/`, `404.html`, `llms.txt`.
-- **Stan prawny:** 13.12.2026 – sprawdzony w tekście jedn. ustawy o podatku akcyzowym (Dz.U. 2026 poz. 412) i Ordynacji podatkowej (Dz.U. 2026 poz. 622).
+- **Stan prawny:** 19.12.2026 – sprawdzony w tekstach jedn. ustawy o podatku akcyzowym (Dz.U. 2026 poz. 412) i Ordynacji podatkowej (Dz.U. 2026 poz. 622) wraz z nowelizacjami z 2026 r. (poz. 414, 846, 1398, 1540 – żadna nie zmienia przepisów o akcyzie na samochody; poz. 846 zmienia brzmienie art. 12 § 5 Ordynacji bez zmiany skutków dla terminów).
 - **Poprawka:** przy imporcie z odprawą w Polsce do podstawy akcyzy wlicza się koszty transportu do pierwszego miejsca przeznaczenia w kraju (art. 104 ust. 4).
 - **CSP** dopuszcza Cloudflare Web Analytics (`static.cloudflareinsights.com`, `cloudflareinsights.com`) i obrazy `partner.rankomat.pl`.
 

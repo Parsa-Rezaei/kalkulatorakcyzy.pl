@@ -12,7 +12,7 @@ const CONFIG = {
   },
 };
 const MAX_PARTNERS = 2;
-const LEGAL_STATE = '13.12.2026';
+const LEGAL_STATE = '19.12.2026';
 const NBP_API = 'https://api.nbp.pl/api/exchangerates/rates/a';
 const MAX_DAYS_BACK = 7; // najdłuższa przerwa w publikacji tabel NBP (np. 22–26.12.2029) to 5 dni
 const NBP_FIRST_DAY = '2002-01-02'; // od tej daty API NBP udostępnia tabelę A
