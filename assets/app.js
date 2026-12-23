@@ -12,7 +12,7 @@ const CONFIG = {
   },
 };
 const MAX_PARTNERS = 2;
-const LEGAL_STATE = '19.12.2026';
+const LEGAL_STATE = '23.12.2026';
 const NBP_API = 'https://api.nbp.pl/api/exchangerates/rates/a';
 const MAX_DAYS_BACK = 7; // najdłuższa przerwa w publikacji tabel NBP (np. 22–26.12.2029) to 5 dni
 const NBP_FIRST_DAY = '2002-01-02'; // od tej daty API NBP udostępnia tabelę A
@@ -358,7 +358,7 @@ function calculate(st) {
     dutyRate = st.duty === 'std' ? 0.10 : 0;
     if (st.duty === 'us' && st.date < US_DUTY_FROM) {
       dutyRate = 0.10;
-      res.warnings.push('Cło 0% dla aut pochodzenia amerykańskiego stosuje się od 1.07.2026 r. (rozporządzenie (UE) 2026/1455). Dla wcześniejszej daty przyjęto 10%.');
+      res.warnings.push('Kalkulator uwzględnia cło 0% dla pochodzenia amerykańskiego tylko dla dat od 1.07.2026 r.; dla wcześniejszej daty przyjęto 10%. Zawsze potwierdź stawkę w odprawie celnej.');
     }
     duty = roundPLN(wc * dutyRate);
     // art. 104 ust. 4: przy imporcie (odprawa w Polsce) do podstawy wlicza się koszty transportu do pierwszego miejsca przeznaczenia w kraju;

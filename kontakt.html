@@ -6,7 +6,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>O serwisie i kontakt – kalkulatorakcyzy.pl, reklama</title>
-<meta name="description" content="Kto prowadzi kalkulatorakcyzy.pl, skąd bierzemy stawki i kursy, jak się z nami skontaktować oraz jak zamówić reklamę dla firm z branży importu aut.">
+<meta name="description" content="Kto prowadzi kalkulatorakcyzy.pl, skąd bierzemy stawki i kursy, jak przygotowujemy treści i jak zamówić reklamę dla branży importu aut.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0f6b5c">
 <link rel="canonical" href="https://kalkulatorakcyzy.pl/kontakt">
@@ -18,15 +18,15 @@
 <meta property="og:locale" content="pl_PL">
 <meta property="og:site_name" content="kalkulatorakcyzy.pl">
 <meta property="og:title" content="O serwisie i kontakt – kalkulatorakcyzy.pl, reklama">
-<meta property="og:description" content="Kto prowadzi kalkulatorakcyzy.pl, skąd bierzemy stawki i kursy, jak się z nami skontaktować oraz jak zamówić reklamę dla firm z branży importu aut.">
+<meta property="og:description" content="Kto prowadzi kalkulatorakcyzy.pl, skąd bierzemy stawki i kursy, jak przygotowujemy treści i jak zamówić reklamę dla branży importu aut.">
 <meta property="og:url" content="https://kalkulatorakcyzy.pl/kontakt">
 <meta property="og:image" content="https://kalkulatorakcyzy.pl/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="kalkulatorakcyzy.pl – kalkulator akcyzy na samochód 2026 z kursem NBP">
+<meta property="og:image:alt" content="kalkulatorakcyzy.pl – kalkulator akcyzy na samochód z kursem NBP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="O serwisie i kontakt – kalkulatorakcyzy.pl, reklama">
-<meta name="twitter:description" content="Kto prowadzi kalkulatorakcyzy.pl, skąd bierzemy stawki i kursy, jak się z nami skontaktować oraz jak zamówić reklamę dla firm z branży importu aut.">
+<meta name="twitter:description" content="Kto prowadzi kalkulatorakcyzy.pl, skąd bierzemy stawki i kursy, jak przygotowujemy treści i jak zamówić reklamę dla branży importu aut.">
 <meta name="twitter:image" content="https://kalkulatorakcyzy.pl/og-image.png">
 <link rel="stylesheet" href="/assets/app.css">
 <script type="application/ld+json">
@@ -35,7 +35,7 @@
  "@graph": [
   {
    "@type": "Organization",
-   "@id": "https://kalkulatorakcyzy.pl/#organizacja",
+   "@id": "https://kalkulatorakcyzy.pl/#organization",
    "name": "kalkulatorakcyzy.pl",
    "url": "https://kalkulatorakcyzy.pl/",
    "logo": {
@@ -46,12 +46,45 @@
    },
    "email": "parsa.rezaei.2014@gmail.com",
    "founder": {
-    "@type": "Person",
-    "name": "Mohammad Parsa Rezaei"
+    "@id": "https://kalkulatorakcyzy.pl/#owner"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://kalkulatorakcyzy.pl/#owner",
+   "name": "Mohammad Parsa Rezaei",
+   "worksFor": {
+    "@id": "https://kalkulatorakcyzy.pl/#organization"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://kalkulatorakcyzy.pl/#website",
+   "name": "kalkulatorakcyzy.pl",
+   "url": "https://kalkulatorakcyzy.pl/",
+   "inLanguage": "pl-PL",
+   "publisher": {
+    "@id": "https://kalkulatorakcyzy.pl/#organization"
+   }
+  },
+  {
+   "@type": "AboutPage",
+   "@id": "https://kalkulatorakcyzy.pl/kontakt",
+   "url": "https://kalkulatorakcyzy.pl/kontakt",
+   "name": "O serwisie i kontakt – kalkulatorakcyzy.pl, reklama",
+   "description": "Kto prowadzi kalkulatorakcyzy.pl, skąd bierzemy stawki i kursy, jak przygotowujemy treści i jak zamówić reklamę dla branży importu aut.",
+   "inLanguage": "pl-PL",
+   "isPartOf": {
+    "@id": "https://kalkulatorakcyzy.pl/#website"
+   },
+   "dateModified": "2026-12-23",
+   "breadcrumb": {
+    "@id": "https://kalkulatorakcyzy.pl/kontakt#breadcrumb"
    }
   },
   {
    "@type": "BreadcrumbList",
+   "@id": "https://kalkulatorakcyzy.pl/kontakt#breadcrumb",
    "itemListElement": [
     {
      "@type": "ListItem",
@@ -66,15 +99,6 @@
      "item": "https://kalkulatorakcyzy.pl/kontakt"
     }
    ]
-  },
-  {
-   "@type": "AboutPage",
-   "url": "https://kalkulatorakcyzy.pl/kontakt",
-   "inLanguage": "pl-PL",
-   "dateModified": "2026-12-19",
-   "about": {
-    "@id": "https://kalkulatorakcyzy.pl/#organizacja"
-   }
   }
  ]
 }
@@ -85,31 +109,39 @@
 <header class="site-header">
   <div class="wrap header-in">
     <a href="/" class="brand" aria-label="kalkulatorakcyzy.pl – strona główna">
-      <img src="/favicon.svg" alt="" width="28" height="28">
+      <img src="/favicon.svg" alt="" width="28" height="28" fetchpriority="high">
       <span>kalkulator<b>akcyzy</b>.pl</span>
     </a>
     <nav class="nav" aria-label="Menu">
       <a class="nav-x" href="/#kalkulator">Kalkulator</a>
       <a class="nav-x" href="/#poradniki">Poradniki</a>
       <a class="nav-x" href="/#faq">FAQ</a>
-      <a href="/kontakt">Kontakt</a>
+      <a href="/kontakt">O serwisie</a>
     </nav>
   </div>
 </header>
 <main id="tresc" class="wrap page">
   <nav class="crumbs" aria-label="Okruszki"><ol><li><a href="/">Strona główna</a></li><li aria-current="page">O serwisie i kontakt</li></ol></nav>
   <h1>O serwisie i kontakt</h1>
-  <p class="meta">Ostatnia aktualizacja: <time datetime="2026-12-19">19.12.2026</time></p>
+  <p class="meta">Ostatnia aktualizacja: <time datetime="2026-12-23">23.12.2026</time></p>
   <h2>Kto prowadzi serwis</h2>
-  <p>Serwis kalkulatorakcyzy.pl prowadzi <b>Mohammad Parsa Rezaei, ul. Politechniki 3B, pok. 717, 93-590 Łódź</b>. Kalkulator powstał, żeby osoby sprowadzające samochód do Polski mogły szybko i bez opłat sprawdzić akcyzę, kurs NBP z dnia wjazdu i terminy deklaracji AKC-U/S.</p>
+  <p>Serwis kalkulatorakcyzy.pl prowadzi <b>Mohammad Parsa Rezaei</b>, ul. Politechniki 3B, pok. 717, 93-590 Łódź. Kalkulator powstał, żeby osoby sprowadzające samochód do Polski mogły szybko i bez opłat sprawdzić akcyzę, kurs NBP z dnia wjazdu i terminy deklaracji AKC-U/S. Autorem treści i poradników jest właściciel serwisu.</p>
   <h2>Skąd bierzemy dane</h2>
   <ul>
-    <li>stawki i zasady – z tekstu jednolitego ustawy o podatku akcyzowym (Dz.U. 2026 poz. 412) i Ordynacji podatkowej (Dz.U. 2026 poz. 622),</li>
+    <li>stawki i zasady – z tekstu jednolitego ustawy o podatku akcyzowym (Dz.U. 2026 poz. 412, ze zm.), Ordynacji podatkowej (Dz.U. 2026 poz. 622, ze zm.) i ustawy o VAT (Dz.U. 2026 poz. 1263),</li>
     <li>kursy walut – bezpośrednio z API Narodowego Banku Polskiego (tabela A),</li>
     <li>procedurę składania deklaracji – z opisu usługi na PUESC,</li>
     <li>opłaty rejestracyjne i za badanie techniczne – z rozporządzeń Ministra Infrastruktury (Dz.U. 2025 poz. 553 i 1223).</li>
   </ul>
-  <p>Stan prawny na: <b>19.12.2026</b>. Stan prawny podajemy z datą weryfikacji; jeśli zauważysz błąd lub zmianę przepisów, napisz.</p>
+  <p>Stan prawny na: <b>23.12.2026</b>.</p>
+  <h2 id="zasady">Jak przygotowujemy treści</h2>
+  <ul>
+    <li>Każdą stawkę, termin i kwotę podajemy tylko wtedy, gdy sprawdziliśmy ją w oficjalnym źródle i wskazujemy to źródło przy tekście.</li>
+    <li>Dane, których nie udało się potwierdzić w oficjalnym źródle, oznaczamy jako założenie kalkulatora albo pomijamy.</li>
+    <li>Przy każdej stronie podajemy datę stanu prawnego i datę ostatniej aktualizacji; zmiany przepisów wprowadzamy po ich sprawdzeniu w tekście aktu.</li>
+    <li>Błędy poprawiamy po zgłoszeniu e-mailem – napisz, jeśli coś się nie zgadza.</li>
+    <li>Linki partnerskie są oznaczone słowem „Reklama” i nie wpływają na wyniki kalkulatora.</li>
+  </ul>
   <h2>Zastrzeżenie</h2>
   <p><b>To nie jest porada prawna ani podatkowa.</b> Wyniki kalkulatora i treści poradników mają charakter informacyjny. Kwotę akcyzy wykazujesz sam w deklaracji, a urząd skarbowy lub celny może ją zweryfikować. W sprawach nietypowych skontaktuj się z urzędem skarbowym lub doradcą podatkowym.</p>
   <h2>Kontakt</h2>
@@ -120,12 +152,8 @@
   <h2 id="reklama">Reklama i współpraca</h2>
   <p>Import aut, komis, transport lawetą, agencja celna, ubezpieczenia? Pokaż swoją ofertę osobom, które właśnie sprowadzają samochód i liczą akcyzę.</p>
   <div class="contact-card">
-    <p class="hint">Telefon (WhatsApp / SMS)</p>
+    <p class="hint">Telefon (SMS / WhatsApp)</p>
     <p class="contact-phone">+48 579 139 744</p>
-    <div class="contact-actions">
-      <a class="btn btn-primary" href="https://wa.me/48579139744" target="_blank" rel="noopener">Napisz na WhatsApp</a>
-      <a class="btn btn-ghost" href="sms:+48579139744">Wyślij SMS</a>
-    </div>
   </div>
   <p><a href="/">← Wróć do kalkulatora akcyzy</a></p>
 </main>
@@ -139,7 +167,7 @@
       <a class="btn btn-ghost" href="/kontakt#reklama">Napisz do nas</a>
     </aside>
     <p class="disc">Strona może zawierać linki partnerskie. Jeśli coś kupisz przez taki link, możemy otrzymać prowizję – bez dodatkowych kosztów dla Ciebie.</p>
-    <p class="disc">Stan prawny na: 19.12.2026 · Ostatnia aktualizacja: <time datetime="2026-12-19">19.12.2026</time> · Kursy walut: API Narodowego Banku Polskiego (tabela A). Serwis ma charakter informacyjny – to nie jest porada prawna ani podatkowa.</p>
+    <p class="disc">Stan prawny na: 23.12.2026 · Ostatnia aktualizacja: <time datetime="2026-12-23">23.12.2026</time> · Kursy walut: API Narodowego Banku Polskiego (tabela A). Serwis ma charakter informacyjny – to nie jest porada prawna ani podatkowa.</p>
     <nav class="foot-nav" aria-label="Stopka">
       <a href="/kontakt">O serwisie i kontakt</a>
       <a href="/polityka-prywatnosci">Polityka prywatności i cookies</a>

@@ -9,6 +9,7 @@
 @source "../kontakt.html";
 @source "../404.html";
 @source "../polityka-prywatnosci.html";
+@source "../koszt-rejestracji-auta-z-zagranicy.html";
 @source "../poradnik/*.html";
 @source "../assets/app.js";
 
@@ -223,6 +224,16 @@
 
 
   /* treści SEO / poradniki */
+  .summary { margin: 14px 0 0; padding: 16px 18px; border: 1px solid #cfe7df; border-radius: var(--radius); background: var(--accent-soft); max-width: 760px; }
+  .summary h2 { margin: 0 0 6px; font-size: 1.05rem; }
+  .summary p { margin: 0 0 12px; font-size: .95rem; line-height: 1.6; color: var(--ink-2); }
+  .summary p b { color: var(--ink); }
+  .rates { background: #fff; border-radius: 10px; }
+  .rates th, .rates td { padding-left: 10px; padding-right: 10px; }
+  .tbl tbody th { text-transform: none; letter-spacing: 0; font-size: inherit; font-weight: 500; color: var(--ink); padding-top: 8px; }
+  .tbl thead th { padding-top: 8px; }
+  .partners-inline { margin: 14px 0; max-width: 460px; }
+
   .answer { margin: 12px 0 0; font-size: .95rem; line-height: 1.6; color: var(--ink-2); max-width: 70ch; }
   .answer b { color: var(--ink); }
   .meta { margin: 0 0 12px; font-size: .82rem; color: var(--muted); }

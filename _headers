@@ -8,6 +8,10 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=()
   Cross-Origin-Opener-Policy: same-origin
 
+# llms.txt: czytelny dla botów AI, ale bez indeksowania w wynikach wyszukiwania
+/llms.txt
+  X-Robots-Tag: noindex
+
 # Pliki techniczne nie powinny trafiać do wyszukiwarki
 /src/*
   X-Robots-Tag: noindex

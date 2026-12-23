@@ -5,8 +5,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: https://partner.rankomat.pl; font-src 'self'; connect-src 'self' https://api.nbp.pl https://cloudflareinsights.com; form-action 'self'; base-uri 'none'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kalkulator akcyzy na samochód 2026 – kurs NBP i AKC-U/S</title>
-<meta name="description" content="Oblicz akcyzę za auto z UE i USA: stawki 3,1%, 18,6%, 1,55% i 9,3%, kurs NBP z dnia wjazdu, terminy AKC-U/S (14 i 30 dni) i koszty rejestracji. Za darmo.">
+<title>Kalkulator akcyzy na samochód 2026/2027 – kurs NBP i AKC-U/S</title>
+<meta name="description" content="Oblicz akcyzę za auto z Niemiec, UE i USA z kursem NBP z dnia wjazdu. Stawki 3,1% i 18,6%, hybrydy, elektryki i dane do AKC-U/S.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#0f6b5c">
 <link rel="canonical" href="https://kalkulatorakcyzy.pl/">
@@ -17,16 +17,16 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:site_name" content="kalkulatorakcyzy.pl">
-<meta property="og:title" content="Kalkulator akcyzy na samochód 2026 – kurs NBP i AKC-U/S">
-<meta property="og:description" content="Oblicz akcyzę za auto z UE i USA: stawki 3,1%, 18,6%, 1,55% i 9,3%, kurs NBP z dnia wjazdu, terminy AKC-U/S (14 i 30 dni) i koszty rejestracji. Za darmo.">
+<meta property="og:title" content="Kalkulator akcyzy na samochód 2026/2027 – kurs NBP i AKC-U/S">
+<meta property="og:description" content="Oblicz akcyzę za auto z Niemiec, UE i USA z kursem NBP z dnia wjazdu. Stawki 3,1% i 18,6%, hybrydy, elektryki i dane do AKC-U/S.">
 <meta property="og:url" content="https://kalkulatorakcyzy.pl/">
 <meta property="og:image" content="https://kalkulatorakcyzy.pl/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="kalkulatorakcyzy.pl – kalkulator akcyzy na samochód 2026 z kursem NBP">
+<meta property="og:image:alt" content="kalkulatorakcyzy.pl – kalkulator akcyzy na samochód z kursem NBP">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Kalkulator akcyzy na samochód 2026 – kurs NBP i AKC-U/S">
-<meta name="twitter:description" content="Oblicz akcyzę za auto z UE i USA: stawki 3,1%, 18,6%, 1,55% i 9,3%, kurs NBP z dnia wjazdu, terminy AKC-U/S (14 i 30 dni) i koszty rejestracji. Za darmo.">
+<meta name="twitter:title" content="Kalkulator akcyzy na samochód 2026/2027 – kurs NBP i AKC-U/S">
+<meta name="twitter:description" content="Oblicz akcyzę za auto z Niemiec, UE i USA z kursem NBP z dnia wjazdu. Stawki 3,1% i 18,6%, hybrydy, elektryki i dane do AKC-U/S.">
 <meta name="twitter:image" content="https://kalkulatorakcyzy.pl/og-image.png">
 <link rel="preconnect" href="https://api.nbp.pl" crossorigin>
 <link rel="stylesheet" href="/assets/app.css">
@@ -37,18 +37,8 @@
  "@context": "https://schema.org",
  "@graph": [
   {
-   "@type": "WebSite",
-   "@id": "https://kalkulatorakcyzy.pl/#strona",
-   "name": "kalkulatorakcyzy.pl",
-   "url": "https://kalkulatorakcyzy.pl/",
-   "inLanguage": "pl-PL",
-   "publisher": {
-    "@id": "https://kalkulatorakcyzy.pl/#organizacja"
-   }
-  },
-  {
    "@type": "Organization",
-   "@id": "https://kalkulatorakcyzy.pl/#organizacja",
+   "@id": "https://kalkulatorakcyzy.pl/#organization",
    "name": "kalkulatorakcyzy.pl",
    "url": "https://kalkulatorakcyzy.pl/",
    "logo": {
@@ -59,53 +49,92 @@
    },
    "email": "parsa.rezaei.2014@gmail.com",
    "founder": {
-    "@type": "Person",
-    "name": "Mohammad Parsa Rezaei"
+    "@id": "https://kalkulatorakcyzy.pl/#owner"
    }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://kalkulatorakcyzy.pl/#owner",
+   "name": "Mohammad Parsa Rezaei",
+   "worksFor": {
+    "@id": "https://kalkulatorakcyzy.pl/#organization"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://kalkulatorakcyzy.pl/#website",
+   "name": "kalkulatorakcyzy.pl",
+   "url": "https://kalkulatorakcyzy.pl/",
+   "inLanguage": "pl-PL",
+   "publisher": {
+    "@id": "https://kalkulatorakcyzy.pl/#organization"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://kalkulatorakcyzy.pl/",
+   "url": "https://kalkulatorakcyzy.pl/",
+   "name": "Kalkulator akcyzy na samochód 2026/2027 – kurs NBP i AKC-U/S",
+   "description": "Oblicz akcyzę za auto z Niemiec, UE i USA z kursem NBP z dnia wjazdu. Stawki 3,1% i 18,6%, hybrydy, elektryki i dane do AKC-U/S.",
+   "inLanguage": "pl-PL",
+   "isPartOf": {
+    "@id": "https://kalkulatorakcyzy.pl/#website"
+   },
+   "dateModified": "2026-12-23",
+   "breadcrumb": {
+    "@id": "https://kalkulatorakcyzy.pl/#breadcrumb"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "@id": "https://kalkulatorakcyzy.pl/#breadcrumb",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Strona główna",
+     "item": "https://kalkulatorakcyzy.pl/"
+    }
+   ]
   },
   {
    "@type": "WebApplication",
    "@id": "https://kalkulatorakcyzy.pl/#kalkulator",
-   "name": "Kalkulator akcyzy na samochód 2026",
+   "name": "Kalkulator akcyzy na samochód 2026/2027",
    "url": "https://kalkulatorakcyzy.pl/",
    "applicationCategory": "FinanceApplication",
    "operatingSystem": "Dowolny (przeglądarka)",
    "inLanguage": "pl-PL",
    "isAccessibleForFree": true,
-   "description": "Kalkulator akcyzy za samochód sprowadzony z UE i spoza UE: kurs średni NBP z dnia wjazdu (art. 104 ust. 12–13 ustawy o podatku akcyzowym), stawki 2026, cło i VAT dla aut z USA, terminy AKC-U/S i koszty rejestracji.",
+   "description": "Kalkulator akcyzy za samochód sprowadzony z UE i spoza UE: kurs średni NBP z dnia wjazdu (art. 104 ust. 12–13 ustawy o podatku akcyzowym), stawki, cło i VAT dla importu, terminy AKC-U/S i koszty rejestracji.",
    "offers": {
     "@type": "Offer",
     "price": "0",
     "priceCurrency": "PLN"
    },
    "publisher": {
-    "@id": "https://kalkulatorakcyzy.pl/#organizacja"
+    "@id": "https://kalkulatorakcyzy.pl/#organization"
    },
-   "dateModified": "2026-12-19"
-  },
-  {
-   "@type": "WebPage",
-   "@id": "https://kalkulatorakcyzy.pl/#strona-glowna",
-   "url": "https://kalkulatorakcyzy.pl/",
-   "name": "Kalkulator akcyzy na samochód 2026 – kurs NBP i AKC-U/S",
-   "inLanguage": "pl-PL",
-   "isPartOf": {
-    "@id": "https://kalkulatorakcyzy.pl/#strona"
-   },
-   "dateModified": "2026-12-19",
-   "about": {
-    "@id": "https://kalkulatorakcyzy.pl/#kalkulator"
-   }
+   "dateModified": "2026-12-23"
   },
   {
    "@type": "FAQPage",
+   "@id": "https://kalkulatorakcyzy.pl/#faq",
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "Ile wynosi akcyza na samochód w 2026 roku?",
+     "name": "Ile wynosi akcyza na samochód w 2026 i 2027 roku?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "3,1% wartości auta z silnikiem do 2000 cm³ i 18,6% powyżej 2000 cm³. Hybrydy bez wtyczki (HEV, MHEV) do 2000 cm³ płacą 1,55%, hybrydy (także plug-in) 2001–3500 cm³ – 9,3%, hybryda powyżej 3500 cm³ – 18,6%. Auta elektryczne, wodorowe i hybrydy plug-in do 2000 cm³ są zwolnione (art. 105, 109a i 163a ustawy o podatku akcyzowym)."
+      "text": "3,1% podstawy opodatkowania przy silniku do 2000 cm³ i 18,6% powyżej 2000 cm³. Hybrydy bez wtyczki (HEV, MHEV) do 2000 cm³ płacą 1,55%, hybrydy (także plug-in) 2001–3500 cm³ – 9,3%, hybryda powyżej 3500 cm³ – 18,6%. Auta elektryczne, wodorowe i hybrydy plug-in do 2000 cm³ są zwolnione (art. 105, 109a i 163a ustawy o podatku akcyzowym)."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Czy stawki akcyzy na samochody zmieniają się od 2027 roku?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Według ustaw zmieniających ustawę o podatku akcyzowym ogłoszonych w 2026 r. (Dz.U. 2026 poz. 414, 846, 1206, 1398 i 1540) stawki z art. 105 ani zwolnienia z art. 109a i 163a nie zmieniają się od 1.01.2027. Zwolnienie hybryd plug-in do 2000 cm³ obowiązuje do 31.12.2029 r. Sprawdzone: 23.12.2026."
      }
     },
     {
@@ -121,7 +150,7 @@
      "name": "Kiedy akcyza wynosi 3,1%, a kiedy 18,6%?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Decyduje pojemność silnika z pola P.1 dowodu rejestracyjnego. Do 2000 cm³ włącznie stawka wynosi 3,1%, od 2001 cm³ – 18,6% (art. 105 ustawy o podatku akcyzowym). Różnica przy aucie za 50 000 zł to 7750 zł."
+      "text": "Decyduje pojemność silnika z pola P.1 dowodu rejestracyjnego. Do 2000 cm³ włącznie stawka wynosi 3,1%, od 2001 cm³ – 18,6% (art. 105 ustawy o podatku akcyzowym). Różnica przy podstawie 50 000 zł to 7750 zł."
      }
     },
     {
@@ -130,6 +159,14 @@
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Nie. Samochody elektryczne i napędzane wodorem są zwolnione z akcyzy (art. 109a ustawy o podatku akcyzowym). Do rejestracji potrzebujesz zaświadczenia o zwolnieniu z urzędu skarbowego."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Czy miękka hybryda (MHEV) płaci 1,55%?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Tak, według interpretacji ogólnej Ministra Finansów i Gospodarki nr PAD6.8101.1.2026 z 26 lutego 2026 r. miękkie hybrydy mogą korzystać ze stawek 1,55% i 9,3%, bo wystarczy współdziałanie silnika spalinowego i elektrycznego. Zachowaj dokumentację producenta potwierdzającą napęd."
      }
     },
     {
@@ -145,15 +182,7 @@
      "name": "Ile mam czasu na AKC-U/S i zapłatę akcyzy?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "14 dni na złożenie deklaracji i 30 dni na zapłatę akcyzy, licząc od dnia powstania obowiązku podatkowego – w obu przypadkach najpóźniej w dniu rejestracji auta (art. 106 ust. 2 i 3 ustawy o podatku akcyzowym). Termin w sobotę lub święto przechodzi na najbliższy dzień roboczy."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Od kiedy liczy się 14 dni na deklarację?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Od dnia powstania obowiązku podatkowego. Gdy kupiłeś auto przed przywozem, jest to dzień przemieszczenia auta do Polski; gdy kupiłeś auto już w Polsce – dzień nabycia (art. 101 ust. 2 ustawy o podatku akcyzowym)."
+      "text": "14 dni na złożenie deklaracji i 30 dni na zapłatę akcyzy, licząc od dnia powstania obowiązku podatkowego – w obu przypadkach najpóźniej w dniu rejestracji auta (art. 106 ust. 2 i 3 ustawy o podatku akcyzowym). Termin w sobotę lub dzień wolny przechodzi na najbliższy dzień roboczy."
      }
     },
     {
@@ -161,7 +190,7 @@
      "name": "Jak złożyć AKC-U/S przez internet?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Na PUESC (puesc.gov.pl) wybierz formularz AKC-US (1) – to aktualna wersja deklaracji potocznie zwanej AKC-U/S. Podpisz ją profilem zaufanym, kwalifikowanym podpisem albo kwotą przychodu z PIT, wyślij i zapłać akcyzę. Osoba prywatna może też złożyć deklarację na papierze w urzędzie skarbowym."
+      "text": "Na PUESC (puesc.gov.pl) wybierz formularz AKC-US (1) – to aktualna wersja deklaracji potocznie zwanej AKC-U/S. Podpisz ją profilem zaufanym, kwalifikowanym podpisem, certyfikatem celnym albo kwotą przychodu z PIT, wyślij i zapłać akcyzę. Osoba prywatna może też złożyć deklarację na papierze w urzędzie skarbowym."
      }
     },
     {
@@ -169,7 +198,7 @@
      "name": "Jak liczy się akcyzę za auto z USA?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Wartość celna = cena + koszty do granicy UE. Cło 10% (0% dla aut wyprodukowanych w USA od 1.07.2026 r. z dowodem pochodzenia). Akcyza = stawka × (wartość celna + cło + koszty transportu do pierwszego miejsca w Polsce). VAT 23% liczy się od sumy wartości celnej, cła i akcyzy."
+      "text": "Podstawa akcyzy to wartość celna powiększona o cło i o koszty transportu do pierwszego miejsca przeznaczenia w Polsce (art. 104 ust. 1 pkt 3 i ust. 4 ustawy o podatku akcyzowym). Cło zależy od taryfy i pochodzenia auta – kalkulator przyjmuje 10% i pozwala wskazać 0% przy preferencji; stawkę potwierdź w odprawie (ISZTAR). VAT 23% liczy się od wartości celnej, cła i akcyzy."
      }
     },
     {
@@ -177,15 +206,15 @@
      "name": "Czy płacę VAT za używane auto z Niemiec?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Nie, jeśli auto nie jest nowym środkiem transportu. Nowym jest auto z przebiegiem do 6000 km albo dostarczone do 6 miesięcy od dopuszczenia do użytku – wtedy w Polsce płacisz VAT 23% od wewnątrzwspólnotowego nabycia."
+      "text": "Nie, jeśli auto nie jest nowym środkiem transportu. Nowy środek transportu to pojazd lądowy, który przejechał nie więcej niż 6000 km albo od dopuszczenia do użytku minęło nie więcej niż 6 miesięcy (art. 2 pkt 10 lit. a ustawy o VAT) – wtedy w Polsce płacisz VAT od wewnątrzwspólnotowego nabycia."
      }
     },
     {
      "@type": "Question",
-     "name": "Co jeśli w umowie wpiszę zaniżoną cenę?",
+     "name": "Co jeśli wpiszę zaniżoną cenę w umowie?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Jeśli cena bez uzasadnionej przyczyny znacznie odbiega od średniej wartości rynkowej, urząd wezwie Cię do jej zmiany lub wyjaśnień, a potem sam określi podstawę. Gdy opinia biegłego różni się od Twojej podstawy o co najmniej 33%, kosztami biegłego obciążony jesteś Ty (art. 104 ust. 8–10)."
+      "text": "Jeśli cena bez uzasadnionej przyczyny znacznie odbiega od średniej wartości rynkowej, urząd wezwie Cię do zmiany lub wyjaśnień, a potem sam określi podstawę. Gdy opinia biegłego różni się od Twojej podstawy o co najmniej 33%, kosztami biegłego obciążony jesteś Ty (art. 104 ust. 8–10)."
      }
     },
     {
@@ -207,14 +236,14 @@
 <header class="site-header">
   <div class="wrap header-in">
     <a href="/" class="brand" aria-label="kalkulatorakcyzy.pl – strona główna">
-      <img src="/favicon.svg" alt="" width="28" height="28">
+      <img src="/favicon.svg" alt="" width="28" height="28" fetchpriority="high">
       <span>kalkulator<b>akcyzy</b>.pl</span>
     </a>
     <nav class="nav" aria-label="Menu">
       <a class="nav-x" href="/#kalkulator">Kalkulator</a>
       <a class="nav-x" href="/#poradniki">Poradniki</a>
       <a class="nav-x" href="/#faq">FAQ</a>
-      <a href="/kontakt">Kontakt</a>
+      <a href="/kontakt">O serwisie</a>
     </nav>
   </div>
 </header>
@@ -222,9 +251,25 @@
 
 <main id="tresc">
   <section class="hero wrap">
-    <p class="eyebrow">Stan prawny na: <span id="legalDate">19.12.2026</span> · Ostatnia aktualizacja: <time datetime="2026-12-19">19.12.2026</time></p>
-    <h1>Kalkulator akcyzy na samochód 2026 z kursem NBP z dnia wjazdu (AKC-U/S)</h1>
-    <p class="answer">Akcyza na samochód osobowy w 2026 r. wynosi <b>3,1%</b> wartości auta z silnikiem do 2000 cm³ i <b>18,6%</b> powyżej 2000 cm³. Hybrydy bez wtyczki (HEV, MHEV) do 2000 cm³ płacą <b>1,55%</b>, hybrydy (także plug-in) o pojemności 2001–3500 cm³ – <b>9,3%</b>, a hybryda powyżej 3500 cm³ – <b>18,6%</b>; auta elektryczne, wodorowe i hybrydy plug-in do 2000 cm³ są zwolnione. Cenę w walucie przeliczasz po kursie średnim NBP z dnia wjazdu do Polski, deklarację AKC-U/S składasz w 14 dni, a akcyzę płacisz w 30 dni (art. 104–106 ustawy o podatku akcyzowym).</p>
+    <p class="eyebrow">Stan prawny na: <span id="legalDate">23.12.2026</span> · Ostatnia aktualizacja: <time datetime="2026-12-23">23.12.2026</time></p>
+    <h1>Kalkulator akcyzy na samochód 2026/2027 z kursem NBP z dnia wjazdu</h1>
+    <section class="summary" aria-labelledby="skrot">
+      <h2 id="skrot">W skrócie</h2>
+      <p>Akcyza na samochód osobowy to <b>3,1%</b> podstawy przy silniku do 2000 cm³ i <b>18,6%</b> powyżej 2000 cm³. Cenę w euro lub dolarach przeliczasz po kursie NBP z dnia wjazdu do Polski, deklarację AKC-U/S składasz w 14 dni, a akcyzę płacisz w 30 dni. Stan na 23.12.2026: ustawy z 2026 r. nie zmieniają tych stawek od 1.01.2027.</p>
+      <table class="tbl rates">
+        <caption>Stawki akcyzy na samochody osobowe (art. 105, 109a i 163a ustawy o podatku akcyzowym)</caption>
+        <thead><tr><th scope="col">Samochód</th><th scope="col" class="num">Stawka</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Spalinowy, silnik do 2000 cm³</th><td class="num">3,1%</td></tr>
+          <tr><th scope="row">Spalinowy, silnik powyżej 2000 cm³</th><td class="num">18,6%</td></tr>
+          <tr><th scope="row">Hybryda bez wtyczki (HEV, MHEV), do 2000 cm³</th><td class="num">1,55%</td></tr>
+          <tr><th scope="row">Hybryda (także plug-in), 2001–3500 cm³</th><td class="num">9,3%</td></tr>
+          <tr><th scope="row">Hybryda, powyżej 3500 cm³</th><td class="num">18,6%</td></tr>
+          <tr><th scope="row">Hybryda plug-in, do 2000 cm³</th><td class="num">0% (do 31.12.2029)</td></tr>
+          <tr><th scope="row">Elektryczny, wodorowy</th><td class="num">0%</td></tr>
+        </tbody>
+      </table>
+    </section>
     <p class="lead">Wpisz cenę i pojemność silnika – zobacz akcyzę.</p>
   </section>
 
@@ -307,9 +352,9 @@
         </div>
         <fieldset class="field">
           <legend class="lbl">Cło</legend>
-          <label class="opt"><input type="radio" name="duty" value="std" checked><span><b>10%</b> – auto wyprodukowane poza USA lub brak dowodu pochodzenia</span></label>
-          <label class="opt"><input type="radio" name="duty" value="us"><span><b>0%</b> – auto wyprodukowane w USA (od 1.07.2026, rozp. UE 2026/1455)</span></label>
-          <label class="opt"><input type="radio" name="duty" value="pref"><span><b>0%</b> – pochodzenie preferencyjne (np. UK, Szwajcaria)</span></label>
+          <label class="opt"><input type="radio" name="duty" value="std" checked><span><b>10%</b> – stawka standardowa przyjęta w kalkulatorze (potwierdź kod CN w ISZTAR)</span></label>
+          <label class="opt"><input type="radio" name="duty" value="us"><span><b>0%</b> – gdy przysługuje preferencja dla aut pochodzenia amerykańskiego (zweryfikuj w odprawie, potrzebny dowód pochodzenia)</span></label>
+          <label class="opt"><input type="radio" name="duty" value="pref"><span><b>0%</b> – inne pochodzenie preferencyjne (np. UK, Szwajcaria; potrzebny dowód pochodzenia)</span></label>
           <p class="hint" id="vinDutyHint" hidden></p>
         </fieldset>
       </div>
@@ -344,7 +389,7 @@
           <label class="opt"><input type="checkbox" id="inspOn" checked><span>Badanie techniczne (149 zł, z LPG/CNG 245 zł)</span></label>
           <label class="opt"><input type="checkbox" id="inspAccident"><span>Auto po wypadku – badanie dodatkowe (+143 zł)</span></label>
           <div class="cost">
-            <label class="opt"><input type="checkbox" id="transOn" checked><span>Tłumaczenie przysięgłe</span></label>
+            <label class="opt"><input type="checkbox" id="transOn" checked><span>Tłumaczenie przysięgłe (kwota przykładowa – ustala tłumacz)</span></label>
             <input id="transAmount" class="inp inp-cost" inputmode="decimal" value="200,00" maxlength="20" aria-label="Koszt tłumaczenia w zł">
           </div>
           <div class="row2">
@@ -429,7 +474,7 @@
       <h2>Jak obliczyć akcyzę za samochód – wzór krok po kroku</h2>
       <p class="formula"><b>Akcyza</b> = zaokr.( zaokr.( cena × kurs NBP ) × stawka )</p>
       <ol class="steps">
-        <li><b>Ustal dzień powstania obowiązku podatkowego</b> – zwykle dzień wjazdu auta do Polski (art. 101 ust. 2 ustawy o podatku akcyzowym).</li>
+        <li><b>Ustal dzień powstania obowiązku podatkowego</b> – przy zakupie w UE zwykle dzień wjazdu auta do Polski (art. 101 ust. 2 ustawy o podatku akcyzowym).</li>
         <li><b>Przelicz cenę na złote</b> po kursie średnim NBP z tabeli A z tego dnia; w weekend lub święto – po ostatnim kursie ogłoszonym wcześniej (art. 104 ust. 12–13).</li>
         <li><b>Zaokrąglij podstawę</b> do pełnych złotych: poniżej 50 gr w dół, od 50 gr w górę (art. 63 § 1 Ordynacji podatkowej).</li>
         <li><b>Pomnóż podstawę przez stawkę</b> z art. 105 (0%, 1,55%, 3,1%, 9,3% lub 18,6%) i znów zaokrąglij do pełnych złotych.</li>
@@ -468,7 +513,7 @@
         <li><b>Złóż AKC-U/S</b> (formularz AKC-US na puesc.gov.pl) w ciągu 14 dni od wjazdu do Polski. Przy odprawie celnej w Polsce akcyzę wykazuje agencja w zgłoszeniu celnym.</li>
         <li><b>Zapłać akcyzę</b> w ciągu 30 dni od wjazdu – najpóźniej w dniu rejestracji. Potwierdzenie zapłaty (PZAS) dostaniesz na PUESC.</li>
         <li><b>Zrób badanie techniczne</b> na stacji kontroli pojazdów (149 zł, z LPG/CNG 245 zł).</li>
-        <li><b>Zarejestruj auto</b> w wydziale komunikacji – na to masz 30 dni od sprowadzenia auta do Polski (opłaty: 160 zł).</li>
+        <li><b>Zarejestruj auto</b> w wydziale komunikacji w ciągu 30 dni od sprowadzenia z UE (przy imporcie spoza UE – od dopuszczenia do obrotu); opłaty urzędowe to 160 zł. Szczegóły: <a href="/koszt-rejestracji-auta-z-zagranicy">koszt rejestracji auta z zagranicy</a>.</li>
       </ol>
       <h3>Dokumenty do rejestracji</h3>
       <ul>
@@ -482,45 +527,46 @@
     </article>
 
     <article id="stawki">
-      <h2>Stawki akcyzy na samochody osobowe w 2026 roku</h2>
-      <p>O stawce decydują rodzaj napędu i pojemność skokowa silnika spalinowego (pole P.1 dowodu rejestracyjnego). Podstawa prawna: art. 105, art. 109a i art. 163a ustawy z 6 grudnia 2008 r. o podatku akcyzowym.</p>
-      <div class="card p-1 overflow-x-auto">
+      <h2>Stawki akcyzy na samochody osobowe w 2026 i 2027 roku</h2>
+      <p>O stawce decydują rodzaj napędu i pojemność skokowa silnika spalinowego (pole P.1 dowodu rejestracyjnego). Podstawa prawna: art. 105, 109a i 163a ustawy z 6 grudnia 2008 r. o podatku akcyzowym. Przepisy ustaw zmieniających ogłoszonych w 2026 r. (Dz.U. 2026 poz. 414, 846, 1206, 1398 i 1540) nie zmieniają tych stawek od 1.01.2027.</p>
+      <div class="card">
         <table class="tbl">
-          <thead><tr><th class="pl-3">Rodzaj samochodu</th><th>Pojemność silnika</th><th class="text-right pr-3">Stawka</th></tr></thead>
+          <caption>Stawki akcyzy według napędu i pojemności silnika</caption>
+          <thead><tr><th scope="col">Rodzaj samochodu</th><th scope="col">Pojemność silnika</th><th scope="col" class="num">Stawka</th></tr></thead>
           <tbody>
-            <tr><td class="pl-3">Elektryczny (BEV) i wodorowy (FCEV)</td><td>bez znaczenia</td><td class="num pr-3">0% (zwolnienie)</td></tr>
-            <tr><td class="pl-3">Hybryda plug-in (PHEV)</td><td>do 2000 cm³</td><td class="num pr-3">0% (zwolnienie)</td></tr>
-            <tr><td class="pl-3">Hybryda klasyczna / miękka (HEV, MHEV)</td><td>do 2000 cm³</td><td class="num pr-3">1,55%</td></tr>
-            <tr><td class="pl-3">Spalinowy (benzyna, diesel, LPG)</td><td>do 2000 cm³</td><td class="num pr-3">3,1%</td></tr>
-            <tr><td class="pl-3">Hybryda (HEV, MHEV, PHEV)</td><td>2001–3500 cm³</td><td class="num pr-3">9,3%</td></tr>
-            <tr><td class="pl-3">Spalinowy (benzyna, diesel, LPG)</td><td>powyżej 2000 cm³</td><td class="num pr-3">18,6%</td></tr>
-            <tr><td class="pl-3">Hybryda (HEV, MHEV, PHEV)</td><td>powyżej 3500 cm³</td><td class="num pr-3">18,6%</td></tr>
+            <tr><th scope="row">Elektryczny (BEV) i wodorowy (FCEV)</th><td>bez znaczenia</td><td class="num">0% (zwolnienie)</td></tr>
+            <tr><th scope="row">Hybryda plug-in (PHEV)</th><td>do 2000 cm³</td><td class="num">0% (zwolnienie)</td></tr>
+            <tr><th scope="row">Hybryda klasyczna / miękka (HEV, MHEV)</th><td>do 2000 cm³</td><td class="num">1,55%</td></tr>
+            <tr><th scope="row">Spalinowy (benzyna, diesel, LPG)</th><td>do 2000 cm³</td><td class="num">3,1%</td></tr>
+            <tr><th scope="row">Hybryda (HEV, MHEV, PHEV)</th><td>2001–3500 cm³</td><td class="num">9,3%</td></tr>
+            <tr><th scope="row">Spalinowy (benzyna, diesel, LPG)</th><td>powyżej 2000 cm³</td><td class="num">18,6%</td></tr>
+            <tr><th scope="row">Hybryda (HEV, MHEV, PHEV)</th><td>powyżej 3500 cm³</td><td class="num">18,6%</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="mt-3">Zwolnienia dla samochodów elektrycznych, wodorowych oraz hybryd plug-in do 2000 cm³ obowiązują do 31 grudnia 2029 r. Miękkie hybrydy (MHEV): Minister Finansów w interpretacji ogólnej z 26 lutego 2026 r. (PAD6.8101.1.2026) potwierdził, że mogą korzystać ze stawek 1,55% i 9,3%. W sprawach indywidualnych organy orzekały różnie, więc zachowaj dokumenty potwierdzające napęd hybrydowy.</p>
-      <p class="src">Źródło: art. 105, 109a i 163a ustawy o podatku akcyzowym (Dz.U. 2026 poz. 412), stan na 19.12.2026.</p>
+      <p class="mt-3">Zwolnienie hybryd plug-in do 2000 cm³ obowiązuje „w okresie do dnia 31 grudnia 2029 r.” (art. 163a ust. 1). Miękkie hybrydy (MHEV): interpretacja ogólna Ministra Finansów i Gospodarki nr PAD6.8101.1.2026 z 26 lutego 2026 r. potwierdza, że mogą korzystać ze stawek 1,55% i 9,3%. Zachowaj dokumenty potwierdzające napęd hybrydowy.</p>
       <p>Podstawę opodatkowania i kwotę akcyzy zaokrągla się do pełnych złotych: końcówki poniżej 50 groszy pomija się, a 50 groszy i więcej podwyższa do pełnego złotego (art. 63 § 1 Ordynacji podatkowej).</p>
+      <p class="src">Źródło: art. 105, 109a i 163a ustawy o podatku akcyzowym (Dz.U. 2026 poz. 412), stan na 23.12.2026.</p>
     </article>
 
     <article id="kurs-nbp">
       <h2>Jaki kurs NBP do akcyzy? Zasada z art. 104 ust. 12–13</h2>
       <p>Kwotę z umowy lub faktury wyrażoną w walucie obcej przeliczasz na złote po <b>kursie średnim NBP (tabela A) ogłoszonym w dniu powstania obowiązku podatkowego</b>. Przy zakupie w UE jest to co do zasady dzień przywozu auta do Polski. Jeżeli w tym dniu NBP nie ogłosił kursu, stosujesz <b>ostatni kurs ogłoszony przed tym dniem</b>.</p>
-      <p><b>Przykład:</b> auto wjechało do Polski w sobotę 12.12.2026 r. NBP nie publikuje tabel w weekendy, więc stosujesz kurs z piątku 11.12.2026 r. Kalkulator sprawdza to sam: pyta API NBP o dzień wjazdu, a gdy tabeli nie ma (odpowiedź 404), cofa się dzień po dniu do ostatniej opublikowanej tabeli i pokazuje jej numer, np. „Tabela nr 241/A/NBP/2026”.</p>
-      <p>NBP publikuje tabelę A w dni robocze między 11:45 a 12:15. Jeśli liczysz akcyzę rano w dniu wjazdu, kalkulator oznaczy wynik jako wstępny – odśwież go po publikacji.</p>
-      <p>Przy odprawie celnej w Polsce wartość celną przelicza się po <b>kursie celnym</b>: kursie ogłaszanym przez NBP w przedostatnią środę miesiąca i obowiązującym przez cały następny miesiąc. Kalkulator wyznacza go automatycznie w trybie „Import spoza UE – odprawa w Polsce”.</p>
+      <p><b>Przykład:</b> auto wjechało do Polski w sobotę 12.12.2026 r. NBP nie publikuje tabel w weekendy, więc stosujesz kurs z piątku 11.12.2026 r. – tabela nr 241/A/NBP/2026, 1 EUR = 4,4788 zł. Kalkulator sprawdza to sam: pyta API NBP o dzień wjazdu, a gdy tabeli nie ma (odpowiedź 404), cofa się dzień po dniu do ostatniej opublikowanej tabeli i pokazuje jej numer.</p>
+      <p>NBP publikuje tabelę A w dni robocze w ciągu dnia. Jeśli liczysz akcyzę rano w dniu wjazdu, kalkulator oznaczy wynik jako wstępny – odśwież go po publikacji.</p>
+      <p>Przy odprawie celnej w Polsce wartość celną przelicza się po <b>kursie celnym</b>; kalkulator wyznacza go z tabeli A NBP z przedostatniej środy poprzedniego miesiąca (przed odprawą porównaj go z wykazem kursów na podatki.gov.pl).</p>
       <p class="src">Źródło: art. 104 ust. 12–13 ustawy o podatku akcyzowym; kursy: <a href="https://api.nbp.pl/" rel="noopener">API NBP</a>.</p>
     </article>
 
     <article id="import-usa">
-      <h2>Auto z USA w 2026 roku: cło, akcyza i VAT krok po kroku</h2>
+      <h2>Import spoza UE (np. z USA): cło, akcyza i VAT krok po kroku</h2>
       <ol>
         <li><b>Wartość celna</b> = cena zakupu + koszty do granicy UE (opłaty aukcyjne, transport, fracht, ubezpieczenie).</li>
-        <li><b>Cło</b> = 10% × wartość celna. Od 1 lipca 2026 r. auta pochodzenia amerykańskiego (wyprodukowane w USA) mogą mieć cło 0% na podstawie rozporządzenia (UE) 2026/1455 – pochodzenie trzeba udokumentować. Auto japońskie czy koreańskie kupione w USA nadal ma 10%.</li>
-        <li><b>Akcyza</b> = stawka × (wartość celna + cło + koszty transportu do pierwszego miejsca przeznaczenia w Polsce, jeśli nie są już w wartości celnej) – art. 104 ust. 1 pkt 3 i ust. 4.</li>
-        <li><b>VAT</b> = 23% × (wartość celna + cło + akcyza + koszty dostarczenia do pierwszego miejsca przeznaczenia w kraju).</li>
+        <li><b>Cło</b> = stawka celna × wartość celna. Stawka zależy od taryfy celnej i pochodzenia auta; kalkulator przyjmuje 10% i pozwala wskazać 0% przy preferencji. Stawkę i kod CN potwierdź w ISZTAR lub z agencją celną – to założenie kalkulatora, nie gwarancja.</li>
+        <li><b>Akcyza</b> = stawka × (wartość celna + cło + koszty transportu do pierwszego miejsca przeznaczenia w Polsce, jeśli nie są już w wartości celnej) – art. 104 ust. 1 pkt 3 i ust. 4 ustawy o podatku akcyzowym.</li>
+        <li><b>VAT</b> = 23% × (wartość celna + cło + akcyza + koszty dostarczenia do pierwszego miejsca przeznaczenia w kraju). Stawka 23% wynika z art. 146aa ustawy o VAT.</li>
       </ol>
-      <p><b>Odprawa w Bremerhaven:</b> cło i niemiecki VAT importowy (EUSt) 19% płacisz w Niemczech. Niemiecki VAT liczy się od wartości celnej powiększonej o cło – bez polskiej akcyzy, która powstaje dopiero po wjeździe do Polski. Akcyzę rozliczasz w Polsce w deklaracji AKC-U/S, a jej podstawą jest wartość celna z cłem i kosztami transportu do miejsca odprawy (art. 104 ust. 6 ustawy o podatku akcyzowym).</p>
+      <p><b>Odprawa w Bremerhaven:</b> cło i niemiecki VAT importowy płacisz w Niemczech (kalkulator przyjmuje 19% od wartości celnej z cłem – potwierdź z agencją celną). Akcyzę rozliczasz w Polsce w deklaracji AKC-U/S, a jej podstawą jest wartość celna z cłem i kosztami transportu do miejsca odprawy (art. 104 ust. 6 ustawy o podatku akcyzowym).</p>
       <p>Pierwszy znak numeru VIN wskazuje kraj producenta: <b>1, 4 i 5 to USA</b>, 2 – Kanada, 3 – Meksyk, J – Japonia, K – Korea. To wskazówka – o pochodzeniu decydują dokumenty.</p>
     </article>
 
@@ -529,10 +575,11 @@
       <ul>
         <li>Deklarację <b>AKC-U/S</b> (aktualny formularz: AKC-US (1) na PUESC) składasz w ciągu <b>14 dni</b> od dnia powstania obowiązku podatkowego, nie później niż w dniu rejestracji auta (art. 106 ust. 2).</li>
         <li>Akcyzę płacisz w ciągu <b>30 dni</b> od dnia powstania obowiązku podatkowego, nie później niż w dniu rejestracji auta (art. 106 ust. 3).</li>
-        <li>Gdy ostatni dzień terminu wypada w sobotę, niedzielę lub święto, termin upływa w najbliższym dniu roboczym (art. 12 § 5 Ordynacji podatkowej). Kalkulator uwzględnia to automatycznie.</li>
+        <li>Gdy ostatni dzień terminu do wykonania czynności wypada w sobotę lub dzień ustawowo wolny od pracy, termin upływa w najbliższym dniu roboczym (art. 12 § 5 Ordynacji podatkowej). Kalkulator uwzględnia to automatycznie.</li>
         <li>Osoba prywatna może złożyć deklarację elektronicznie albo na papierze w urzędzie skarbowym (art. 106 ust. 3d–3e).</li>
         <li>Przy imporcie z odprawą w Polsce akcyzę wykazuje się w zgłoszeniu celnym – AKC-U/S nie składasz.</li>
       </ul>
+      <p class="src">Źródło: art. 106 ustawy o podatku akcyzowym; art. 12 § 5 Ordynacji podatkowej; PUESC.</p>
     </article>
 
     <article id="poradniki">
@@ -542,30 +589,31 @@
         <li><a href="/poradnik/akcyza-hybryda-elektryk-2026"><b>Akcyza na hybrydę i auto elektryczne 2026</b><span>Stawki 0%, 1,55%, 9,3%, mild hybrid, plug-in, zaświadczenie o zwolnieniu.</span></a></li>
         <li><a href="/poradnik/podstawa-akcyzy-wartosc-celna"><b>Podstawa akcyzy: cena, wartość celna, wartość rynkowa</b><span>Co wchodzi do podstawy, kurs NBP, zaokrąglenia, zaniżona cena.</span></a></li>
         <li><a href="/poradnik/akcyza-auto-z-niemiec"><b>Akcyza za auto z Niemiec 2026</b><span>Od zakupu do rejestracji: tablice wywozowe, kurs, VAT, terminy.</span></a></li>
+        <li><a href="/koszt-rejestracji-auta-z-zagranicy"><b>Koszt rejestracji auta z zagranicy</b><span>Akcyza, badanie techniczne, opłaty urzędowe i OC – ile razem.</span></a></li>
       </ul>
     </article>
 
     <article id="faq">
       <h2>Najczęstsze pytania o akcyzę na samochód</h2>
-      <details class="faq"><summary>Ile wynosi akcyza na samochód w 2026 roku?</summary><p>3,1% wartości auta z silnikiem do 2000 cm³ i 18,6% powyżej 2000 cm³. Hybrydy bez wtyczki (HEV, MHEV) do 2000 cm³ płacą 1,55%, hybrydy (także plug-in) 2001–3500 cm³ – 9,3%, hybryda powyżej 3500 cm³ – 18,6%. Auta elektryczne, wodorowe i hybrydy plug-in do 2000 cm³ są zwolnione (art. 105, 109a i 163a ustawy o podatku akcyzowym).</p></details>
+      <details class="faq"><summary>Ile wynosi akcyza na samochód w 2026 i 2027 roku?</summary><p>3,1% podstawy opodatkowania przy silniku do 2000 cm³ i 18,6% powyżej 2000 cm³. Hybrydy bez wtyczki (HEV, MHEV) do 2000 cm³ płacą 1,55%, hybrydy (także plug-in) 2001–3500 cm³ – 9,3%, hybryda powyżej 3500 cm³ – 18,6%. Auta elektryczne, wodorowe i hybrydy plug-in do 2000 cm³ są zwolnione (art. 105, 109a i 163a ustawy o podatku akcyzowym).</p></details>
+      <details class="faq"><summary>Czy stawki akcyzy na samochody zmieniają się od 2027 roku?</summary><p>Według ustaw zmieniających ustawę o podatku akcyzowym ogłoszonych w 2026 r. (Dz.U. 2026 poz. 414, 846, 1206, 1398 i 1540) stawki z art. 105 ani zwolnienia z art. 109a i 163a nie zmieniają się od 1.01.2027. Zwolnienie hybryd plug-in do 2000 cm³ obowiązuje do 31.12.2029 r. Sprawdzone: 23.12.2026.</p></details>
       <details class="faq"><summary>Jaka jest akcyza na hybrydę w 2026 roku?</summary><p>Hybrydy bez wtyczki (HEV, MHEV) do 2000 cm³ płacą 1,55%, hybrydy (także plug-in) o pojemności 2001–3500 cm³ – 9,3%, hybryda powyżej 3500 cm³ – 18,6%. Hybrydy plug-in do 2000 cm³ są zwolnione (0%) do 31.12.2029 r. (art. 105 i 163a ustawy o podatku akcyzowym).</p></details>
-      <details class="faq"><summary>Kiedy akcyza wynosi 3,1%, a kiedy 18,6%?</summary><p>Decyduje pojemność silnika z pola P.1 dowodu rejestracyjnego. Do 2000 cm³ włącznie stawka wynosi 3,1%, od 2001 cm³ – 18,6% (art. 105 ustawy o podatku akcyzowym). Różnica przy aucie za 50 000 zł to 7750 zł.</p></details>
+      <details class="faq"><summary>Kiedy akcyza wynosi 3,1%, a kiedy 18,6%?</summary><p>Decyduje pojemność silnika z pola P.1 dowodu rejestracyjnego. Do 2000 cm³ włącznie stawka wynosi 3,1%, od 2001 cm³ – 18,6% (art. 105 ustawy o podatku akcyzowym). Różnica przy podstawie 50 000 zł to 7750 zł.</p></details>
       <details class="faq"><summary>Czy samochód elektryczny płaci akcyzę?</summary><p>Nie. Samochody elektryczne i napędzane wodorem są zwolnione z akcyzy (art. 109a ustawy o podatku akcyzowym). Do rejestracji potrzebujesz zaświadczenia o zwolnieniu z urzędu skarbowego.</p></details>
+      <details class="faq"><summary>Czy miękka hybryda (MHEV) płaci 1,55%?</summary><p>Tak, według interpretacji ogólnej Ministra Finansów i Gospodarki nr PAD6.8101.1.2026 z 26 lutego 2026 r. miękkie hybrydy mogą korzystać ze stawek 1,55% i 9,3%, bo wystarczy współdziałanie silnika spalinowego i elektrycznego. Zachowaj dokumentację producenta potwierdzającą napęd.</p></details>
       <details class="faq"><summary>Jaki kurs NBP przyjąć do akcyzy za samochód?</summary><p>Kurs średni NBP (tabela A) z dnia powstania obowiązku podatkowego – zwykle z dnia wjazdu auta do Polski. Jeśli tego dnia NBP nie ogłosił kursu (weekend, święto), stosujesz ostatni kurs ogłoszony przed tym dniem (art. 104 ust. 12–13 ustawy o podatku akcyzowym).</p></details>
-      <details class="faq"><summary>Ile mam czasu na AKC-U/S i zapłatę akcyzy?</summary><p>14 dni na złożenie deklaracji i 30 dni na zapłatę akcyzy, licząc od dnia powstania obowiązku podatkowego – w obu przypadkach najpóźniej w dniu rejestracji auta (art. 106 ust. 2 i 3 ustawy o podatku akcyzowym). Termin w sobotę lub święto przechodzi na najbliższy dzień roboczy.</p></details>
-      <details class="faq"><summary>Od kiedy liczy się 14 dni na deklarację?</summary><p>Od dnia powstania obowiązku podatkowego. Gdy kupiłeś auto przed przywozem, jest to dzień przemieszczenia auta do Polski; gdy kupiłeś auto już w Polsce – dzień nabycia (art. 101 ust. 2 ustawy o podatku akcyzowym).</p></details>
-      <details class="faq"><summary>Jak złożyć AKC-U/S przez internet?</summary><p>Na PUESC (puesc.gov.pl) wybierz formularz AKC-US (1) – to aktualna wersja deklaracji potocznie zwanej AKC-U/S. Podpisz ją profilem zaufanym, kwalifikowanym podpisem albo kwotą przychodu z PIT, wyślij i zapłać akcyzę. Osoba prywatna może też złożyć deklarację na papierze w urzędzie skarbowym.</p></details>
-      <details class="faq"><summary>Jak liczy się akcyzę za auto z USA?</summary><p>Wartość celna = cena + koszty do granicy UE. Cło 10% (0% dla aut wyprodukowanych w USA od 1.07.2026 r. z dowodem pochodzenia). Akcyza = stawka × (wartość celna + cło + koszty transportu do pierwszego miejsca w Polsce). VAT 23% liczy się od sumy wartości celnej, cła i akcyzy.</p></details>
-      <details class="faq"><summary>Czy płacę VAT za używane auto z Niemiec?</summary><p>Nie, jeśli auto nie jest nowym środkiem transportu. Nowym jest auto z przebiegiem do 6000 km albo dostarczone do 6 miesięcy od dopuszczenia do użytku – wtedy w Polsce płacisz VAT 23% od wewnątrzwspólnotowego nabycia.</p></details>
-      <details class="faq"><summary>Co jeśli w umowie wpiszę zaniżoną cenę?</summary><p>Jeśli cena bez uzasadnionej przyczyny znacznie odbiega od średniej wartości rynkowej, urząd wezwie Cię do jej zmiany lub wyjaśnień, a potem sam określi podstawę. Gdy opinia biegłego różni się od Twojej podstawy o co najmniej 33%, kosztami biegłego obciążony jesteś Ty (art. 104 ust. 8–10).</p></details>
+      <details class="faq"><summary>Ile mam czasu na AKC-U/S i zapłatę akcyzy?</summary><p>14 dni na złożenie deklaracji i 30 dni na zapłatę akcyzy, licząc od dnia powstania obowiązku podatkowego – w obu przypadkach najpóźniej w dniu rejestracji auta (art. 106 ust. 2 i 3 ustawy o podatku akcyzowym). Termin w sobotę lub dzień wolny przechodzi na najbliższy dzień roboczy.</p></details>
+      <details class="faq"><summary>Jak złożyć AKC-U/S przez internet?</summary><p>Na PUESC (puesc.gov.pl) wybierz formularz AKC-US (1) – to aktualna wersja deklaracji potocznie zwanej AKC-U/S. Podpisz ją profilem zaufanym, kwalifikowanym podpisem, certyfikatem celnym albo kwotą przychodu z PIT, wyślij i zapłać akcyzę. Osoba prywatna może też złożyć deklarację na papierze w urzędzie skarbowym.</p></details>
+      <details class="faq"><summary>Jak liczy się akcyzę za auto z USA?</summary><p>Podstawa akcyzy to wartość celna powiększona o cło i o koszty transportu do pierwszego miejsca przeznaczenia w Polsce (art. 104 ust. 1 pkt 3 i ust. 4 ustawy o podatku akcyzowym). Cło zależy od taryfy i pochodzenia auta – kalkulator przyjmuje 10% i pozwala wskazać 0% przy preferencji; stawkę potwierdź w odprawie (ISZTAR). VAT 23% liczy się od wartości celnej, cła i akcyzy.</p></details>
+      <details class="faq"><summary>Czy płacę VAT za używane auto z Niemiec?</summary><p>Nie, jeśli auto nie jest nowym środkiem transportu. Nowy środek transportu to pojazd lądowy, który przejechał nie więcej niż 6000 km albo od dopuszczenia do użytku minęło nie więcej niż 6 miesięcy (art. 2 pkt 10 lit. a ustawy o VAT) – wtedy w Polsce płacisz VAT od wewnątrzwspólnotowego nabycia.</p></details>
+      <details class="faq"><summary>Co jeśli wpiszę zaniżoną cenę w umowie?</summary><p>Jeśli cena bez uzasadnionej przyczyny znacznie odbiega od średniej wartości rynkowej, urząd wezwie Cię do zmiany lub wyjaśnień, a potem sam określi podstawę. Gdy opinia biegłego różni się od Twojej podstawy o co najmniej 33%, kosztami biegłego obciążony jesteś Ty (art. 104 ust. 8–10).</p></details>
       <details class="faq"><summary>Czy kalkulator zastępuje doradcę podatkowego?</summary><p>Nie. Wynik ma charakter informacyjny i nie jest poradą prawną ani podatkową. Kwotę akcyzy wykazujesz sam w deklaracji, a urząd skarbowy może ją zweryfikować.</p></details>
     </article>
 
     <article id="zrodla" class="small">
       <h2>Źródła i stan prawny</h2>
-      <p>Stawki, terminy i zasady sprawdziliśmy w tekstach jednolitych aktów prawnych. Stan prawny na: <b>19.12.2026</b>.</p>
-      <ul class="sources"><li><a href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000412" rel="noopener">Ustawa z dnia 6 grudnia 2008 r. o podatku akcyzowym (tekst jedn. Dz.U. 2026 poz. 412, ze zm.)</a></li><li><a href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000622" rel="noopener">Ustawa z dnia 29 sierpnia 1997 r. – Ordynacja podatkowa (tekst jedn. Dz.U. 2026 poz. 622, ze zm.)</a></li><li><a href="https://puesc.gov.pl/uslugi/zloz-deklaracje-akcyzowa-od-samochodu-i-uzyskaj-potwierdzenie-zaplaty" rel="noopener">PUESC – „Złóż deklarację akcyzową od samochodu i uzyskaj potwierdzenie zapłaty”</a></li><li><a href="https://api.nbp.pl/" rel="noopener">Narodowy Bank Polski – API kursów walut (tabela A)</a></li><li><a href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250000553" rel="noopener">Rozporządzenie Ministra Infrastruktury w sprawie wysokości opłat za wydanie dowodu rejestracyjnego… (tekst jedn. Dz.U. 2025 poz. 553)</a></li><li><a href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250001223" rel="noopener">Rozporządzenie Ministra Infrastruktury z dnia 3 września 2025 r. – opłaty za badania techniczne (Dz.U. 2025 poz. 1223)</a></li><li><a href="https://eur-lex.europa.eu/eli/reg/2026/1455/oj" rel="noopener">Rozporządzenie Parlamentu Europejskiego i Rady (UE) 2026/1455 – cła na towary pochodzenia amerykańskiego (stosowane od 1.07.2026)</a></li></ul>
-      <p>Miękkie hybrydy: interpretacja ogólna Ministra Finansów z 26 lutego 2026 r., nr PAD6.8101.1.2026.</p>
+      <p>Stawki, terminy i zasady sprawdziliśmy w tekstach jednolitych aktów prawnych. Stan prawny na: <b>23.12.2026</b>. Sprawdzone ustawy zmieniające ustawę o podatku akcyzowym z 2026 r. (poz. 414, 846, 1206, 1398, 1540) – żadna nie zmienia przepisów o akcyzie na samochody osobowe.</p>
+      <ul class="sources"><li><a href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000412" rel="noopener">Ustawa z dnia 6 grudnia 2008 r. o podatku akcyzowym (tekst jedn. Dz.U. 2026 poz. 412, ze zm.)</a></li><li><a href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000622" rel="noopener">Ustawa z dnia 29 sierpnia 1997 r. – Ordynacja podatkowa (tekst jedn. Dz.U. 2026 poz. 622, ze zm.)</a></li><li><a href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001263" rel="noopener">Ustawa z dnia 11 marca 2004 r. o podatku od towarów i usług (tekst jedn. Dz.U. 2026 poz. 1263)</a></li><li><a href="https://www.gov.pl/web/finanse/interpretacja-ogolna-nr-pad6810112026-ministra-finansow-i-gospodarki-z-dnia-26-lutego-2026-r-w-sprawie-stosowania-obnizonych-stawek-podatku-akcyzowego-o-ktorych-mowa-w-art-105-pkt-1a-lit-a-i-pkt-1b-ustawy-o-podatku-akcyzowym-na-samochody-osobowe-okreslane-mianem-miekka-hybryda-mhev" rel="noopener">Interpretacja ogólna nr PAD6.8101.1.2026 Ministra Finansów i Gospodarki z dnia 26 lutego 2026 r. (Dz. Urz. MFiG 2026 poz. 19)</a></li><li><a href="https://puesc.gov.pl/uslugi/zloz-deklaracje-akcyzowa-od-samochodu-i-uzyskaj-potwierdzenie-zaplaty" rel="noopener">PUESC – „Złóż deklarację akcyzową od samochodu i uzyskaj potwierdzenie zapłaty”</a></li><li><a href="https://api.nbp.pl/" rel="noopener">Narodowy Bank Polski – API kursów walut (tabela A)</a></li><li><a href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250000553" rel="noopener">Rozporządzenie Ministra Infrastruktury w sprawie wysokości opłat za wydanie dowodu rejestracyjnego, pozwolenia czasowego i tablic (tekst jedn. Dz.U. 2025 poz. 553)</a></li><li><a href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20250001223" rel="noopener">Rozporządzenie Ministra Infrastruktury z dnia 3 września 2025 r. zmieniające rozporządzenie w sprawie opłat za badania techniczne pojazdów (Dz.U. 2025 poz. 1223)</a></li><li><a href="https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20240001251" rel="noopener">Ustawa z dnia 20 czerwca 1997 r. – Prawo o ruchu drogowym (tekst jedn. Dz.U. 2024 poz. 1251, ze zm.), art. 73aa</a></li></ul>
     </article>
   </section>
 </main>
@@ -579,7 +627,7 @@
       <a class="btn btn-ghost" href="/kontakt#reklama">Napisz do nas</a>
     </aside>
     <p class="disc">Strona może zawierać linki partnerskie. Jeśli coś kupisz przez taki link, możemy otrzymać prowizję – bez dodatkowych kosztów dla Ciebie.</p>
-    <p class="disc">Stan prawny na: 19.12.2026 · Ostatnia aktualizacja: <time datetime="2026-12-19">19.12.2026</time> · Kursy walut: API Narodowego Banku Polskiego (tabela A). Serwis ma charakter informacyjny – to nie jest porada prawna ani podatkowa.</p>
+    <p class="disc">Stan prawny na: 23.12.2026 · Ostatnia aktualizacja: <time datetime="2026-12-23">23.12.2026</time> · Kursy walut: API Narodowego Banku Polskiego (tabela A). Serwis ma charakter informacyjny – to nie jest porada prawna ani podatkowa.</p>
     <nav class="foot-nav" aria-label="Stopka">
       <a href="/kontakt">O serwisie i kontakt</a>
       <a href="/polityka-prywatnosci">Polityka prywatności i cookies</a>

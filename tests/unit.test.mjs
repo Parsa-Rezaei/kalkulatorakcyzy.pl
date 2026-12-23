@@ -6,8 +6,15 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const src = readFileSync(new URL('../assets/app.js', import.meta.url), 'utf8') +
-  '\n;globalThis.__t = { calculate, exciseRule, roundPLN, shiftDeadline, penultimateWednesdayPrevMonth, parseAmount, parseRate, addDays };';
-const ctx = { document: { addEventListener() {} }, window: {}, console, Intl, Date, Math, URL, setTimeout, clearTimeout };
+  '\n;globalThis.__t = { getNbpRate, calculate, exciseRule, roundPLN, shiftDeadline, penultimateWednesdayPrevMonth, parseAmount, parseRate, addDays };';
+// stały, testowy kurs NBP – testy nie łączą się z prawdziwym API
+const FIXED = { '2026-12-11': ['241/A/NBP/2026', 4.4788], '2026-12-10': ['240/A/NBP/2026', 4.4515] };
+const fakeFetch = async (url) => {
+  const m = url.match(/\/a\/([a-z]{3})\/(\d{4}-\d{2}-\d{2})\//); const hit = m && FIXED[m[2]];
+  if (!hit) return { status: 404, ok: false, json: async () => ({}) };
+  return { status: 200, ok: true, json: async () => ({ table: 'A', code: m[1].toUpperCase(), rates: [{ no: hit[0], effectiveDate: m[2], mid: hit[1] }] }) };
+};
+const ctx = { document: { addEventListener() {} }, window: {}, console, Intl, Date, Math, URL, setTimeout, clearTimeout, AbortController, fetch: fakeFetch };
 vm.createContext(ctx); vm.runInContext(src, ctx);
 const T = ctx.__t;
 
@@ -82,4 +89,37 @@ test('przekierowanie www/http na https://kalkulatorakcyzy.pl (functions/_middlew
   assert.equal(canonicalRedirect('http://kalkulatorakcyzy.pl/kontakt'), 'https://kalkulatorakcyzy.pl/kontakt');
   assert.equal(canonicalRedirect('https://kalkulatorakcyzy.pl/'), null);
   assert.equal(canonicalRedirect('https://kalkulatorakcyzy-pl.pages.dev/'), null);
+});
+
+// --- przypadki akcyzy ze stałym kursem testowym ---
+test('benzyna 1,9 l (1900 cm³), 10 000 zł → 3,1% = 310 zł', () => {
+  const r = calc({ currency: 'PLN', price: 10000, manualRate: 1, cc: 1900 });
+  assert.equal(r.rule.rate, 0.031); assert.equal(r.excise, 310);
+});
+test('benzyna 2,5 l (2500 cm³), 10 000 zł → 18,6% = 1860 zł', () => {
+  const r = calc({ currency: 'PLN', price: 10000, manualRate: 1, cc: 2500 });
+  assert.equal(r.rule.rate, 0.186); assert.equal(r.excise, 1860);
+});
+test('hybryda bez wtyczki 1800 cm³, 80 000 zł → 1,55% = 1240 zł; 2500 cm³ → 9,3% = 7440 zł', () => {
+  assert.equal(calc({ currency: 'PLN', price: 80000, manualRate: 1, drive: 'hev', cc: 1800 }).excise, 1240);
+  assert.equal(calc({ currency: 'PLN', price: 80000, manualRate: 1, drive: 'hev', cc: 2500 }).excise, 7440);
+});
+test('hybryda plug-in 1998 cm³ → 0 zł (zwolnienie do 31.12.2029); 2995 cm³, 300 000 zł → 9,3% = 27 900 zł', () => {
+  const a = calc({ currency: 'PLN', price: 90000, manualRate: 1, drive: 'phev', cc: 1998 }); assert.equal(a.excise, 0); assert.equal(a.rule.exempt, true);
+  assert.equal(calc({ currency: 'PLN', price: 300000, manualRate: 1, drive: 'phev', cc: 2995 }).excise, 27900);
+});
+test('samochód elektryczny → 0 zł niezależnie od ceny', () => {
+  const r = calc({ currency: 'PLN', price: 250000, manualRate: 1, drive: 'bev', cc: 0, needsEngine: false });
+  assert.equal(r.excise, 0); assert.equal(r.rule.exempt, true);
+});
+test('cena w euro przeliczona kursem NBP z dnia wjazdu (czwartek 10.12.2026, kurs 4,4515)', async () => {
+  const nbp = await T.getNbpRate('EUR', '2026-12-10');
+  assert.equal(nbp.no, '240/A/NBP/2026'); assert.equal(nbp.mid, 4.4515); assert.equal(nbp.effectiveDate, '2026-12-10');
+  const r = calc({ price: 24000, manualRate: nbp.mid, drive: 'hev', cc: 2487 });
+  assert.equal(r.base, 106836); assert.equal(r.excise, 9936);
+});
+test('wjazd w sobotę 12.12.2026 → kurs NBP z piątku 11.12.2026 (art. 104 ust. 13)', async () => {
+  const nbp = await T.getNbpRate('EUR', '2026-12-12');
+  assert.equal(nbp.effectiveDate, '2026-12-11'); assert.equal(nbp.mid, 4.4788); assert.equal(nbp.trace.length, 2);
+  assert.equal(calc({ price: 9500, manualRate: nbp.mid, cc: 1498 }).excise, 1319);
 });

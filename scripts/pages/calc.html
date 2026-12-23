@@ -1,0 +1,195 @@
+  <section id="kalkulator" class="wrap calc" aria-label="Kalkulator akcyzy">
+    <!-- ===================== FORMULARZ ===================== -->
+    <form id="calc-form" class="panel form" autocomplete="off" novalidate>
+      <fieldset class="seg" aria-label="Skąd sprowadzasz auto?">
+        <legend class="sr-only">Skąd sprowadzasz auto?</legend>
+        <label><input type="radio" name="route" value="eu" checked><span>Auto z UE</span></label>
+        <label><input type="radio" name="route" value="noneu"><span>Spoza UE / USA</span></label>
+      </fieldset>
+
+      <div class="row2">
+        <div class="field">
+          <label class="lbl" for="price">Cena zakupu</label>
+          <input id="price" class="inp inp-lg" inputmode="decimal" placeholder="np. 12 500" value="12500" maxlength="20" aria-describedby="priceHint">
+        </div>
+        <div class="field field-cur">
+          <label class="lbl" for="currency">Waluta</label>
+          <select id="currency" class="inp inp-lg">
+            <option value="EUR">EUR</option>
+            <option value="USD">USD</option>
+            <option value="CHF">CHF</option>
+            <option value="GBP">GBP</option>
+            <option value="SEK">SEK</option>
+            <option value="NOK">NOK</option>
+            <option value="DKK">DKK</option>
+            <option value="CZK">CZK</option>
+            <option value="CAD">CAD</option>
+            <option value="PLN">PLN</option>
+          </select>
+        </div>
+      </div>
+      <p class="hint" id="priceHint">Kwota z umowy lub faktury zakupu.</p>
+
+      <div class="row2 cc-row">
+        <div class="field" id="ccWrap">
+          <label class="lbl" for="cc">Pojemność cm³</label>
+          <input id="cc" class="inp inp-lg" inputmode="numeric" placeholder="np. 1998" value="1998" maxlength="6" aria-describedby="ccHint">
+        </div>
+        <div class="field">
+          <label class="lbl" for="drive">Napęd</label>
+          <select id="drive" class="inp inp-lg inp-sel">
+            <option value="ice">Spalinowy (benzyna, diesel, LPG)</option>
+            <option value="hev">Hybryda HEV/MHEV</option>
+            <option value="phev">Hybryda plug-in (PHEV)</option>
+            <option value="bev">Elektryczny (BEV)</option>
+            <option value="fcev">Wodorowy (FCEV)</option>
+          </select>
+        </div>
+      </div>
+      <p class="hint" id="ccHint">Pojemność silnika z pola P.1 dowodu rejestracyjnego. Próg 2000 cm³ zmienia stawkę.</p>
+
+      <div class="field">
+        <label class="lbl" for="date" id="dateLabel">Data wjazdu do Polski</label>
+        <input id="date" type="date" class="inp inp-lg" min="2002-01-02" aria-describedby="dateHint">
+        <p class="hint" id="dateHint">Kurs NBP z tego dnia. W weekend lub święto – ostatni kurs przed tym dniem.</p>
+      </div>
+
+      <div id="rateCard" class="rate" aria-live="polite"></div>
+      <div class="field manual">
+        <label class="opt"><input type="checkbox" id="manualRateToggle"><span>Wpiszę kurs ręcznie</span></label>
+        <div id="manualRateWrap" hidden>
+          <label class="lbl" for="manualRate">Kurs (zł za 1 jednostkę waluty)</label>
+          <input id="manualRate" class="inp" inputmode="decimal" placeholder="np. 4,2512" maxlength="12">
+        </div>
+      </div>
+
+      <div data-show="noneu" hidden class="group">
+        <p class="group-title">Import spoza UE</p>
+        <fieldset class="seg seg-sm" aria-label="Gdzie odprawa celna?">
+          <legend class="lbl">Gdzie odprawa celna?</legend>
+          <label><input type="radio" name="clearance" value="pl" checked><span>W Polsce</span></label>
+          <label><input type="radio" name="clearance" value="de"><span>W Niemczech (Bremerhaven)</span></label>
+        </fieldset>
+        <div class="field">
+          <label class="lbl" for="transportBorder">Koszty do granicy UE (<span data-cur>USD</span>)</label>
+          <input id="transportBorder" class="inp" inputmode="decimal" placeholder="np. 2 400" value="2400" maxlength="20" aria-describedby="tbHint">
+          <p class="hint" id="tbHint">Opłaty aukcyjne, transport, fracht i ubezpieczenie do portu. Wchodzą do wartości celnej.</p>
+        </div>
+        <fieldset class="field">
+          <legend class="lbl">Cło</legend>
+          <label class="opt"><input type="radio" name="duty" value="std" checked><span><b>10%</b> – stawka standardowa przyjęta w kalkulatorze (potwierdź kod CN w ISZTAR)</span></label>
+          <label class="opt"><input type="radio" name="duty" value="us"><span><b>0%</b> – gdy przysługuje preferencja dla aut pochodzenia amerykańskiego (zweryfikuj w odprawie, potrzebny dowód pochodzenia)</span></label>
+          <label class="opt"><input type="radio" name="duty" value="pref"><span><b>0%</b> – inne pochodzenie preferencyjne (np. UK, Szwajcaria; potrzebny dowód pochodzenia)</span></label>
+          <p class="hint" id="vinDutyHint" hidden></p>
+        </fieldset>
+      </div>
+
+      <button type="button" id="showResult" class="btn btn-primary btn-block">Pokaż akcyzę</button>
+
+      <details class="more">
+        <summary>Więcej opcji: kraj, paliwo, koszty rejestracji, VIN</summary>
+        <div class="more-body">
+          <div class="row2">
+            <div class="field">
+              <label class="lbl" for="country">Kraj zakupu</label>
+              <select id="country" class="inp"></select>
+            </div>
+            <div class="field" id="fuelWrap">
+              <label class="lbl" for="fuel">Paliwo</label>
+              <select id="fuel" class="inp">
+                <option value="petrol">Benzyna</option>
+                <option value="lpg">Benzyna + LPG/CNG</option>
+                <option value="diesel">Diesel</option>
+              </select>
+            </div>
+          </div>
+          <label class="opt" data-show="eu"><input type="checkbox" id="newVehicle"><span><b>Nowe auto</b> – do 6000 km lub do 6 miesięcy od pierwszej rejestracji (VAT 23% w Polsce)</span></label>
+
+          <p class="group-title">Koszty w Polsce</p>
+          <div class="cost">
+            <label class="opt"><input type="checkbox" id="regOn" checked><span>Rejestracja (dowód, tablice, pozwolenie, nalepka)</span></label>
+            <input id="regAmount" class="inp inp-cost" inputmode="decimal" value="160,00" maxlength="20" aria-label="Opłata rejestracyjna w zł">
+          </div>
+          <label class="opt"><input type="checkbox" id="customPlates"><span>Tablice indywidualne (+920 zł)</span></label>
+          <label class="opt"><input type="checkbox" id="inspOn" checked><span>Badanie techniczne (149 zł, z LPG/CNG 245 zł)</span></label>
+          <label class="opt"><input type="checkbox" id="inspAccident"><span>Auto po wypadku – badanie dodatkowe (+143 zł)</span></label>
+          <div class="cost">
+            <label class="opt"><input type="checkbox" id="transOn" checked><span>Tłumaczenie przysięgłe (kwota przykładowa – ustala tłumacz)</span></label>
+            <input id="transAmount" class="inp inp-cost" inputmode="decimal" value="200,00" maxlength="20" aria-label="Koszt tłumaczenia w zł">
+          </div>
+          <div class="row2">
+            <div class="field" data-show="eu">
+              <label class="lbl" for="exportPlates">Tablice wywozowe (EUR)</label>
+              <input id="exportPlates" class="inp" inputmode="decimal" placeholder="np. 100" value="0" maxlength="20">
+            </div>
+            <div class="field" data-show="eu">
+              <label class="lbl" for="transportPL">Transport do Polski (zł)</label>
+              <input id="transportPL" class="inp" inputmode="decimal" placeholder="0" value="0" maxlength="20">
+            </div>
+            <div class="field" data-show="noneu" hidden>
+              <label class="lbl" for="postBorder">Transport z portu do Polski (zł)</label>
+              <input id="postBorder" class="inp" inputmode="decimal" placeholder="0" value="0" maxlength="20">
+            </div>
+            <div class="field" data-show="noneu" hidden>
+              <label class="lbl" for="agency">Agencja celna, spedycja (zł)</label>
+              <input id="agency" class="inp" inputmode="decimal" placeholder="0" value="0" maxlength="20">
+            </div>
+            <div class="field">
+              <label class="lbl" for="otherCosts">Inne koszty (zł)</label>
+              <input id="otherCosts" class="inp" inputmode="decimal" placeholder="0" value="0" maxlength="20">
+            </div>
+          </div>
+
+          <p class="group-title">Do kosztorysu PDF</p>
+          <div class="row2">
+            <div class="field">
+              <label class="lbl" for="model">Marka i model</label>
+              <input id="model" class="inp" placeholder="np. BMW 320d 2019" maxlength="80">
+            </div>
+            <div class="field">
+              <label class="lbl" for="vin">VIN</label>
+              <input id="vin" class="inp mono" placeholder="17 znaków" maxlength="20" spellcheck="false" autocapitalize="characters" aria-describedby="vinInfo">
+              <p class="hint" id="vinInfo"></p>
+            </div>
+          </div>
+        </div>
+      </details>
+    </form>
+
+    <!-- ===================== WYNIK ===================== -->
+    <aside id="wynik" class="result" aria-label="Wynik" tabindex="-1">
+      <div class="panel res-main">
+        <p class="res-k" id="resKicker">Akcyza do zapłaty</p>
+        <p class="res-v" id="resExcise" aria-live="polite">–</p>
+        <p class="res-s" id="resExciseSub">&nbsp;</p>
+        <dl class="res-grid">
+          <div><dt>Podatki i cło</dt><dd id="resTaxes">–</dd></div>
+          <div><dt>Całkowity koszt</dt><dd id="resTotal">–</dd></div>
+        </dl>
+        <div id="resDeadlines" class="deadlines"></div>
+        <div id="resWarnings" class="warns"></div>
+      </div>
+
+      <div id="partners" class="partners" hidden></div>
+
+      <div class="panel res-more">
+        <details open>
+          <summary>Szczegóły wyliczenia</summary>
+          <table class="tbl" id="resBreakdown"></table>
+        </details>
+        <details id="cheatCard">
+          <summary id="cheatTitle">Dane do deklaracji AKC-U/S</summary>
+          <p class="hint" id="cheatIntro"></p>
+          <div id="cheatSheet"></div>
+        </details>
+        <details>
+          <summary>Porównanie progu 2000 cm³</summary>
+          <div id="threshold"></div>
+          <table class="tbl" id="allRates"></table>
+        </details>
+        <button type="button" id="pdfBtn" class="btn btn-ghost btn-block">Pobierz kosztorys PDF</button>
+        <p class="hint" id="pdfStatus" aria-live="polite"></p>
+      </div>
+    </aside>
+  </section>
+

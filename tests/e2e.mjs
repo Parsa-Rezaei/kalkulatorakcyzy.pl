@@ -78,7 +78,7 @@ await new Promise((r) => server.listen(PORT, r));
 const b = await chromium.launch();
 try {
   // 1) Wszystkie strony: status, h1, błędy, CSP, overflow 390 px, JSON-LD
-  const pages = ['/', '/kontakt', '/polityka-prywatnosci', '/poradnik/akc-us-jak-wypelnic', '/poradnik/akcyza-hybryda-elektryk-2026', '/poradnik/podstawa-akcyzy-wartosc-celna', '/poradnik/akcyza-auto-z-niemiec', '/nie-ma-takiej-strony'];
+  const pages = ['/', '/kontakt', '/polityka-prywatnosci', '/poradnik/akc-us-jak-wypelnic', '/poradnik/akcyza-hybryda-elektryk-2026', '/poradnik/podstawa-akcyzy-wartosc-celna', '/poradnik/akcyza-auto-z-niemiec', '/koszt-rejestracji-auta-z-zagranicy', '/nie-ma-takiej-strony'];
   const links = new Set();
   for (const u of pages) {
     const { ctx, page, errors } = await newPage(b);
@@ -93,7 +93,7 @@ try {
     const is404 = u === '/nie-ma-takiej-strony';
     check(`${u} status ${is404 ? 404 : 200}`, resp.status() === (is404 ? 404 : 200), resp.status());
     check(`${u} lang=pl, jeden h1`, info.lang === 'pl' && info.h1 === 1, JSON.stringify(info));
-    check(`${u} title 50–60 (${info.title.length}), description 140–160 (${info.desc.length})`, info.title.length >= 50 && info.title.length <= 60 && info.desc.length >= 140 && info.desc.length <= 160, info.title);
+    check(`${u} title ≤60 (${info.title.length}), meta 120–158 (${info.desc.length})`, info.title.length >= 30 && info.title.length <= 60 && info.desc.length >= 120 && info.desc.length <= 158, info.title);
     if (!is404) check(`${u} canonical absolutny https`, info.canon === 'https://kalkulatorakcyzy.pl' + u, info.canon);
     let ldOk = true; try { info.ld.forEach((s) => JSON.parse(s)); } catch (e) { ldOk = false; }
     check(`${u} JSON-LD parsuje się`, ldOk && (is404 || info.ld.length > 0));
@@ -107,7 +107,7 @@ try {
     const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     const faq = ld['@graph'].find((x) => x['@type'] === 'FAQPage').mainEntity.map((q) => q.name);
     const vis = [...html.matchAll(/<details class="faq"><summary>(.*?)<\/summary>/g)].map((m) => m[1].replace(/&quot;/g, '"').replace(/&amp;/g, '&'));
-    check(`FAQ JSON-LD = widoczne FAQ (${faq.length} pytań)`, JSON.stringify(faq) === JSON.stringify(vis) && faq.length >= 8 && faq.length <= 12);
+    check(`FAQ JSON-LD = widoczne FAQ (${faq.length} pytań)`, JSON.stringify(faq) === JSON.stringify(vis) && faq.length >= 8 && faq.length <= 14);
     const types = ld['@graph'].map((x) => x['@type']).join(',');
     check('JSON-LD: WebSite, Organization, WebApplication, FAQPage', ['WebSite', 'Organization', 'WebApplication', 'FAQPage'].every((t) => types.includes(t)), types);
     check('JSON-LD bez ocen i recenzji', !/aggregateRating|"review"/i.test(html));
@@ -116,13 +116,16 @@ try {
   {
     const strip = (h) => h.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
     const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
-    const intro = strip(html.match(/<p class="answer">([\s\S]*?)<\/p>/)[1]);
+    const intro = strip(html.match(/<section class="summary"[\s\S]*?<\/section>/)[0]);
     const faqs = [...html.matchAll(/<details class="faq"><summary>(.*?)<\/summary><p>(.*?)<\/p>/g)].map((m) => [m[1], strip(m[2])]);
     const hyb = (t) => ({ a: /HEV, MHEV\) do 2000 cm³ płacą 1,55%/.test(t), b: /2001–3500 cm³ – 9,3%/.test(t), c: /powyżej 3500 cm³ – 18,6%/.test(t) });
     const f1 = faqs.find(([q]) => /Ile wynosi akcyza/.test(q))[1], f2 = faqs.find(([q]) => /akcyza na hybrydę/i.test(q))[1];
-    const all = [['wstęp', intro], ['FAQ „Ile wynosi”', f1], ['FAQ „hybrydę”', f2]];
+    const f1b = faqs.find(([q]) => /Ile wynosi/.test(q))[1];
+    const boxHyb = /bez wtyczki \(HEV, MHEV\), do 2000 cm³ 1,55%/.test(intro) && /także plug-in\), 2001–3500 cm³ 9,3%/.test(intro) && /Hybryda, powyżej 3500 cm³ 18,6%/.test(intro);
+    check('stawki hybryd w tabeli „W skrócie” (1,55% / 9,3% / 18,6% >3500)', boxHyb, intro.slice(0, 400));
+    const all = [['FAQ „Ile wynosi”', f1], ['FAQ „hybrydę”', f2]];
     all.forEach(([n, t]) => { const h = hyb(t); check(`stawki hybryd w: ${n} (1,55% / 9,3% / 18,6% >3500)`, h.a && h.b && h.c, t.slice(0, 200)); });
-    check('tabela stawek: osobne wiersze „powyżej 2000 cm³” (spalinowy) i „powyżej 3500 cm³” (hybryda), bez „2000 cm³ / 3500 cm³”', /Spalinowy[^<]*<\/td><td>powyżej 2000 cm³<\/td>/.test(html) && /Hybryda \(HEV, MHEV, PHEV\)<\/td><td>powyżej 3500 cm³<\/td>/.test(html) && !/2000 cm³ \/ 3500 cm³/.test(html));
+    check('tabela stawek: osobne wiersze „powyżej 2000 cm³” (spalinowy) i „powyżej 3500 cm³” (hybryda), bez „2000 cm³ / 3500 cm³”', /Spalinowy[^<]*<\/th><td>powyżej 2000 cm³<\/td>/.test(html) && /Hybryda \(HEV, MHEV, PHEV\)<\/th><td>powyżej 3500 cm³<\/td>/.test(html) && !/2000 cm³ \/ 3500 cm³/.test(html));
     const dates = new Set(); const files = ['index.html', 'kontakt.html', 'polityka-prywatnosci.html', '404.html', ...fs.readdirSync(path.join(ROOT, 'poradnik')).map((f) => 'poradnik/' + f)];
     let ok = true; const bad = [];
     for (const f of files) { const t = fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -132,6 +135,42 @@ try {
     const llms = fs.readFileSync(path.join(ROOT, 'llms.txt'), 'utf8').match(/Stan prawny na: (\S+) · Ostatnia aktualizacja: (\S+)/); if (llms) { dates.add(llms[1]); dates.add(llms[2]); }
     const app = fs.readFileSync(path.join(ROOT, 'assets/app.js'), 'utf8').match(/LEGAL_STATE = '([^']+)'/)[1]; dates.add(app);
     check(`daty „Stan prawny”, „Ostatnia aktualizacja”, dateModified, llms.txt, app.js zgodne (${[...dates].join(', ')})`, ok && dates.size === 1, bad.join(',') || [...dates].join(','));
+  }
+  // SEO / treść / roboty / sitemap
+  {
+    const all = ['index.html', 'kontakt.html', 'polityka-prywatnosci.html', 'koszt-rejestracji-auta-z-zagranicy.html', ...fs.readdirSync(path.join(ROOT, 'poradnik')).map((f) => 'poradnik/' + f)];
+    const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+    check('tytuł strony głównej zgodny ze specyfikacją', /<title>Kalkulator akcyzy na samochód 2026\/2027 – kurs NBP i AKC-U\/S<\/title>/.test(html));
+    check('H1 strony głównej zgodny ze specyfikacją', /<h1>Kalkulator akcyzy na samochód 2026\/2027 z kursem NBP z dnia wjazdu<\/h1>/.test(html));
+    const box = html.match(/<section class="summary"[\s\S]*?<\/section>/)[0];
+    const boxWords = box.replace(/<table[\s\S]*?<\/table>/, ' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+    check(`„W skrócie” po stronie serwera: ≤120 słów (${boxWords}) i tabela stawek w HTML`, boxWords <= 120 && /<table class="tbl rates">/.test(box) && /18,6%/.test(box) && /1,55%/.test(box));
+    let bad = [];
+    for (const f of all) {
+      const t = fs.readFileSync(path.join(ROOT, f), 'utf8'); const vis = t.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ');
+      if (/\[[A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż ]{3,30}\]|TWOJA-DOMENA|undefined|NaN/.test(vis)) bad.push(f + ': placeholder');
+      if (/href=""|href="#"/.test(t)) bad.push(f + ': pusty href');
+      if ((t.match(/<h1[ >]/g) || []).length !== 1) bad.push(f + ': H1');
+      if (/aggregateRating|"review"/.test(t)) bad.push(f + ': ocena');
+      if (/2026\/1455|akcyza-auto-z-usa/.test(t)) bad.push(f + ': niezweryfikowane twierdzenie UE 2026/1455');
+      const ld = [...t.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+      if (ld.length !== 1 || !ld[0]['@graph'].some((n) => n['@id'] === 'https://kalkulatorakcyzy.pl/#organization') || !ld[0]['@graph'].some((n) => n['@type'] === 'WebSite') || !ld[0]['@graph'].some((n) => n['@type'] === 'BreadcrumbList')) bad.push(f + ': @graph');
+      if (f.startsWith('poradnik/') && !ld[0]['@graph'].some((n) => n['@type'] === 'Article')) bad.push(f + ': brak Article');
+      const ids = new Set(ld[0]['@graph'].map((n) => n['@id']).filter(Boolean));
+      JSON.stringify(ld[0]).replace(/"@id": ?"([^"]+)"/g, (m, id) => { if (!ids.has(id) && !/^https:\/\/kalkulatorakcyzy\.pl\/#?[a-z-]*$/.test(id) && !id.startsWith('https://kalkulatorakcyzy.pl/')) bad.push(f + ': @id ' + id); return m; });
+      if (/Ostatnia aktualizacja[^<]*<time datetime="([^"]+)"/.test(t) && !t.includes(`"dateModified": "${t.match(/Ostatnia aktualizacja[^<]*<time datetime="([^"]+)"/)[1]}"`)) bad.push(f + ': dateModified != widoczna data');
+    }
+    check(`${all.length} stron: brak placeholderów, pustych href, 1×H1, poprawny @graph, bez ocen i bez niezweryfikowanych twierdzeń`, bad.length === 0, bad.join(' | '));
+    const robots = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8');
+    const bots = ['Googlebot', 'Bingbot', 'Applebot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended'];
+    check('robots.txt: Allow / dla wszystkich i dla każdego bota AI/wyszukiwarki, Sitemap, bez Disallow', bots.every((b) => new RegExp(`User-agent: ${b}\\nAllow: /`).test(robots)) && /User-agent: \*\nAllow: \//.test(robots) && /Sitemap: https:\/\/kalkulatorakcyzy\.pl\/sitemap\.xml/.test(robots) && !/Disallow: \S/.test(robots), robots);
+    const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8'); const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    const expected = all.map((f) => 'https://kalkulatorakcyzy.pl' + (f === 'index.html' ? '/' : '/' + f.replace(/\.html$/, '')));
+    check(`sitemap.xml zawiera wszystkie ${expected.length} stron z absolutnymi adresami`, expected.every((u) => locs.includes(u)) && locs.every((u) => u.startsWith('https://kalkulatorakcyzy.pl/')) && !locs.some((u) => /404/.test(u)), locs.join(','));
+    const hdr = fs.readFileSync(path.join(ROOT, '_headers'), 'utf8');
+    check('llms.txt: X-Robots-Tag noindex w _headers, a CSP w /* zachowany (obrazy Rankomat, analityka Cloudflare)', /\/llms\.txt\n\s+X-Robots-Tag: noindex/.test(hdr) && /img-src 'self' data: https:\/\/partner\.rankomat\.pl/.test(hdr) && /static\.cloudflareinsights\.com/.test(hdr));
+    const llms = fs.readFileSync(path.join(ROOT, 'llms.txt'), 'utf8');
+    check('llms.txt po polsku: stawki 3,1% / 18,6% / 1,55% / 9,3% i linki do źródeł', /3,1%/.test(llms) && /18,6%/.test(llms) && /1,55%/.test(llms) && /9,3%/.test(llms) && /isap\.sejm\.gov\.pl/.test(llms) && !/2026\/1455/.test(llms));
   }
   // 2) Linki wewnętrzne
   {

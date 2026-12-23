@@ -1,32 +1,37 @@
 # kalkulatorakcyzy.pl
 
-> Darmowy kalkulator akcyzy na samochód osobowy sprowadzany do Polski z UE i spoza UE (np. USA) – z automatycznym kursem średnim NBP z dnia wjazdu, terminami deklaracji AKC-U/S i kosztami rejestracji.
+> Darmowy polski kalkulator akcyzy na samochód osobowy sprowadzany z UE i spoza UE. Pobiera kurs średni NBP z dnia wjazdu (a w weekend lub święto – ostatni kurs ogłoszony wcześniej), liczy akcyzę, terminy deklaracji AKC-U/S i koszty rejestracji. Strona jest po polsku; wyniki mają charakter informacyjny i nie są poradą prawną ani podatkową.
 
-Stan prawny na: 19.12.2026 · Ostatnia aktualizacja: 19.12.2026
+Stan prawny na: 23.12.2026 · Ostatnia aktualizacja: 23.12.2026 · Autor: Mohammad Parsa Rezaei (kontakt: https://kalkulatorakcyzy.pl/kontakt)
 
-## Najważniejsze zasady (2026)
+## Kluczowe stawki (zweryfikowane w tekście jednolitym ustawy o podatku akcyzowym, Dz.U. 2026 poz. 412)
 
-- Stawki akcyzy (art. 105 ustawy o podatku akcyzowym): 3,1% – silnik do 2000 cm³; 18,6% – powyżej 2000 cm³; 1,55% – hybryda bez ładowania z zewnątrz (HEV/MHEV) do 2000 cm³; 9,3% – hybryda (także plug-in) 2001–3500 cm³.
-- Zwolnienia: samochody elektryczne i wodorowe (art. 109a); hybrydy plug-in do 2000 cm³ do 31.12.2029 r. (art. 163a).
-- Kurs: kurs średni NBP z dnia powstania obowiązku podatkowego, a gdy go nie ogłoszono – ostatni wcześniejszy (art. 104 ust. 12–13).
-- Podstawa: przy zakupie w UE – kwota należna za auto (art. 104 ust. 1 pkt 2); przy imporcie – wartość celna + cło + koszty transportu do pierwszego miejsca przeznaczenia w Polsce (art. 104 ust. 1 pkt 3 i ust. 4).
-- Terminy: deklaracja AKC-U/S (formularz AKC-US na PUESC) w 14 dni, zapłata w 30 dni od dnia powstania obowiązku podatkowego, najpóźniej w dniu rejestracji (art. 106 ust. 2–3); termin w sobotę lub święto przechodzi na następny dzień roboczy (art. 12 § 5 Ordynacji podatkowej).
-- Zaokrąglenia: podstawa i kwota akcyzy do pełnych złotych (art. 63 § 1 Ordynacji podatkowej).
+- 3,1% podstawy opodatkowania – samochód osobowy z silnikiem do 2000 cm³ (art. 105 pkt 2).
+- 18,6% – silnik powyżej 2000 cm³ (art. 105 pkt 1); także hybryda o pojemności powyżej 3500 cm³.
+- 1,55% – hybryda spalinowo-elektryczna bez ładowania z zewnątrz (HEV, MHEV) do 2000 cm³ (art. 105 pkt 1b).
+- 9,3% – hybryda 2001–3500 cm³, także plug-in (art. 105 pkt 1a).
+- 0% – samochody elektryczne i wodorowe (art. 109a) oraz hybrydy plug-in do 2000 cm³ w okresie do 31.12.2029 r. (art. 163a).
+- Miękkie hybrydy (MHEV): stawki 1,55% i 9,3% potwierdza interpretacja ogólna nr PAD6.8101.1.2026 Ministra Finansów i Gospodarki z 26.02.2026 r.
+- Od 1.01.2027 stawki z art. 105 nie zmieniają się (ustawy zmieniające z 2026 r.: poz. 414, 846, 1206, 1398, 1540 nie dotyczą akcyzy na samochody).
+- Kurs: średni NBP z dnia powstania obowiązku podatkowego, a gdy go nie ogłoszono – ostatni wcześniejszy (art. 104 ust. 12–13). Zaokrąglenie podstawy i akcyzy do pełnych złotych (art. 63 § 1 Ordynacji podatkowej).
+- Terminy: AKC-U/S w 14 dni, zapłata akcyzy w 30 dni od dnia powstania obowiązku podatkowego, najpóźniej w dniu rejestracji (art. 106 ust. 2–3); wniosek o rejestrację w 30 dni od sprowadzenia z UE (art. 73aa Prawa o ruchu drogowym).
+- Opłaty: badanie techniczne 149 zł (z instalacją gazową 245 zł), rejestracja 160 zł (Dz.U. 2025 poz. 1223 i 553).
 
-## Kluczowe strony
+## Główne strony
 
-- [Kalkulator akcyzy na samochód 2026](https://kalkulatorakcyzy.pl/): kalkulator z kursem NBP, wzór, 2 przykłady liczbowe, stawki, FAQ.
-- [AKC-U/S – jak wypełnić i złożyć](https://kalkulatorakcyzy.pl/poradnik/akc-us-jak-wypelnic): formularz AKC-US na PUESC krok po kroku, terminy 14 i 30 dni, PZAS.
-- [Akcyza na hybrydę i auto elektryczne 2026](https://kalkulatorakcyzy.pl/poradnik/akcyza-hybryda-elektryk-2026): stawki 0%, 1,55%, 9,3%, mild hybrid, zaświadczenie o zwolnieniu.
-- [Podstawa akcyzy: cena, wartość celna, wartość rynkowa](https://kalkulatorakcyzy.pl/poradnik/podstawa-akcyzy-wartosc-celna): co wchodzi do podstawy, kurs NBP, zaniżona cena.
-- [Akcyza za auto z Niemiec 2026](https://kalkulatorakcyzy.pl/poradnik/akcyza-auto-z-niemiec): od zakupu do rejestracji, z przykładem.
-- [O serwisie i kontakt](https://kalkulatorakcyzy.pl/kontakt): kto prowadzi serwis, źródła danych, zastrzeżenie.
+- [Kalkulator akcyzy na samochód 2026/2027](https://kalkulatorakcyzy.pl/): kalkulator, stawki, wzór, przykłady, FAQ.
+- [AKC-U/S – jak wypełnić i złożyć](https://kalkulatorakcyzy.pl/poradnik/akc-us-jak-wypelnic): formularz AKC-US na PUESC krok po kroku.
+- [Akcyza na hybrydę i auto elektryczne](https://kalkulatorakcyzy.pl/poradnik/akcyza-hybryda-elektryk-2026): stawki 0%, 1,55%, 9,3%, mild hybrid.
+- [Podstawa akcyzy: cena, wartość celna](https://kalkulatorakcyzy.pl/poradnik/podstawa-akcyzy-wartosc-celna): co wchodzi do podstawy, kurs NBP, zaniżona cena.
+- [Akcyza za auto z Niemiec](https://kalkulatorakcyzy.pl/poradnik/akcyza-auto-z-niemiec): od zakupu do rejestracji, przykład.
+- [Koszt rejestracji auta z zagranicy](https://kalkulatorakcyzy.pl/koszt-rejestracji-auta-z-zagranicy): akcyza, badanie, opłaty urzędowe, OC.
+- [O serwisie i kontakt](https://kalkulatorakcyzy.pl/kontakt): kto prowadzi serwis, źródła, zasady redakcyjne.
 
-## Źródła
+## Źródła oficjalne
 
-- Ustawa z dnia 6 grudnia 2008 r. o podatku akcyzowym, tekst jedn. Dz.U. 2026 poz. 412: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000412
-- Ustawa – Ordynacja podatkowa, tekst jedn. Dz.U. 2026 poz. 622: https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000622
+- Ustawa o podatku akcyzowym (Dz.U. 2026 poz. 412): https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000412
+- Ordynacja podatkowa (Dz.U. 2026 poz. 622): https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260000622
+- Ustawa o VAT (Dz.U. 2026 poz. 1263): https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU20260001263
+- Interpretacja ogólna PAD6.8101.1.2026 (MHEV): https://www.gov.pl/web/finanse/interpretacja-ogolna-nr-pad6810112026-ministra-finansow-i-gospodarki-z-dnia-26-lutego-2026-r-w-sprawie-stosowania-obnizonych-stawek-podatku-akcyzowego-o-ktorych-mowa-w-art-105-pkt-1a-lit-a-i-pkt-1b-ustawy-o-podatku-akcyzowym-na-samochody-osobowe-okreslane-mianem-miekka-hybryda-mhev
 - PUESC – deklaracja akcyzowa od samochodu: https://puesc.gov.pl/uslugi/zloz-deklaracje-akcyzowa-od-samochodu-i-uzyskaj-potwierdzenie-zaplaty
-- NBP – API kursów walut: https://api.nbp.pl/
-
-Wyniki mają charakter informacyjny i nie są poradą prawną ani podatkową.
+- NBP – kursy walut (tabela A): https://api.nbp.pl/
