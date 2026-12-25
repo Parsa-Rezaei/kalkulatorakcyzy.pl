@@ -12,10 +12,7 @@ MAIL = 'parsa.rezaei.2014@gmail.com'
 PHONE = '+48 579 139 744'
 OMINIMO = 'https://www.awin1.com/cread.php?awinmid=131728&awinaffid=3171679&clickref=kalkulatorakcyzy'
 
-CSP = ("default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; "
-       "img-src 'self' data: https://partner.rankomat.pl; font-src 'self'; "
-       "connect-src 'self' https://api.nbp.pl https://cloudflareinsights.com; form-action 'self'; base-uri 'none'; "
-       "manifest-src 'self'; upgrade-insecure-requests")
+CSP = "default-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://aiweblifting.com; style-src 'self'; img-src 'self' data: https://partner.rankomat.pl https://aiweblifting.com; font-src 'self'; connect-src 'self' https://api.nbp.pl https://cloudflareinsights.com https://aiweblifting.com wss://aiweblifting.com; form-action 'self'; base-uri 'none'; manifest-src 'self'; upgrade-insecure-requests; frame-src https://aiweblifting.com; media-src https://aiweblifting.com https://storage.googleapis.com"
 
 ID_ORG, ID_OWNER, ID_SITE = SITE + '/#organization', SITE + '/#owner', SITE + '/#website'
 ORG = {"@type": "Organization", "@id": ID_ORG, "name": NAME, "url": SITE + "/",
@@ -163,6 +160,7 @@ def footer():
     <p class="disc">© 2026 {NAME}</p>
   </div>
 </footer>
+<script src="https://aiweblifting.com/widget.js" data-client="kalkulatorakcyzy-pl" data-token="e53edbf9-1969-4806-9059-5915ed634827" async></script>
 </body>
 </html>
 '''

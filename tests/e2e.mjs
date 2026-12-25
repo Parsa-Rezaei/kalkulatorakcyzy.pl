@@ -53,6 +53,7 @@ async function newPage(b, viewport = { width: 390, height: 844 }) {
       if (day === 0 || day === 6 || ['2026-12-24', '2026-12-25', '2026-12-26', '2026-11-11'].includes(m[2])) return r.fulfill({ status: 404, headers: hdr, body: 'Not Found' });
       return r.fulfill({ status: 200, contentType: 'application/json', headers: hdr, body: JSON.stringify({ table: 'A', code: m[1].toUpperCase(), rates: [{ no: '200/A/NBP/2026', effectiveDate: m[2], mid: 4 }] }) });
     }
+    if (u === 'https://aiweblifting.com/widget.js') return r.fulfill({ status: 200, contentType: 'text/javascript', body: '' });
     return r.abort();
   });
   const page = await ctx.newPage(); const errors = [];

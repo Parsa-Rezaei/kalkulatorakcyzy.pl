@@ -2,7 +2,7 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: https://partner.rankomat.pl; font-src 'self'; connect-src 'self' https://api.nbp.pl https://cloudflareinsights.com; form-action 'self'; base-uri 'none'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://aiweblifting.com; style-src 'self'; img-src 'self' data: https://partner.rankomat.pl https://aiweblifting.com; font-src 'self'; connect-src 'self' https://api.nbp.pl https://cloudflareinsights.com https://aiweblifting.com wss://aiweblifting.com; form-action 'self'; base-uri 'none'; manifest-src 'self'; upgrade-insecure-requests; frame-src https://aiweblifting.com; media-src https://aiweblifting.com https://storage.googleapis.com">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Polityka prywatności i cookies oraz regulamin serwisu</title>
@@ -127,6 +127,7 @@
   <h2 id="prywatnosc">Polityka prywatności</h2>
   <ol>
     <li>Administratorem danych jest Mohammad Parsa Rezaei, ul. Politechniki 3B, pok. 717, 93-590 Łódź, kontakt: <a href="mailto:parsa.rezaei.2014@gmail.com">parsa.rezaei.2014@gmail.com</a>.</li>
+<li><strong>Czat i asystent głosowy AI.</strong> Na stronie działa czat tekstowy i głosowy AiWebLifting (aiweblifting.com). Odpowiada sztuczna inteligencja, nie człowiek, i może się mylić. Skrypt czatu ładuje się z serwera aiweblifting.com, który otrzymuje techniczne dane połączenia (np. adres IP). Czat może otrzymać adres i tytuł strony, tekst widoczny na stronie (do ok. 5000 znaków) oraz to, co napiszesz lub powiesz w czacie. Formularze i kalkulatory same nie wysyłają wpisanych danych, ale dane wyświetlone na ekranie (np. w wyniku lub podglądzie dokumentu) mogą trafić do czatu – to wyjątek od zapewnień, że dane zostają tylko w przeglądarce. Mikrofon działa tylko po Twojej zgodzie w przeglądarce. Czat zapisuje ustawienia i ostatnie wiadomości w pamięci przeglądarki (localStorage), od 30 minut do ok. 14 dni. Nie podawaj w czacie numeru PESEL, danych o zdrowiu, numerów kont ani haseł. Podstawa: art. 6 ust. 1 lit. f RODO (odpowiadanie na pytania użytkowników).</li>
     <li>Kalkulator działa w Twojej przeglądarce. Wpisane kwoty, daty i numer VIN nie są wysyłane na nasz serwer. Aby pobrać kurs, przeglądarka łączy się bezpośrednio z publicznym API Narodowego Banku Polskiego (api.nbp.pl) – przekazywane są tylko kod waluty i data.</li>
     <li>Dostawca hostingu (Cloudflare) przetwarza adresy IP odwiedzających w logach technicznych w celu zapewnienia bezpieczeństwa i może zbierać anonimowe statystyki odwiedzin (Cloudflare Web Analytics), które nie używają plików cookies (art. 6 ust. 1 lit. f RODO).</li>
     <li>Po wyświetleniu wyniku kalkulacji strona wczytuje baner partnera (Rankomat) z serwera partnera – partner otrzymuje wtedy Twój adres IP i informację o wyświetleniu banera. Strona nie ładuje skryptów reklamowych.</li>
@@ -168,5 +169,6 @@
     <p class="disc">© 2026 kalkulatorakcyzy.pl</p>
   </div>
 </footer>
+<script src="https://aiweblifting.com/widget.js" data-client="kalkulatorakcyzy-pl" data-token="e53edbf9-1969-4806-9059-5915ed634827" async></script>
 </body>
 </html>
