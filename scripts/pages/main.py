@@ -56,10 +56,7 @@ kontakt = head(
   </div>
   <h2 id="reklama">Reklama i współpraca</h2>
   <p>Import aut, komis, transport lawetą, agencja celna, ubezpieczenia? Pokaż swoją ofertę osobom, które właśnie sprowadzają samochód i liczą akcyzę.</p>
-  <div class="contact-card">
-    <p class="hint">Telefon (SMS / WhatsApp)</p>
-    <p class="contact-phone">{PHONE}</p>
-  </div>
+  <p>Napisz na adres <a href="mailto:{MAIL}?subject=Reklama">{MAIL}</a>.</p>
   <p><a href="/">← Wróć do kalkulatora akcyzy</a></p>
 </main>
 
